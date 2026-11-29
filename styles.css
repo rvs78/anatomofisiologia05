@@ -433,3 +433,9 @@ table.units { width: 100%; border-collapse: collapse; } .units th, .units td { p
 
 .tbtn.langb b { font-family: var(--display); font-size: 1.05rem; letter-spacing: .04em; }
 @media (max-width: 900px) { .tools.open .tbtn.langb b::after { content: ' · ' attr(aria-label); font-family: var(--text, inherit); font-size: .95rem; letter-spacing: 0; } }
+
+/* clips de vídeo del pacient: mateixa posició que la foto (1280 × 720 retallats de 1290 × 720 → 1376 × 768) */
+.photo-scene .frame > video.clip { position: absolute; left: .388%; top: 0; width: 99.225%; height: 100%; object-fit: fill; opacity: 0; transition: opacity .22s linear; pointer-events: none; }
+.photo-scene .frame > video.clip.on { opacity: 1; }
+.photo-scene .frame > video.clip.talk { z-index: 2; } .photo-scene .frame > video.clip.idle { z-index: 1; }
+@media (max-width: 900px) { #scene, .askpanel { scroll-margin-top: 72px; } }

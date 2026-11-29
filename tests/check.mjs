@@ -75,6 +75,7 @@ for (const c of CASES) {
   const audio = [...c.intro.map((_, i) => `intro${i}`), ...c.anamnesis.options.map((_, i) => `a${i}`), 'bye'];
   audio.forEach(k => { ok(existsSync(`assets/audio/${lang}/${c.id}-${k}.mp3`), `${W}: falta l'àudio ${lang} ${k}`); const f = MAN[lang].files[`${c.id}-${k}`]; ok(f && f.env.length > 5 && f.cues.length >= 1, `${W}: manifest ${lang} ${k}`); });
   ok(VIS[c.scene.replace('escena-', '')]?.a && VIS[c.scene.replace('escena-', '')]?.b, `${W}: visemes del pacient`);
+  ok(existsSync(`assets/video/pacients/${c.scene.replace('escena-', '')}-parla.mp4`), `${W}: clip de vídeo del pacient parlant`);
 }
 checkTask({ ...FINAL_QUIZ, engine: 'quiz' }, `[${lang}] repte final`);
 ['RA1', 'RA2', 'RA3', 'RA4'].forEach(r => ok([...caP1].some(ca => raOf(ca) === r), `P1 no avalua ${r}`));

@@ -50,4 +50,4 @@
 - [x] T073 Veus Gemini TTS (ca i es) per a pacients i càpsules; talls i subtítols amb Whisper
 - [x] T074 Pacient viu al taulell: visemes i parpelleig sobre la foto, respiració, subtítols karaoke
 - [x] T075 `tests/check.mjs` per als dos idiomes + paritat; e2e en ca i es, escriptori i mòbil
-- [ ] T076 (opcional) Clips de vídeo amb moviment real (Veo / HeyGen) si es poden baixar
+- [x] T076 Clips de vídeo amb moviment real (Veo 3.1 Lite, 8 s en bucle, primer i últim fotograma = la foto): els 8 pacients parlant i la Laia escoltant. Originals a Drive «ANATOMOFISIOLOGIA I PATOLOGIA / Repàs RA1-4»; a l'app, 960 × 540 (`assets/video/pacients/`)

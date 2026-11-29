@@ -30,7 +30,8 @@ export function render(host, A) {
     <div class="stage">
       <div class="photo-scene" id="scene">
         <div class="frame"><img class="bg" src="./assets/img/farmacia-buida.webp" alt="${L('Interior de la farmàcia vist des del taulell.', 'Interior de la farmacia visto desde el mostrador.')}">
-          <img class="who" alt=""><img class="vis mouth-o" alt="" hidden><img class="vis mouth-a" alt="" hidden><img class="vis eyes" alt="" hidden></div>
+          <img class="who" alt=""><img class="vis mouth-o" alt="" hidden><img class="vis mouth-a" alt="" hidden><img class="vis eyes" alt="" hidden>
+          <video class="clip idle" muted playsinline loop preload="auto" aria-hidden="true"></video><video class="clip talk" muted playsinline loop preload="auto" aria-hidden="true"></video></div>
         <span class="ai">${L('Persona i veu generades amb IA', 'Persona y voz generadas con IA')}</span>
         <p class="subs" id="subs" aria-hidden="true"></p>
       </div>
@@ -95,9 +96,13 @@ function runStep(c, cs) {
 }
 
 /* -------------------------------------------------------------- el pacient al taulell
-   Capes sobre la mateixa fotografia: boca entreoberta («o»), boca oberta («a») i ulls tancats (parpelleig).
-   La boca segueix l'envolupant de l'àudio (manifest de veus) i els ulls parpellegen cada 2,5–5,5 s. */
+   1) Clips de vídeo (Veo 3.1 Lite, a partir de la mateixa foto, comencen i acaben en el mateix fotograma i fan bucle):
+      «parla» mentre sona la veu i, si n'hi ha, «escolta» la resta del temps. Es mouen, gesticulen i et miren.
+   2) Si el vídeo no es pot reproduir (o l'alumne prefereix menys moviment), capes sobre la foto: boca entreoberta («o»),
+      boca oberta («a») sincronitzades amb l'envolupant de l'àudio, i ulls tancats (parpelleig cada 2,5–5,5 s). */
 let VIS = null;
+const CLIPS = { talk: ['laia', 'jordi', 'montserrat', 'pere', 'nuria', 'antoni', 'rosa', 'marc'], idle: ['laia'] };
+const clipSrc = (name, kind) => CLIPS[kind].includes(name) ? `./assets/video/pacients/${name}-${kind === 'talk' ? 'parla' : 'escolta'}.mp4` : '';
 const avatar = {
   el: null, blinkT: null, c: null,
   mount(scene) {
@@ -111,6 +116,25 @@ const avatar = {
       Object.assign(f.style, { width: `${w}px`, height: `${h}px`, left: `${(cw - w) / 2}px`, top: `${(ch - h) * 0.4}px` });
     };
     this.ro?.disconnect(); this.ro = new ResizeObserver(fit); this.ro.observe(scene); fit();
+  },
+  clips(c) {
+    const name = c.scene.replace('escena-', '');
+    for (const kind of ['talk', 'idle']) {
+      const v = $(`video.clip.${kind}`, this.el); if (!v) continue;
+      v.classList.remove('on', 'ready'); v.pause();
+      const src = fx.reduced() ? '' : clipSrc(name, kind);
+      if (!src) { v.removeAttribute('src'); v.load(); continue; }
+      v.oncanplay = () => { v.classList.add('ready'); if (kind === 'idle' && !this.talking) this.idle(); };
+      v.onerror = () => v.classList.remove('ready');
+      v.src = src; v.load();
+    }
+  },
+  /** el vídeo «parla» és a punt? (si no, es fan servir els visemes) */
+  get clipTalk() { const v = this.el && $('video.clip.talk', this.el); return v && v.classList.contains('ready') ? v : null; },
+  idle() {
+    const v = this.el && $('video.clip.idle', this.el);
+    if (!v || !v.classList.contains('ready') || this.talking) return;
+    v.classList.add('on'); v.play().catch(() => v.classList.remove('on'));
   },
   layers(c) {
     const name = c.scene.replace('escena-', ''), v = VIS?.[name]; if (!this.el) return;
@@ -129,14 +153,19 @@ const avatar = {
     who.classList.remove('in'); this.el.classList.remove('present');
     who.alt = L(`${c.name} al taulell de la farmàcia, mirant-te.`, `${c.name} en el mostrador de la farmacia, mirándote.`);
     await new Promise(r => { who.onload = r; who.onerror = r; who.src = img(c.scene); });
-    this.layers(c);
+    this.layers(c); this.clips(c);
     void who.offsetWidth; who.classList.add('in'); this.el.classList.add('present');
     this.blink();
     await wait(fx.reduced() ? 0 : 700);
   },
-  async leave() { this.stop(); $('#scene .who')?.classList.remove('in'); this.el?.classList.remove('present'); await wait(fx.reduced() ? 0 : 500); },
+  async leave() {
+    this.stop(); $('#scene .who')?.classList.remove('in'); this.el?.classList.remove('present');
+    $$('video.clip', this.el || document).forEach(v => { v.classList.remove('on'); v.pause(); });
+    await wait(fx.reduced() ? 0 : 500);
+  },
   mouth(level) {
     if (!this.el) return;
+    if (this.clipTalk?.classList.contains('on')) { this.mouth0(); return; }
     const a = $('.vis.mouth-a', this.el), o = $('.vis.mouth-o', this.el);
     a?.classList.toggle('on', level >= 6); o?.classList.toggle('on', level >= 3 && level < 6);
   },
@@ -150,7 +179,22 @@ const avatar = {
       this.blink();
     }, 2500 + Math.random() * 3000);
   },
-  speaking(on) { this.el?.classList.toggle('speaking', !!on); if (!on) this.mouth(0); },
+  mouth0() { if (this.el) $$('.vis.mouth-a, .vis.mouth-o', this.el).forEach(m => m.classList.remove('on')); },
+  speaking(on) {
+    this.talking = !!on;
+    this.el?.classList.toggle('speaking', !!on);
+    const v = this.clipTalk, idle = this.el && $('video.clip.idle', this.el);
+    if (on && v) {
+      this.mouth0();
+      if (!v.classList.contains('on')) { try { v.currentTime = 0; } catch { /* */ } }
+      v.play().then(() => { if (this.talking) v.classList.add('on'); }).catch(() => v.classList.remove('on'));
+    } else if (!on) {
+      if (v) { v.classList.remove('on'); setTimeout(() => { if (!this.talking) v.pause(); }, 260); }
+      this.mouth(0);
+      if (idle) this.idle();
+    }
+    if (on && idle?.classList.contains('on')) setTimeout(() => { if (this.talking && v?.classList.contains('on')) { idle.classList.remove('on'); idle.pause(); } }, 300);
+  },
   quiet() { this.speaking(false); subs(''); },
   stop() { clearTimeout(this.blinkT); this.quiet(); },
 };

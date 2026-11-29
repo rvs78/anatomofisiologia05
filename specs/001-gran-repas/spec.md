@@ -55,7 +55,7 @@ Notació: `REQ-xx`; criteris d'acceptació en format **Donat / Quan / Aleshores*
 
 ### P1 · Farmàcia de guàrdia (REQ-20 a REQ-27)
 
-**REQ-20 (M)** Escena realista: fotografia il·lustrada de la farmàcia des del taulell i del pacient de cada cas (IA, mateix fons). El pacient està «viu»: et mira, respira, parpelleja i mou els llavis sincronitzats amb l'àudio (capes de boca i ulls generades amb IA sobre la mateixa foto), amb subtítols karaoke sobre l'escena. Sense motor 3D (lleuger per a mòbils i portàtils del centre). Pendent opcional: clips de vídeo amb moviment real (Veo / HeyGen) si es pot baixar el resultat (vegeu plan.md).
+**REQ-20 (M)** Escena realista: fotografia il·lustrada de la farmàcia des del taulell i del pacient de cada cas (IA, mateix fons). El pacient està «viu»: et mira, respira, parpelleja i mou els llavis sincronitzats amb l'àudio (capes de boca i ulls generades amb IA sobre la mateixa foto), amb subtítols karaoke sobre l'escena. Quan parla es reprodueix un clip de vídeo real del pacient (Veo 3.1 Lite, en bucle, sense so) que gesticula i et mira; si el vídeo no carrega o l'alumne prefereix menys moviment, es fan servir les capes de visemes. Sense motor 3D (lleuger per a mòbils i portàtils del centre).
 
 **REQ-21 (M)** 8 casos reals de taulell, cadascun amb els passos:
 1. **Arribada** — el pacient explica què li passa (veu + subtítol).
