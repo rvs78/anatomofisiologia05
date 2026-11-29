@@ -1,0 +1,149 @@
+"""Prova de punta a punta amb Playwright: entra, fa P1 (8 pacients + repte) i P2 (4 estacions + cas integrador),
+obre els informes i en desa el PDF. Captures a la carpeta indicada.
+Ús: python3 -m http.server 8765 &  python3 tests/e2e.py http://localhost:8765/ shots
+"""
+import asyncio, sys, os, random
+from playwright.async_api import async_playwright
+
+URL = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8765/') + '?no3d'
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'shots'
+os.makedirs(OUT, exist_ok=True)
+random.seed(4)
+TEXT = ("Primer li explicaria amb calma que cal anar al metge perquè hi ha un risc d'infecció o de lesió, "
+        "i li donaria consells d'higiene: rentar-se les mans, no compartir tovalloles, mirar-se cada dia i tornar si empitjora.")
+
+
+async def solve_drag(pg, eng):
+    """Prova cada cromo en cada destí fins que encaixa (toc-toc). Els distractors no encaixen enlloc."""
+    skip = set()
+    for _ in range(120):
+        if await eng.query_selector('[data-next]'): return
+        chips = [c for c in await eng.query_selector_all('.chip:not(.used)') if (await c.inner_text()) not in skip]
+        if not chips: return
+        chip = chips[0]
+        placed = False
+        for t in await eng.query_selector_all('.drop:not(.filled)'):
+            await chip.click()
+            await t.click(force=True)
+            await pg.wait_for_timeout(40)
+            if await chip.evaluate('c => c.classList.contains("used")'):
+                placed = True; break
+        if not placed: skip.add(await chip.inner_text())
+
+
+async def solve_engine(pg, eng):
+    if await eng.query_selector('.picks'):
+        picks = await eng.query_selector_all('.pick')
+        for p in picks[:3]: await p.click()
+        await (await eng.query_selector('[data-ask]')).click()
+        await pg.wait_for_selector('#answers [data-next]', timeout=90000)
+        await pg.click('#answers [data-next]'); return
+    if await eng.query_selector('.quizbar'):
+        while True:
+            opt = await eng.query_selector('.opt:not([disabled])')
+            if not opt: break
+            await (await eng.query_selector_all('.opt'))[random.randrange(4)].click()
+            await pg.click('[data-next]')
+            await pg.wait_for_timeout(60)
+            if not await pg.query_selector('.quizbar'): return
+        return
+    if await eng.query_selector('.options'):
+        opts = await eng.query_selector_all('.opt')
+        await opts[random.randrange(len(opts))].click()
+    elif await eng.query_selector('.tflist'):
+        for li in await eng.query_selector_all('.tflist li'):
+            await (await li.query_selector('.tfv' if random.random() < .6 else '.tff')).click()
+    elif await eng.query_selector('textarea'):
+        p = await eng.query_selector('[name=partner]')
+        if p: await p.fill('Company de prova')
+        await (await eng.query_selector('textarea')).fill(TEXT)
+        await (await eng.query_selector('[data-send]')).click()
+        for g in await eng.query_selector_all('.seg'):
+            await (await g.query_selector_all('button'))[random.randrange(2)].click()
+        await (await eng.query_selector('[data-save]')).click(); return
+    elif await eng.query_selector('.region:not(.static)'):
+        ids = await eng.eval_on_selector_all('.region:not(.static)', 'rs => [...new Set(rs.map(r => r.dataset.v))]')
+        for i in ids:
+            if await eng.query_selector('[data-next]'): break
+            await eng.eval_on_selector(f'.region[data-v="{i}"]', 'r => r.dispatchEvent(new MouseEvent("click", {bubbles: true}))')
+            await pg.wait_for_timeout(30)
+    elif await eng.query_selector('.chip'):
+        await solve_drag(pg, eng)
+    nxt = await eng.wait_for_selector('[data-next]', timeout=8000)
+    await nxt.click()
+
+
+async def run_p1(pg):
+    await pg.click('[data-go=p1]')
+    for n in range(8):
+        await pg.wait_for_selector('#task [data-next]:not([disabled]), #task .picks', timeout=60000)
+        if n == 0: await pg.wait_for_timeout(1500); await pg.screenshot(path=f'{OUT}/p1-arribada.png')
+        await pg.click('#task [data-next]')          # arribada → anamnesi
+        steps = 0
+        while True:
+            await pg.wait_for_timeout(150)
+            if await pg.query_selector('#task .fitxa'): break
+            eng = await pg.query_selector('#task .engine')
+            if n == 0 and steps in (1, 2, 3): await pg.screenshot(path=f'{OUT}/p1-pas{steps}.png')
+            await solve_engine(pg, eng); steps += 1
+        if n == 0: await pg.screenshot(path=f'{OUT}/p1-fitxa.png')
+        await pg.click('#task .fitxa [data-next]')
+    await pg.wait_for_selector('#task textarea', timeout=60000)
+    await solve_engine(pg, await pg.query_selector('#task .engine'))
+    await pg.click('[data-rep]')
+
+
+async def run_p2(pg):
+    await pg.click('[data-go=p2]')
+    for sid in ['ra1', 'ra2', 'ra3', 'ra4', 'boss']:
+        await pg.wait_for_selector(f'.stop[data-st={sid}]')
+        if sid == 'ra1': await pg.screenshot(path=f'{OUT}/p2-mapa.png')
+        await pg.click(f'.stop[data-st={sid}]')
+        k = 0
+        while True:
+            await pg.wait_for_timeout(120)
+            if await pg.query_selector('.insignia'): break
+            eng = await pg.query_selector('#task .engine')
+            if await eng.query_selector('.fitxagrid') or await eng.query_selector('video') or await eng.query_selector('.chat'):
+                if sid == 'ra1' and k == 0: await pg.screenshot(path=f'{OUT}/p2-fitxa.png', full_page=True)
+                await pg.click('#task [data-next]'); k += 1; continue
+            if sid in ('ra1', 'ra2', 'ra4') and k in (2, 3): await pg.screenshot(path=f'{OUT}/p2-{sid}-{k}.png', full_page=True)
+            await solve_engine(pg, eng); k += 1
+        if sid == 'ra4': await pg.screenshot(path=f'{OUT}/p2-insignia.png')
+        await pg.click('#task [data-map]')
+    await pg.click('[data-rep]')
+
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'])
+        pg = await b.new_page(viewport={'width': 1440, 'height': 900})
+        errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '404' not in m.text else None)
+        await pg.goto(URL)
+        await pg.evaluate('localStorage.clear(); localStorage.setItem("granrepas-veu", "off")')
+        await pg.reload()
+        await pg.fill('[name=name]', 'Alumna Prova'); await pg.fill('[name=email]', 'alumna.prova@isvh.cat')
+        await pg.fill('[name=password]', 'alumnesfar'); await pg.fill('[name=group]', 'taula3')
+        await pg.click('#login [type=submit]'); await pg.wait_for_timeout(400)
+        await pg.screenshot(path=f'{OUT}/instruccions.png'); await pg.keyboard.press('Escape')
+        # consulta entre iguals
+        await pg.click('#tools [data-t=peer]'); await pg.fill('.modal [name=with]', 'Marta'); await pg.fill('.modal [name=what]', 'Diferència entre signe i símptoma'); await pg.click('.modal [data-ok]')
+        await run_p1(pg)
+        await pg.wait_for_selector('.report'); await pg.wait_for_timeout(600)
+        await pg.screenshot(path=f'{OUT}/informe-p1.png', full_page=True)
+        await pg.pdf(path=f'{OUT}/informe-p1.pdf', format='A4', print_background=True)
+        await pg.click('#tools [data-t=home]')
+        await run_p2(pg)
+        await pg.wait_for_selector('.report'); await pg.wait_for_timeout(600)
+        await pg.pdf(path=f'{OUT}/informe-p2.pdf', format='A4', print_background=True)
+        await pg.click('#tools [data-t=stats]'); await pg.wait_for_timeout(300); await pg.screenshot(path=f'{OUT}/estadistiques.png')
+        await pg.keyboard.press('Escape'); await pg.click('#tools [data-t=home]'); await pg.wait_for_timeout(300); await pg.screenshot(path=f'{OUT}/inici.png')
+        grade = await pg.evaluate('JSON.parse(localStorage.getItem("far-granrepas-v1:alumna.prova@isvh.cat")).log.length')
+        print('entrades al registre:', grade)
+        print('ERRORS:', errs[:10] if errs else 'cap')
+        await b.close()
+        if errs: sys.exit(1)
+
+asyncio.run(main())

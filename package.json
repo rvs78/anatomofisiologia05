@@ -1,0 +1,1 @@
+{"type":"module","name":"gran-repas","private":true,"scripts":{"check":"node tests/check.mjs","e2e":"python3 tests/e2e.py","voices":"python3 tools/gen_voices.py"}}

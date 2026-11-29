@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Portades de l'app (tools/covers.py en fa captures): ?c=farmacia | expedicio | granrepas -->
+<html lang="ca"><head><meta charset="utf-8"><base href="../"><link rel="stylesheet" href="styles.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<style>
+ body{margin:0;background:#22194d} #c{width:1600px;height:800px;position:relative;overflow:hidden}
+ .scene{position:absolute;inset:0} .exp{position:absolute;inset:0;background:#22194d radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.4px) 0 0/34px 34px}
+ .exp .road{position:absolute;inset:0;width:100%;height:100%} .exp .road path{fill:none;stroke:#ffd86b;stroke-width:10;stroke-dasharray:22 18;stroke-linecap:round}
+ .medal{position:absolute;width:250px;height:250px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 12px var(--c),0 30px 50px -20px #000;overflow:hidden;display:grid;place-items:center}
+ .medal svg,.medal img{width:92%;height:92%;object-fit:contain} .medal.big{width:300px;height:300px}
+ .tag{position:absolute;padding:6px 18px;border-radius:99px;background:var(--c);color:#fff;font:700 28px 'Atkinson Hyperlegible'}
+</style></head><body><div id="c"></div>
+<script type="module">
+import { figureSVG } from './js/ui.js';
+const c = new URLSearchParams(location.search).get('c') || 'farmacia', root = document.getElementById('c');
+if (c === 'farmacia' || c === 'granrepas') {
+  const { createPharmacy } = await import('./js/pharmacy3d.js');
+  root.innerHTML = '<div class="scene"></div>';
+  const ph = createPharmacy(root.querySelector('.scene'));
+  await ph.enter({ skin: 'light', hair: 0x3b2418, hairStyle: 'ponytail', shirt: 0xd9a21a, mark: 'redEye', worried: true });
+  ph.speaking(true);
+} else {
+  const med = (fig, x, y, col, ra, big) => `<div class="medal ${big ? 'big' : ''}" style="left:${x}px;top:${y}px;--c:${col}">${figureSVG(fig)}</div><span class="tag" style="left:${x + 70}px;top:${y + (big ? 320 : 270)}px;--c:${col}">${ra}</span>`;
+  root.innerHTML = `<div class="exp"><svg class="road" viewBox="0 0 1600 800"><path d="M150 560 C 300 200, 420 180, 520 260 S 760 600, 860 560 S 1060 160, 1180 220 S 1400 560, 1480 520"/></svg>
+   ${med('cell', 40, 380, '#2a5caa', 'RA1')}${med('front', 400, 90, '#6b3fa0', 'RA2')}${med('abdomen', 720, 380, '#9c3d10', 'RA3')}${med('ull', 1050, 60, '#0b7a83', 'RA4')}
+   <div class="medal" style="left:1300px;top:400px;--c:#1f8a4c;background:#1f8a4c"><svg viewBox="0 0 24 24" style="width:60%;height:60%"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" fill="#fff"/></svg></div></div>`;
+}
+document.body.dataset.ready = '1';
+</script></body></html>
