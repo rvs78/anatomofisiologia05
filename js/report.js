@@ -30,7 +30,7 @@ export function render(host, api, mode) {
     <header class="rhead">
       <div><span class="kicker">MP0061 Anatomofisiologia i Patologia Bàsiques · CFGM Farmàcia i Parafarmàcia · FAR 1L</span>
         <h1>Informe · Gran Repàs · ${esc(P.name)}</h1>
-        <p><b>${esc(S.name)}</b> · ${esc(S.email)}${S.group ? ` · codi de grup ${esc(S.group)}` : ''}</p>
+        <p><b>${esc(S.name)}</b> · ${esc(S.email)} · <b>taula ${S.taula}</b></p>
         <p class="muted">${new Date().toLocaleDateString('ca-ES', { day: 'numeric', month: 'long', year: 'numeric' })} · temps ${formatTime(t1 - t0)} · completat ${done} de ${total} (${Math.round(done / total * 100)} %)</p></div>
       <div class="gradebox"><b class="gradebig">${fmt(g.final)}</b><span>${qualif(g.final)}</span></div>
     </header>
@@ -39,10 +39,10 @@ export function render(host, api, mode) {
       <div class="comp">
         <div><span>Coneixement (${WEIGHTS.K * 100} %)</span><b>${pct(g.K)}</b></div>
         <div><span>Actuació professional (${WEIGHTS.A * 100} %)</span><b>${pct(g.A)}</b></div>
-        <div><span>Respostes obertes (${WEIGHTS.W * 100} %)</span><b>${pct(g.W)}</b></div>
+        <div><span>Respostes obertes (${WEIGHTS.W * 100} %)</span><b>${mode === 'P1' ? 'no n\'hi ha' : pct(g.W)}</b></div>
         <div><span>Punts de joc</span><b>${S.game.points}</b></div>
       </div>
-      <p class="small muted">Nota = 1 + 9 × (0,60 · coneixement + 0,25 · actuació + 0,15 · respostes obertes). Encert = encerts ÷ (encerts + errors + ½ pistes). Resposta oberta = ½ conceptes clau detectats + ½ autoavaluació.${done < total ? ' <b>Proposta no acabada: la nota es calcula amb el que s\'ha fet.</b>' : ''}</p>
+      <p class="small muted">Nota = 1 + 9 × (0,60 · coneixement + 0,25 · actuació + 0,15 · respostes obertes)${mode === 'P1' ? '; a la Farmàcia, sense respostes obertes, els pesos es reparteixen entre coneixement i actuació (0,71 / 0,29)' : ''}. Encert = encerts ÷ (encerts + errors + ½ pistes). Resposta oberta = ½ conceptes clau detectats + ½ autoavaluació.${done < total ? ' <b>Proposta no acabada: la nota es calcula amb el que s\'ha fet.</b>' : ''}</p>
     </section>
 
     <section class="rsec"><h2>Rúbrica per competències</h2>${rubricTable(rub)}
@@ -62,8 +62,8 @@ export function render(host, api, mode) {
         return `<tr><td>${esc(u.name)}</td><td>${u.s ? pct(a) : '—'}</td><td>${u.s?.t1 ? formatTime(u.s.t1 - u.s.t0) : u.s ? 'en curs' : '—'}</td>${mode === 'P1' ? `<td>${d ? `<span class="verdict ${VERDICT[d.v][1]}">${VERDICT[d.v][0]}</span>` : '—'}</td>` : ''}</tr>`;
       }).join('')}</tbody></table></section>
 
-    <section class="rsec"><h2>Respostes obertes</h2>
-      ${opens.length ? opens.map(o => `<article class="openans"><p class="q">${esc(o.prompt)}</p>${o.partner ? `<p class="small">Amb: <b>${esc(o.partner)}</b></p>` : ''}<blockquote>${esc(o.text)}</blockquote>
+    <section class="rsec"><h2>${mode === 'P1' ? 'Justificacions' : 'Respostes obertes'}</h2>
+      ${mode === 'P1' ? '<p class="muted">A la Farmàcia de guàrdia les justificacions són de resposta tancada i compten com a actuació professional.</p>' : opens.length ? opens.map(o => `<article class="openans"><p class="q">${esc(o.prompt)}</p>${o.partner ? `<p class="small">Amb: <b>${esc(o.partner)}</b></p>` : ''}<blockquote>${esc(o.text)}</blockquote>
         <p class="small">Conceptes clau: ${Math.round(o.cov * 100)} % · autoavaluació: ${o.self.map(v => v === 1 ? 'sí' : v === 0.5 ? 'en part' : 'no').join(', ')} · <b>puntuació ${Math.round(o.score * 100)} %</b></p>
         <div class="teacherbox">Valoració del professor: ☐ Correcta ☐ Parcial ☐ Incorrecta · Observacions: ______________________________</div></article>`).join('') : '<p class="muted">Encara no hi ha respostes obertes.</p>'}
     </section>
@@ -74,7 +74,7 @@ export function render(host, api, mode) {
 
     <section class="rsec two print-keep">
       <div class="coeval"><h2>Coavaluació (l'omple el company)</h2>
-        <p>Nom del company o companya: ____________________________</p>
+        <p>Nom del company o companya (taula ___): ____________________________</p>
         <p>Ha consultat i escoltat abans de respondre: ☐ Sempre ☐ Sovint ☐ Poc ☐ Mai</p>
         <p>Ha ajudat i explicat amb paraules clares: ☐ Sempre ☐ Sovint ☐ Poc ☐ Mai</p>
         <p>Una cosa que ha fet bé: ________________________________________</p>

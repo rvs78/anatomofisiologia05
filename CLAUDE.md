@@ -7,3 +7,5 @@
 5. Si canvies frases dels pacients o de les càpsules, regenera les veus (`python3 tools/gen_voices.py <prefix>`) i, per a les càpsules, `sh video/remotion/render.sh`.
 6. Sense backend: res de Supabase ni de servidors (decisió del professor, 29-11-2026).
 7. Idioma: català.
+8. Taules 1–6: tota tasca nova ha de tenir variants (`n` amb una reserva més gran o `alts`) perquè les taules tinguin exercicis semblants però diferents; `tests/check.mjs` les comprova totes sis.
+9. Ha de funcionar en mòbil, portàtil i ordinador: prova també amb `MOBILE=1 python3 tests/e2e.py`.

@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, spring } from "remotion";
+import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, spring } from "remotion";
 import timeline from "./timeline.json";
 
 export const FPS = 30;
@@ -59,19 +59,26 @@ const Pop: React.FC<{ i: number; children: React.ReactNode; style?: React.CSSPro
   return <div style={{ opacity: s, translate: `0px ${interpolate(s, [0, 1], [40, 0])}px`, ...style }}>{children}</div>;
 };
 
+const GridLines: React.FC<{ F: any }> = ({ F }) => {
+  const X = [262, 322, 448, 508], Y = [455, 535, 650, 775];
+  return <g stroke="#fffdf8" strokeWidth={2.5} strokeDasharray="7 5">{X.map((x) => <line key={`x${x}`} x1={x} y1={Y[0]} x2={x} y2={Y[3]} />)}{Y.map((y) => <line key={`y${y}`} x1={X[0]} y1={y} x2={X[3]} y2={y} />)}</g>;
+};
+
 const Figure: React.FC<{ sc: Extract<Scene, { kind: "figure" }> }> = ({ sc }) => {
   const frame = useCurrentFrame();
   const F = (timeline as any).figures[sc.fig];
-  const [vx, vy, vw, vh] = F.viewBox.split(" ").map(Number);
+  const [, , vw, vh] = F.viewBox.split(" ").map(Number);
   return (
     <div style={{ display: "flex", gap: 60, alignItems: "center", height: "100%" }}>
       <div style={{ position: "relative", height: 760, aspectRatio: `${vw} / ${vh}`, background: "#fffdf8", borderRadius: 28, boxShadow: "0 30px 60px -30px rgba(0,0,0,.55)", padding: 20 }}>
-        <Img src={staticFile(`fig-${sc.fig}.svg`)} style={{ width: "100%", height: "100%" }} />
         <svg viewBox={F.viewBox} style={{ position: "absolute", inset: 20, width: "calc(100% - 40px)", height: "calc(100% - 40px)" }}>
+          <image href={staticFile(F.img.file)} x={F.img.x} y={F.img.y} width={F.img.w} height={F.img.h} preserveAspectRatio="none" />
+          {F.grid && <GridLines F={F} />}
           {sc.hl.map((id, i) => {
             const [x, y] = F.parts[id].at;
-            const r = interpolate(frame, [10 + i * 12, 30 + i * 12], [0, sc.fig === "cell" ? 42 : 22], ease);
-            return <circle key={id} cx={x} cy={y} r={r} fill="none" stroke="#ffd86b" strokeWidth={sc.fig === "cell" ? 9 : 5} />;
+            const big = sc.fig === "cell" ? 46 : sc.fig === "abdomen" ? 14 : 30;
+            const r = interpolate(frame, [10 + i * 12, 30 + i * 12], [0, big], ease);
+            return <circle key={id} cx={x} cy={y} r={r} fill="none" stroke="#ffd86b" strokeWidth={big / 5} />;
           })}
         </svg>
       </div>
@@ -123,11 +130,11 @@ const SceneView: React.FC<{ sc: Scene }> = ({ sc }) => {
       const F = (timeline as any).figures.front;
       const p = (s: number) => interpolate(frame, [s, s + 25], [0, 1], ease);
       return <div style={{ display: "flex", gap: 60, alignItems: "center", height: "100%" }}>
-        <div style={{ position: "relative", height: 760, aspectRatio: "320 / 850", background: "#fffdf8", borderRadius: 28, padding: 20 }}>
-          <Img src={staticFile("fig-front.svg")} style={{ width: "100%", height: "100%" }} />
+        <div style={{ position: "relative", height: 760, aspectRatio: "528 / 1340", background: "#fffdf8", borderRadius: 28, padding: 20 }}>
           <svg viewBox={F.viewBox} style={{ position: "absolute", inset: 20, width: "calc(100% - 40px)", height: "calc(100% - 40px)" }}>
-            <line x1="200" y1="0" x2="200" y2={850 * p(5)} stroke="#c0396b" strokeWidth="6" />
-            <line x1="40" y1="400" x2={40 + 320 * p(70)} y2="400" stroke="#2a5caa" strokeWidth="6" />
+            <image href={staticFile(F.img.file)} x={F.img.x} y={F.img.y} width={F.img.w} height={F.img.h} preserveAspectRatio="none" />
+            <line x1="385" y1="20" x2="385" y2={20 + 1340 * p(5)} stroke="#c0396b" strokeWidth="8" />
+            <line x1="120" y1="610" x2={120 + 528 * p(70)} y2="610" stroke="#2a5caa" strokeWidth="8" />
           </svg>
         </div>
         <div style={{ display: "grid", gap: 22 }}>

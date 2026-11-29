@@ -47,6 +47,7 @@ function header() {
   const v = S.view || {};
   crumb.textContent = v.screen === 'p1' ? PROPOSALS.P1.name : v.screen === 'p2' ? PROPOSALS.P2.name : v.screen === 'report' ? 'Informe' : 'RA1 · RA2 · RA3 · RA4';
   tools.innerHTML = `
+    <button class="tbtn menu" data-t="menu" aria-expanded="false" aria-controls="tools">${ic('list')}<span>Menú</span></button>
     ${v.screen !== 'home' ? `<button class="tbtn" data-t="home">${ic('back')}<span>Inici</span></button>` : ''}
     <button class="tbtn peer" data-t="peer">${ic('users')}<span>Consulta un company</span></button>
     <button class="tbtn" data-t="gloss">${ic('book')}<span>Glossari</span></button>
@@ -57,27 +58,29 @@ function header() {
     <button class="tbtn icon" data-t="sound" aria-pressed="${fx.sound.enabled()}" title="Efectes de so">${ic(fx.sound.enabled() ? 'sound' : 'mute')}</button>
     <button class="tbtn icon" data-t="exit" title="Surt">${ic('exit')}</button>`;
   $$('.tbtn', tools).forEach(b => b.onclick = () => ({
+    menu: () => { const o = tools.classList.toggle('open'); b.setAttribute('aria-expanded', o); },
     home: () => go({ screen: 'home' }), peer: peerModal, gloss: glossaryModal, stats: statsModal, rubric: rubricModal, help: () => instructions(true),
     voice: () => { voice.toggle(); header(); }, sound: () => { fx.sound.toggle?.() ?? toggleSound(); header(); },
     exit: () => { if (confirm('Vols sortir? El progrés queda desat en aquest ordinador.')) { St.logout(); render(); } },
   })[b.dataset.t]());
+  $$('.tbtn:not(.menu)', tools).forEach(b => b.addEventListener('click', () => tools.classList.remove('open')));
   updateScore();
 }
 function toggleSound() { try { localStorage.setItem('vq-sound', fx.sound.enabled() ? 'off' : 'on'); } catch { /* */ } }
 function updateScore() {
   const S = St.get(); if (!S) return;
-  $('#score').innerHTML = `<span class="pts" title="Punts">${ic('star')} <b>${S.game.points}</b></span><span class="streak ${S.game.streak >= 3 ? 'hot' : ''}" title="Ratxa">×${S.game.streak}</span>`;
+  $('#score').innerHTML = `<button class="taulab" title="La teva taula" onclick="window.__taula?.()">Taula <b>${S.taula}</b></button><span class="pts" title="Punts">${ic('star')} <b>${S.game.points}</b></span><span class="streak ${S.game.streak >= 3 ? 'hot' : ''}" title="Ratxa">×${S.game.streak}</span>`;
 }
 
 /* ================================================================ context per als motors */
 function makeCtx(base, { onDone, rnd } = {}) {
   const S = St.get();
-  const R = rnd || seeded(hashStr(`${S.group || S.email}|${base.uid || ''}`));
+  const R = rnd || seeded(hashStr(`taula${S.taula}|${base.uid || ''}`));
   return {
     rnd: R,
     hit(meta, el) { const bonus = St.record({ m: S.mode, ...meta }, 'hit'); fx.sound.play(bonus ? 'bonus' : 'hit'); if (el) fx.burst(el, bonus ? `+${10 + bonus}` : '+10', 'gain'); updateScore(); },
     miss(meta, el, extra) { St.record({ m: S.mode, ...meta }, 'miss', extra || {}); fx.sound.play('miss'); if (el) fx.burst(el, '−3', 'loss'); updateScore(); },
-    setHint(fn) { hintFn = fn; const b = $('[data-hint]'); if (b) b.disabled = !fn; },
+    setHint(fn) { hintFn = fn; const b = $('[data-hint]'); if (b) b.hidden = !fn; },
     saveOpen(o) { St.recordOpen({ m: S.mode, ...o }); },
     previousOpen(id) { return S.opens.find(o => o.m === S.mode && o.id === id); },
     saveDecision(id, v, t) { (S.decisions ||= {})[`${S.mode}:${id}`] = { v, t }; St.save(); },
@@ -85,7 +88,7 @@ function makeCtx(base, { onDone, rnd } = {}) {
   };
 }
 function hintButton() {
-  return `<button class="btn ghost small" data-hint disabled title="Cada pista resta 5 punts">${ic('bulb')} Pista <small>−5</small></button>`;
+  return `<button class="btn ghost small" data-hint hidden title="Cada pista resta 5 punts">${ic('bulb')} Pista <small>−5</small></button>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-hint]'); if (!b || !hintFn) return;
@@ -116,10 +119,9 @@ function login() {
       <label class="field">Nom i cognoms<input name="name" autocomplete="name" required></label>
       <label class="field">Correu del centre<input name="email" type="email" autocomplete="email" placeholder="nom.cognom@isvh.cat" required></label>
       <label class="field">Contrasenya de classe<input name="password" type="password" autocomplete="current-password" required></label>
-      <label class="field">Codi de grup <small>(el mateix que el company del costat)</small><input name="group" maxlength="12" placeholder="p. ex. TAULA3" autocomplete="off"></label>
       <div class="fb ko" id="fb" hidden></div>
       <button class="btn big" type="submit">${ic('arrow')} Comença</button>
-      <p class="muted small">El progrés es desa en aquest ordinador. Amb el mateix codi de grup, tu i el company veureu els mateixos casos en el mateix ordre per poder-los comentar.</p>
+      <p class="muted small">El progrés es desa en aquest navegador. En entrar et tocarà una <b>taula del 1 al 6</b>: els companys amb el mateix número tenen els mateixos exercicis.</p>
     </form>
   </section>`;
   const last = St.lastUser(); if (last) $('[name=email]').value = last;
@@ -130,8 +132,7 @@ function login() {
     if (!name) return fail('Escriu el teu nom i cognoms.');
     if (!EMAIL_RE.test(email)) return fail('Fes servir el correu del centre (@isvh.cat).');
     if (f.get('password') !== PASSWORD) return fail('La contrasenya no és correcta. Demana-la al professor.');
-    const group = String(f.get('group') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
-    St.start(email, name, group); fx.sound.play('level');
+    St.start(email, name); fx.sound.play('level');
     render();
     if (!St.get().seen.instructions) instructions();
   };
@@ -159,10 +160,10 @@ function home() {
   app.innerHTML = `
   <section class="home">
     <div class="hello">
-      <div><span class="kicker">Hola, ${esc(S.name.split(' ')[0])}${S.group ? ` · codi de grup <b>${esc(S.group)}</b>` : ''}</span>
+      <div class="taulabig" title="Número de taula">Taula<b>${S.taula}</b></div><div><span class="kicker">Hola, ${esc(S.name.split(' ')[0])}</span>
       <h1>Tria la proposta que t'ha indicat el professor</h1>
       <p>Totes dues repassen els quatre RA i acaben amb un informe en PDF per lliurar a Classroom.</p></div>
-      <div class="hellotools"><button class="btn ghost dark" data-x="help">${ic('help')} Instruccions</button><button class="btn ghost dark" data-x="rubric">${ic('list')} Rúbrica</button><button class="btn ghost dark" data-x="group">${ic('users')} ${S.group ? 'Canvia el codi' : 'Posa un codi de grup'}</button></div>
+      <div class="hellotools"><button class="btn ghost dark" data-x="help">${ic('help')} Instruccions</button><button class="btn ghost dark" data-x="rubric">${ic('list')} Rúbrica</button><button class="btn ghost dark" data-x="group">${ic('users')} Taula ${S.taula}</button></div>
     </div>
     <div class="pcards">${card(PROPOSALS.P1, p1done, CASES.length, g1, 'p1', 'portada-farmacia')}${card(PROPOSALS.P2, p2done, STATIONS.length + 1, g2, 'p2', 'portada-expedicio')}</div>
     <section class="tips card"><h3>${ic('bulb')} Recomanacions per treballar bé</h3><ol>${TIPS.map(([h, p]) => `<li><b>${esc(h)}.</b> ${esc(p)}</li>`).join('')}</ol></section>
@@ -172,11 +173,14 @@ function home() {
   $$('[data-x]').forEach(b => b.onclick = () => ({ help: () => instructions(true), rubric: rubricModal, group: groupModal })[b.dataset.x]());
 }
 
+window.__taula = () => groupModal();
 function groupModal() {
   const S = St.get();
-  const { el, close } = modal(`<h2>${ic('users')} Codi de grup</h2><p>Escriu el mateix codi que el company del costat. Amb el mateix codi veureu els mateixos pacients i les mateixes opcions, en el mateix ordre.</p>
-    <label class="field">Codi<input name="g" maxlength="12" value="${esc(S.group)}" autofocus></label><div class="row end"><button class="btn" data-ok>${ic('check')} Desa</button></div>`, { label: 'Codi de grup' });
-  $('[data-ok]', el).onclick = () => { S.group = $('[name=g]', el).value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); St.save(); close(); render(); };
+  const { el, close } = modal(`<h2>${ic('users')} La teva taula: ${S.taula}</h2>
+    <p>Hi ha <b>6 taules</b> amb exercicis semblants però diferents. Els companys amb el <b>mateix número</b> tenen exactament els mateixos exercicis: per demanar ajuda, pregunta a la classe «qui té la taula ${S.taula}?».</p>
+    <p class="muted small">Només cal canviar-la si el professor t'ho indica. En canviar de taula, els exercicis que encara no has fet seran els de la nova taula.</p>
+    <div class="taulapick">${[1, 2, 3, 4, 5, 6].map(n => `<button class="btn ${n === S.taula ? '' : 'ghost'}" data-t="${n}">${n}</button>`).join('')}</div>`, { label: 'Taula' });
+  $$('[data-t]', el).forEach(b => b.onclick = () => { S.taula = +b.dataset.t; St.save(); close(); render(); });
 }
 
 /* ================================================================ instruccions */
@@ -184,11 +188,11 @@ function instructions(force = false) {
   const S = St.get();
   const pages = [
     ['Benvinguda', `<p>Avui fas un <b>repàs de 2 hores</b> dels quatre resultats d'aprenentatge del trimestre:</p><div class="rarow big">${Object.entries(RA).map(([k, r]) => `<span class="rapill" style="--ra:${r.color}">${k} · ${esc(r.name)}</span>`).join('')}</div><p>El professor et dirà quina proposta fas: <b>Farmàcia de guàrdia</b> o <b>Expedició pel cos</b>.</p>`],
-    ['Farmàcia de guàrdia', `<p>Ets al taulell. Arriben <b>8 pacients</b>. Per a cadascun:</p><ol class="flow"><li>${ic('voice')} L'escoltes (té veu i subtítols).</li><li>${ic('chat')} Tries <b>3 preguntes</b> d'anamnesi.</li><li>${ic('body')} Localitzes el problema al cos.</li><li>${ic('cell')} Analitzes: signes, termes, estructures, teixits.</li><li>${ic('cross')} Decideixes: consell, farmacèutic, metge o urgències.</li><li>${ic('card')} Ho justifiques per escrit.</li></ol><p class="note">${ic('alert')} El tècnic no diagnostica ni recepta. Si hi ha un signe d'alarma, es deriva.</p>`],
+    ['Farmàcia de guàrdia', `<p>Ets al taulell. Arriben <b>8 pacients</b>. Per a cadascun:</p><ol class="flow"><li>${ic('voice')} L'escoltes (té veu i subtítols).</li><li>${ic('chat')} Tries les <b>2 preguntes</b> més importants.</li><li>${ic('body')} Localitzes el problema al cos.</li><li>${ic('cell')} Analitzes: signes, termes, estructures, teixits.</li><li>${ic('cross')} Decideixes: consell, farmacèutic, metge o urgències.</li><li>${ic('card')} Tries com li ho expliques (1 o 2 respostes).</li></ol><p class="note">${ic('alert')} El tècnic no diagnostica ni recepta. Si hi ha un signe d'alarma, es deriva.</p>`],
     ['Expedició pel cos', `<p>Cinc parades: <b>Cèl·lula → Topografia → Malaltia → Sentits → Cas integrador</b>. A cada estació:</p><ol class="flow"><li>${ic('card')} Una <b>fitxa</b> de consulta.</li><li>${ic('film')} Una <b>càpsula</b> de vídeo amb veu.</li><li>${ic('star')} De 5 a 7 <b>reptes</b>: test, arrossegar, classificar, ordenar, relacionar i una pregunta oberta.</li></ol><p>Les estacions es fan en l'ordre que vulguis. El cas integrador s'obre quan n'has acabat tres.</p>`],
-    ['Punts, nota i rúbrica', `<table class="mini"><tr><td>Encert</td><td><b>+10</b></td></tr><tr><td>Error</td><td><b>−3</b></td></tr><tr><td>Pista</td><td><b>−5</b></td></tr><tr><td>3 encerts seguits</td><td><b>+15</b></td></tr></table><p>Els punts són per motivar-te. La <b>nota</b> (1–10) es calcula amb el coneixement (60 %), l'actuació al taulell (25 %) i les respostes obertes (15 %). La <b>rúbrica</b> mostra el teu nivell (AE, AN, AS, NA) en set criteris.</p>`],
-    ['Treballar en parella', `<p>Cadascú amb el seu portàtil, però <b>no estàs sol</b>:</p><ul><li>Amb el mateix <b>codi de grup</b> tu i el company veieu els mateixos casos.</li><li>Abans de fer servir una pista, prem <b>${ic('users')} Consulta un company</b>, parleu-ne i apunta què heu aclarit. No resta punts i compta per a la rúbrica de cooperació.</li><li>Si ajudes algú, registra-ho també.</li></ul>`],
-    ['Lliurament', `<p>Quan acabis, obre l'<b>Informe</b>, prem <b>${ic('pdf')} Desa en PDF</b> (a la finestra d'impressió, tria «Desa com a PDF») i puja el fitxer a la tasca de <b>Google Classroom</b>.</p><p>Abans d'imprimir, demana al company que t'ompli el quadre de <b>coavaluació</b> o fes-ho a mà sobre el PDF.</p>`],
+    ['Punts, nota i rúbrica', `<table class="mini"><tr><td>Encert</td><td><b>+10</b></td></tr><tr><td>Error</td><td><b>−3</b></td></tr><tr><td>Pista</td><td><b>−5</b></td></tr><tr><td>3 encerts seguits</td><td><b>+15</b></td></tr></table><p>Els punts són per motivar-te. La <b>nota</b> (1–10) es calcula amb el coneixement (60 %), l'actuació professional (25 %) i les respostes obertes de l'Expedició (15 %). La <b>rúbrica</b> mostra el teu nivell (AE, AN, AS, NA) en set criteris.</p>`],
+    ['La teva taula', `<p>Cadascú amb el seu portàtil, però <b>no estàs sol</b>:</p><ul><li>T'ha tocat la <b>taula ${S.taula}</b>. Hi ha 6 taules amb exercicis semblants; els companys amb el <b>mateix número</b> tenen exactament els mateixos.</li><li>Per demanar ajuda, pregunta «qui té la taula ${S.taula}?» i resoleu-ho junts. Després prem <b>${ic('users')} Consulta un company</b> i apunta què heu aclarit: no resta punts i compta per a la rúbrica de cooperació.</li><li>Si ajudes algú, registra-ho també.</li></ul>`],
+    ['Lliurament', `<p>Quan acabis, obre l'<b>Informe</b>, prem <b>${ic('pdf')} Desa en PDF</b> (a la finestra d'impressió, tria «Desa com a PDF») i puja el fitxer a la tasca de <b>Google Classroom</b>.</p><p>Abans d'imprimir, demana a un company de la teva taula que t'ompli el quadre de <b>coavaluació</b> (també es pot fer a mà sobre el PDF).</p>`],
   ];
   let i = 0;
   const { el, close } = modal(`<div class="envelope"><div class="envhead"><span class="kicker">Instruccions</span><h2></h2></div><div class="envbody"></div>
@@ -211,6 +215,7 @@ function peerModal() {
   const { el, close } = modal(`<h2>${ic('users')} Consulta un company</h2>
     <div class="seg wide" role="group"><button class="on" data-type="consult">He consultat un company</button><button data-type="help">He ajudat un company</button></div>
     ${currentItem ? `<p class="muted small">Tasca actual: ${esc(currentItem.label || currentItem.id)}</p>` : ''}
+    <p class="muted small">Pregunta a la classe «qui té la taula ${S.taula}?»: tenen els mateixos exercicis que tu.</p>
     <label class="field">Amb qui?<input name="with" autofocus autocomplete="off" placeholder="Nom del company o companya"></label>
     <label class="field">Què heu aclarit?<textarea name="what" rows="3" placeholder="Una frase: p. ex. «la diferència entre signe i símptoma»"></textarea></label>
     <label class="check"><input type="checkbox" name="helped" checked> M'ha servit (o li ha servit)</label>

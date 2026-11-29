@@ -1,11 +1,12 @@
 // Estat de l'alumne (localStorage). Una clau per correu: diversos alumnes poden fer servir el mateix portàtil.
 import { applyScore } from './grading.js';
+import { randomTaula } from './variants.js';
 
-const ROOT = 'far-granrepas-v1';
+const ROOT = 'far-granrepas-v2';
 let S = null;
 
-const blank = (email, name, group) => ({
-  v: 1, email, name, group: group || '', created: Date.now(),
+const blank = (email, name) => ({
+  v: 2, email, name, taula: randomTaula(), created: Date.now(),
   mode: null, view: { screen: 'home' },
   P1: { cases: {}, idx: 0, t0: null, t1: null, duo: null },
   P2: { st: {}, t0: null, t1: null },
@@ -21,10 +22,10 @@ export function load(email) {
   try { const raw = localStorage.getItem(key(email)); return raw ? JSON.parse(raw) : null; } catch { return null; }
 }
 export function lastUser() { try { return localStorage.getItem(`${ROOT}:last`); } catch { return null; } }
-export function start(email, name, group) {
-  S = load(email) || blank(email, name, group);
+export function start(email, name) {
+  S = load(email) || blank(email, name);
   if (name) S.name = name;
-  if (group != null) S.group = group;
+  if (!S.taula) S.taula = randomTaula();
   try { localStorage.setItem(`${ROOT}:last`, email); } catch { /* sense emmagatzematge */ }
   save(); return S;
 }

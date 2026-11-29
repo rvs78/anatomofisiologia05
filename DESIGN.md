@@ -30,7 +30,7 @@ Cada ítem porta una «pastilla» RA amb el seu color: l'alumne veu en tot momen
 ```
 Entrada (correu @isvh.cat + contrasenya de classe + codi de grup)
    └─ Panell d'inici: dues targetes grans (P1 / P2) · instruccions · recomanacions · rúbrica · estadístiques
-        ├─ P1 Farmàcia de guàrdia: escena 3D (esquerra 58 %) + panell de conversa i tasca (dreta 42 %)
+        ├─ P1 Farmàcia de guàrdia: escena realista (esquerra 55 %) + panell de conversa i tasca (dreta 45 %); en mòbil, en columna
         │     passos: Arribada → Anamnesi → Localitza → Analitza → Decideix → Justifica → Fitxa del cas
         └─ P2 Expedició pel cos: mapa de 5 parades → estació: Fitxa · Càpsula · 5 reptes · Insígnia
    └─ Informe (A4 imprimible): nota, domini per RA i CA, rúbrica, estadístiques, respostes obertes, coavaluació
@@ -38,7 +38,7 @@ Entrada (correu @isvh.cat + contrasenya de classe + codi de grup)
 
 - **Capçalera fixa**: marca, proposta actual, punts, ratxa, temps, botons *Consulta un company*, *Glossari*, *Instruccions*, so, sortir.
 - **Panell de tasca**: objectiu en una frase → consigna → interacció → botons *Pista* (−5) i *Comprova*.
-- **Escena 3D (P1)**: taulell de fusta, prestatges amb capses de colors, creu verda que gira, porta corredissa; el pacient és un retrat il·lustrat sobre un panell que entra amb la porta. Càmera fixa amb un lleuger moviment de respiració. Sense WebGL → il·lustració fixa de la farmàcia.
+
 - **Bafarades**: el pacient parla en bafarades amb subtítol i botó de tornar a escoltar; el tècnic (alumne) respon triant targetes.
 
 ## 3. Motion
@@ -48,5 +48,6 @@ Entrada de cromos amb `fx.fly`, encert amb `fx.stick` + so `hit`, error amb `fx.
 ## 4. Imatges
 
 - Làmines de l'ull, l'orella, la pell, la llengua i el nas: les de `anatomofisiologia04` (`assets/laminas/`) amb els mateixos punts d'ancoratge.
-- Cèl·lula, cos humà (anterior/posterior) i abdomen en 9 regions: SVG propi (`data/drawings.js`), amb els punts calculats des de la geometria.
-- Retrats dels pacients: il·lustració editorial plana, mateixa paleta, generada amb IA i marcada «Il·lustració generada amb IA».
+- Cèl·lula, cos humà (anterior/posterior) i abdomen en 9 regions: il·lustracions realistes generades amb IA a partir de plantilles pròpies; zones i punts situats sobre cada imatge (`data/drawings.js`).
+- Farmàcia i pacients: escenes fotorealistes generades amb IA sobre un mateix fons, marcades «Imatge generada amb IA».
+- **Taula**: insígnia groga a la capçalera («Taula 4») i targeta gran a l'inici.

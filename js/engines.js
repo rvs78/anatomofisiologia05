@@ -158,7 +158,7 @@ export function cloze(host, cfg, ctx) {
 export function region(host, cfg, ctx) {
   const F = FIGURES[cfg.figure], need = new Set(cfg.answer);
   host.innerHTML = `${head(cfg, esc(cfg.prompt))}<div class="figbox regionbox">${figureSVG(cfg.figure, { mode: 'regions' })}</div>
-    <p class="muted small">${cfg.figure === 'abdomen' ? "L'abdomen es veu de cara: la dreta del pacient és a l'esquerra de la pantalla." : "Vista en posició anatòmica: la dreta del pacient és a l'esquerra de la pantalla."}</p><div class="fbslot"></div>`;
+    <p class="muted small">${cfg.figure === 'back' ? "Vista posterior (d'esquena): la dreta del pacient és a la dreta de la pantalla." : cfg.figure === 'abdomen' ? "L'abdomen es veu de cara: la dreta del pacient és a l'esquerra de la pantalla." : "Vista anterior en posició anatòmica: la dreta del pacient és a l'esquerra de la pantalla."}</p><div class="fbslot"></div>`;
   const found = new Set();
   const pick = el => {
     const id = el.dataset.v;
@@ -177,6 +177,7 @@ export function region(host, cfg, ctx) {
       toast(`${ic('x')} Aquesta és la ${esc(F.parts[id].name.toLowerCase())}.`, 'ko', 2600);
     }
   };
+  $('svg.figure', host).addEventListener('click', e => { if (!e.target.closest('.region')) toast('Toca just a sobre de la zona del cos (les zones tenen una vora puntejada).', 'info'); });
   $$('.region', host).forEach(r => { r.addEventListener('click', () => pick(r)); r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r); } }); });
   ctx.setHint(() => {
     const id = [...need].find(a => !found.has(a)); if (!id) return null;
@@ -209,13 +210,13 @@ export function open(host, cfg, ctx) {
       <h4>Autoavalua't amb la llista de control</h4>
       <ul class="checklist">${cfg.checklist.map((c, i) => `<li><span>${esc(c)}</span><div class="seg" role="group" data-i="${i}">
         <button data-s="1">Sí</button><button data-s="0.5">En part</button><button data-s="0">No</button></div></li>`).join('')}</ul>
-      <div class="row end"><button class="btn" data-save disabled>${ic('check')} Desa i continua</button></div>`;
+      <div class="row end"><button class="btn" data-save>${ic('check')} Desa i continua</button></div>`;
     const self = cfg.checklist.map(() => null);
     $$('.seg', box).forEach(g => $$('button', g).forEach(b => b.onclick = () => {
       $$('button', g).forEach(x => x.classList.toggle('on', x === b)); self[+g.dataset.i] = +b.dataset.s;
-      $('[data-save]', box).disabled = self.some(v => v == null);
     }));
     $('[data-save]', box).onclick = () => {
+      if (self.some(v => v == null)) { toast(`${ic('x')} Valora cada punt de la llista (Sí, En part o No).`, 'ko'); $$('.seg', box).forEach((g, i) => self[i] == null && fx.shake(g)); return; }
       const score = openScore(cov, self);
       ctx.saveOpen({ id: cfg.uid, ca: cfg.ca, ra: raOf(cfg.ca), prompt: cfg.prompt, text: ta.value.trim(), cov, self, score, partner: cfg.partner ? $('[name=partner]', host).value.trim() : undefined });
       fx.sound.play(score >= 0.7 ? 'bonus' : 'hint');
@@ -256,4 +257,34 @@ export function decide(host, cfg, ctx) {
   });
 }
 
-export const ENGINES = { mcq, tf, bins, label, match, order, cloze, region, open, quiz, decide };
+/* ------------------------------------------------------------------ triar una o dues respostes correctes */
+export function multi(host, cfg, ctx) {
+  const opts = shuffle(cfg.options.map((o, i) => ({ ...o, i })), ctx.rnd), N = cfg.options.filter(o => o.ok).length;
+  host.innerHTML = `${head(cfg, esc(cfg.prompt))}<p class="muted small">Tria ${N === 1 ? '<b>1 resposta</b>' : `<b>${N} respostes</b>`} i prem «Comprova».</p>
+    <div class="options multi">${opts.map(o => `<button class="opt" data-i="${o.i}" aria-pressed="false">${ic('check', 'tick')}<span>${esc(o.t)}</span></button>`).join('')}</div>
+    <div class="row end"><span class="muted small picked">0 de ${N}</span><button class="btn" data-check>${ic('check')} Comprova</button></div><div class="fbslot"></div>`;
+  const chosen = new Set();
+  ctx.setHint(() => { const k = cfg.options.findIndex((o, i) => o.ok && !chosen.has(i)); if (k < 0) return null; $(`.opt[data-i="${k}"]`, host)?.classList.add('hinted'); return 'Aquesta opció és correcta.'; });
+  $$('.opt', host).forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (chosen.has(i)) chosen.delete(i); else { if (chosen.size >= N) { if (N === 1) { chosen.clear(); $$('.opt', host).forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); } else { fx.shake(b); toast(`Només pots triar ${N} respostes. Desmarca'n una.`, 'info'); return; } } chosen.add(i); }
+    b.classList.toggle('on', chosen.has(i)); b.setAttribute('aria-pressed', chosen.has(i));
+    $('.picked', host).textContent = `${chosen.size} de ${N}`;
+  });
+  $('[data-check]', host).onclick = () => {
+    if (chosen.size !== N) { fx.shake($('.options', host)); toast(`Tria ${N === 1 ? '1 resposta' : `${N} respostes`} abans de comprovar.`, 'info'); return; }
+    ctx.setHint(null); $('[data-check]', host).remove();
+    let good = 0;
+    cfg.options.forEach((o, i) => {
+      const b = $(`.opt[data-i="${i}"]`, host); b.disabled = true;
+      const m = meta(cfg, { id: `${cfg.uid}.${i}` });
+      if (o.ok) { b.classList.add('right'); if (chosen.has(i)) { ctx.hit(m, b); good++; } else ctx.miss(m, b); }
+      else if (chosen.has(i)) { b.classList.add('wrong'); ctx.miss(m, b); }
+      if (o.why && (o.ok || chosen.has(i))) b.insertAdjacentHTML('beforeend', `<small class="optwhy">${esc(o.why)}</small>`);
+    });
+    $('.fbslot', host).innerHTML = feedback(good === N, `<strong>${good === N ? 'Molt bé!' : good ? 'En part.' : 'No és correcte.'}</strong> ${good}/${N} correctes. Les respostes correctes estan marcades en verd.`);
+    finish(host, ctx);
+  };
+}
+
+export const ENGINES = { mcq, tf, bins, label, match, order, cloze, region, open, quiz, decide, multi };

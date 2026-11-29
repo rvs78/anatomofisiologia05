@@ -16,12 +16,14 @@ Notació: `REQ-xx`; criteris d'acceptació en format **Donat / Quan / Aleshores*
 | Veu | IA gratuïta (no la del navegador): Piper amb veus catalanes obertes, MP3 pregenerats |
 | Repositori | El crea el professor |
 | Contrasenya | La de les apps de FAR (`alumnesfar`), correu `@isvh.cat` |
+| Revisió (29-11-2026, tarda) | Ha de funcionar bé en mòbil, portàtil i ordinador. Fora la part en què l'alumne ha d'explicar-ho per escrit a la Farmàcia: tria 1 o 2 respostes. **Taules 1–6** a l'atzar (classe de ~26 alumnes) amb exercicis semblants; per demanar ajuda es pregunta «qui té la meva taula?». Gràfics realistes: farmàcia i pacients, cèl·lula i cos humà generats amb IA (OpenRouter); làmines RA4 de les presentacions |
 
 ## 2. Requisits comuns
 
-**REQ-01 (M) Entrada.** Correu `@isvh.cat`, contrasenya de classe i **codi de grup** opcional (2–12 caràcters).
+**REQ-01 (M) Entrada i taules.** Correu `@isvh.cat` i contrasenya de classe. En entrar, l'app assigna a l'atzar una **taula de l'1 al 6** (visible a la capçalera); el professor la pot canviar.
 - Donat un correu d'un altre domini, quan s'envia el formulari, aleshores es mostra l'error i no s'entra.
-- Donat el mateix codi de grup a dos portàtils, quan comencen P1, aleshores reben els mateixos 8 pacients en el mateix ordre i les mateixes opcions barrejades.
+- Donats dos alumnes amb la mateixa taula, quan fan P1 o P2, aleshores tenen exactament els mateixos exercicis (pacients en el mateix ordre, mateixos ítems i opcions).
+- Donats dos alumnes de taules diferents, aleshores els exercicis són del mateix tipus i dificultat però amb ítems diferents (reserves `n` i alternatives `alts`, `js/variants.js`).
 
 **REQ-02 (M) Panell d'inici** amb les dues propostes (durada, què es fa, RA que treballa), botó d'**instruccions** (sobre que s'obre la primera vegada), **recomanacions** per treballar bé (5 consells), accés a la **rúbrica** i a les **estadístiques** en directe.
 
@@ -30,7 +32,7 @@ Notació: `REQ-xx`; criteris d'acceptació en format **Donat / Quan / Aleshores*
 
 **REQ-04 (M) Puntuació de joc** (motivació): +10 encert · −3 error · −5 pista · +15 cada 3 encerts seguits; mai sota 0. **Nota** (qualificació): §4.
 
-**REQ-05 (M) Consulta entre iguals.** Botó sempre visible «Consulta un company». Obre una fitxa: amb qui (nom), què heu aclarit (text curt) i si l'ha ajudat (sí/no). No resta punts. Es registra amb l'ítem i el RA.
+**REQ-05 (M) Consulta entre iguals.** Botó sempre visible «Consulta un company»; recorda que cal buscar algú amb el mateix número de taula. Obre una fitxa: amb qui (nom), què heu aclarit (text curt) i si l'ha ajudat (sí/no). No resta punts. Es registra amb l'ítem i el RA.
 - Donat que l'alumne registra una consulta, quan acaba, aleshores l'informe la llista amb hora, ítem i resum, i compta per al criteri C7 de la rúbrica.
 - També es pot registrar «He ajudat un company» des del menú.
 
@@ -44,21 +46,23 @@ Notació: `REQ-xx`; criteris d'acceptació en format **Donat / Quan / Aleshores*
 
 **REQ-10 (M) Persistència**: el progrés es desa a cada pas; si es tanca la pestanya es continua on era. Botó «Reinicia» amb confirmació.
 
+**REQ-12 (M) Mòbil**: a menys de 900 px la capçalera es plega en un menú, l'escena va a dalt i la tasca a sota, la safata de cromos queda fixada a baix amb desplaçament horitzontal, el mapa de P2 es converteix en llista i les finestres ocupen tota la pantalla. Cap botó queda desactivat sense explicació: si falta alguna cosa, un avís diu què cal fer.
+
 **REQ-11 (S) Accessibilitat**: contrast AA, focus visible, `aria-live` en la retroacció, `prefers-reduced-motion`, objectius ≥ 44 px.
 
 ## 3. Propostes
 
 ### P1 · Farmàcia de guàrdia (REQ-20 a REQ-27)
 
-**REQ-20 (M)** Escena 3D (three.js): taulell, prestatges, creu verda, porta; el pacient entra com a retrat il·lustrat. Sense WebGL, il·lustració fixa.
+**REQ-20 (M)** Escena realista: fotografia il·lustrada de la farmàcia des del taulell i del pacient de cada cas (IA, mateix fons), amb indicador de veu. Sense 3D (més lleuger per a mòbils i portàtils del centre).
 
 **REQ-21 (M)** 8 casos reals de taulell, cadascun amb els passos:
 1. **Arribada** — el pacient explica què li passa (veu + subtítol).
-2. **Anamnesi** (`pick`) — tria 3 preguntes de 6; dues són clau, n'hi ha d'irrellevants o inadequades. El pacient respon les escollides.
+2. **Anamnesi** (`pick`) — tria les 2 preguntes més importants de 6; n'hi ha d'útils, irrellevants i inadequades. El pacient respon les escollides.
 3. **Localitza** (`region` / `cloze`) — on és el problema: regió corporal, terme de direcció o estructura (RA2).
 4. **Analitza** (1–2 motors) — signes i símptomes, terminologia, estructura afectada, teixit o cèl·lula implicats (RA1, RA3, RA4).
 5. **Decideix** (`decide`) — consell dins del paper del tècnic, passar al farmacèutic, derivar al metge o a urgències. Les decisions perilloses (no derivar davant un criteri d'alarma) resten i s'expliquen.
-6. **Justifica** (`open`) — explica-ho al pacient amb paraules senzilles o justifica la decisió.
+6. **Justifica** (`multi`) — tria com li ho expliques al pacient: 1 o 2 respostes correctes entre 5.
 7. **Fitxa del cas** — resum: què tenia, per què, què s'ha de recordar, RA treballats.
 
 **REQ-22 (M)** Cada cas toca com a mínim tres RA. Al conjunt dels 8 casos hi ha ítems dels quatre RA i de tots els CA de §4.1.
@@ -67,7 +71,7 @@ Notació: `REQ-xx`; criteris d'acceptació en format **Donat / Quan / Aleshores*
 
 **REQ-24 (M)** El tècnic no diagnostica: les opcions i retroaccions parlen de «sospita», «pot ser», «cal que el vegi el metge».
 
-**REQ-25 (S)** Final «Repte en parella»: una pregunta de síntesi per respondre amb el company (s'hi escriu el nom del company).
+**REQ-25 (S)** Repte final: 4 preguntes de signes d'alarma dels vuit pacients (de 6, segons la taula).
 
 ### P2 · Expedició pel cos (REQ-30 a REQ-36)
 

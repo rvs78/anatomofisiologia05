@@ -6,6 +6,7 @@ import { ENGINES } from './engines.js';
 import { STATIONS, BOSS } from '../data/stations.js';
 import { RA } from '../data/curriculum.js';
 import { accuracy, formatTime } from './grading.js';
+import { resolve } from './variants.js';
 
 let api = null;
 const ALL = [...STATIONS, BOSS];
@@ -92,7 +93,7 @@ function run(st, ss) {
     $('[data-next]', task).onclick = advance; return;
   }
   if (s === 'insignia') return badge(st, ss, task);
-  const cfg = { ...st.tasks[+s.slice(1)], uid };
+  const cfg = resolve({ ...st.tasks[+s.slice(1)], uid }, api.S.taula);
   St.purge('P2', uid);
   const ctx = api.makeCtx(cfg, { onDone: advance });
   task.innerHTML = '<div class="engine"></div>';

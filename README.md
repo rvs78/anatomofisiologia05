@@ -2,19 +2,19 @@
 
 Sessió de repàs de **2 hores** per al CFGM de Farmàcia i Parafarmàcia (MP0061, grup FAR 1L, ISVH · FP Vall d'Hebron). Una sola app amb **dues propostes** que el professor tria; totes dues repassen RA1 (organització del cos humà), RA2 (topografia), RA3 (la malaltia) i RA4 (els sentits i la pell) i acaben amb un **informe PDF** per lliurar a Google Classroom.
 
-**Accés:** https://rvs78.github.io/anatomofisiologia05/ · correu `@isvh.cat` + contrasenya de classe (la de les apps de FAR) + codi de grup opcional.
+**Accés:** https://rvs78.github.io/anatomofisiologia05/ · correu `@isvh.cat` + contrasenya de classe (la de les apps de FAR). Funciona en ordinador, portàtil, tauleta i mòbil.
 
 | | P1 · Farmàcia de guàrdia | P2 · Expedició pel cos |
 | --- | --- | --- |
-| Format | Simulador 3D conversacional al taulell | Recorregut gamificat per estacions |
+| Format | Simulador conversacional al taulell (escenes realistes) | Recorregut gamificat per estacions |
 | Contingut | 8 pacients amb consultes reals: ull vermell amb lentilles, otitis del nedador, cataracta i presbícia, anòsmia postviral, cremada solar, piga sospitosa (ABCDE), vertigen posicional i sospita d'apendicitis | Cèl·lula (RA1) → Topografia (RA2) → Malaltia (RA3) → Sentits (RA4) → Cas integrador «El peu de la Dolors» |
-| Per cada unitat | Arribada (veu + subtítols) · anamnesi (3 de 6 preguntes) · localitza · analitza · decideix (consell, farmacèutic, metge, urgències) · justifica · fitxa del cas | Fitxa · càpsula de vídeo amb veu · 5–7 reptes · insígnia |
-| Final | Repte en parella | Cas integrador (s'obre amb 3 estacions) |
+| Per cada unitat | Arribada (veu + subtítols) · anamnesi (les 2 preguntes clau de 6) · localitza · analitza · decideix (consell, farmacèutic, metge, urgències) · justifica (1 o 2 respostes) · fitxa del cas | Fitxa · càpsula de vídeo amb veu · 5–7 reptes · insígnia |
+| Final | Repte de signes d'alarma | Cas integrador (s'obre amb 3 estacions) |
 | Durada | ~110 min | ~110 min |
 
 **Motors d'activitat:** test, test de diverses preguntes, vertader/fals, arrossegar noms a una làmina (cèl·lula, cos, abdomen, ull, orella, pell, nas), classificar en columnes, ordenar, relacionar, text amb buits, tocar la regió del cos, anamnesi, decisió professional i pregunta oberta amb autoavaluació. Tot es pot fer amb ratolí, dit (toc-toc) o teclat.
 
-**Treball entre iguals (sense servidor):** cada alumne treballa al seu portàtil; amb el mateix **codi de grup** els companys reben els mateixos casos en el mateix ordre. El botó **Consulta un company** registra amb qui s'ha parlat i què s'ha aclarit (no resta punts) i compta per al criteri de cooperació. L'informe porta un quadre de coavaluació.
+**Taules 1–6 i treball entre iguals (sense servidor):** en entrar, cada alumne rep a l'atzar una taula de l'1 al 6 (amb 26 alumnes, unes 4 per taula). Els de la mateixa taula tenen exactament els mateixos exercicis; les altres taules en tenen de semblants. Per demanar ajuda cal buscar algú amb el mateix número. El botó **Consulta un company** registra amb qui s'ha parlat i què s'ha aclarit (no resta punts) i compta per al criteri de cooperació. L'informe porta un quadre de coavaluació.
 
 ## Avaluació
 
@@ -26,10 +26,10 @@ Sessió de repàs de **2 hores** per al CFGM de Farmàcia i Parafarmàcia (MP006
 
 ## Mitjans
 
-- **3D**: three.js r170 (`vendor/`). Farmàcia i pacients modelats amb geometria (`js/pharmacy3d.js`, `js/characters.js`); sense WebGL, il·lustració fixa.
+- **Imatges realistes** (OpenRouter, `google/gemini-3.1-flash-image`): farmàcia des del taulell i els 8 pacients sobre el mateix fons; cèl·lula, cos humà anterior i posterior i abdomen, a partir de plantilles pròpies (`tools/refs/`). Les zones i punts s'han situat sobre cada imatge (`data/drawings.js`).
 - **Veu**: [Piper](https://github.com/rhasspy/piper) (model obert i gratuït), veus catalanes `ca-upc_ona` i `ca-upc_pau`, MP3 a `assets/audio/` (`tools/gen_voices.py`). Subtítols sempre visibles.
 - **Càpsules de vídeo**: RA1–RA3 fetes amb Remotion (`video/remotion/`, narració Piper, subtítols cremats i WebVTT); RA4 reutilitza les càpsules de Sentits Clínic.
-- **Làmines**: ull, orella, pell, nas i llengua de `anatomofisiologia04` (il·lustració IA a partir de les làmines de classe); cèl·lula, cos humà i abdomen en SVG propi (`data/drawings.js`).
+- **Làmines RA4**: ull, orella, pell, nas i llengua de `anatomofisiologia04` (a partir de les làmines de classe).
 - **Contingut**: proves RA1-RA2, RA3 i RA4 de FAR 1L i els seus solucionaris; presentacions de Canva de la Unitat 4 i taules de patologies.
 
 ## Desenvolupament
@@ -40,7 +40,8 @@ node tests/check.mjs                           # dades, cobertura RA/CA, àudios
 python3 tests/e2e.py http://localhost:8765/ shots   # P1 i P2 completes amb Playwright + informes PDF
 python3 tools/gen_voices.py                    # veus (cal piper-tts i els models de veu)
 sh video/remotion/render.sh                    # càpsules RA1–RA3 (cal Chrome)
-python3 tools/covers.py http://localhost:8765  # portades
+python3 tools/covers.py                        # portades
+MOBILE=1 python3 tests/e2e.py http://localhost:8765/ shots-mobil   # la mateixa prova en mòbil
 ```
 
 Especificació (spec-driven): `PRODUCT.md`, `DESIGN.md` i `specs/001-gran-repas/` (spec, pla i tasques). Per canviar la contrasenya o els pesos de la nota: `js/app.js` (`PASSWORD`) i `data/curriculum.js` (`WEIGHTS`).

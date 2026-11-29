@@ -14,6 +14,7 @@ export const wait = ms => new Promise(r => setTimeout(r, ms));
 export function toast(html, tone = 'info', ms = 2600) {
   let box = $('#toasts');
   if (!box) { box = document.createElement('div'); box.id = 'toasts'; box.setAttribute('aria-live', 'polite'); document.body.append(box); }
+  while (box.children.length >= 2) box.firstElementChild.remove();
   const el = document.createElement('div'); el.className = `toast ${tone}`; el.innerHTML = html; box.append(el);
   setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 400); }, ms);
 }
@@ -42,20 +43,14 @@ export function modal(html, { cls = '', onClose, label = '' } = {}) {
  */
 export function figureSVG(figKey, { mode = 'plain', parts = [], cls = '' } = {}) {
   const F = FIGURES[figKey];
-  let layer = '';
-  if (mode === 'regions') {
-    layer = Object.entries(F.parts).map(([id, p]) => p.shape.map(d =>
-      `<path class="region" d="${d}" data-v="${id}" tabindex="0" role="button" aria-label="${esc(p.name)}" style="--fill:${F.regionFill}"/>`).join('')).join('');
-  } else if (F.parts && !F.image && F.parts[Object.keys(F.parts)[0]]?.shape) {
-    layer = Object.values(F.parts).map(p => p.shape.map(d => `<path class="region static" d="${d}" style="--fill:${F.regionFill}"/>`).join('')).join('');
-  }
+  const layer = mode === 'regions' ? Object.entries(F.parts).filter(([, p]) => p.shape).map(([id, p]) => p.shape.map(d =>
+    `<path class="region" d="${d}" data-v="${id}" tabindex="0" role="button" aria-label="${esc(p.name)}"/>`).join('')).join('') : '';
   const dots = mode === 'dots' ? parts.map(id => {
     const [x, y] = F.parts[id].at;
     return `<g class="drop dot" data-v="${id}" tabindex="0" role="button" aria-label="Lloc buit" transform="translate(${x} ${y})">
       <circle class="halo" r="26"/><circle class="core" r="11"/><text class="dlabel" y="-20" text-anchor="middle"></text></g>`;
   }).join('') : '';
-  return `<svg class="figure ${cls} ${F.image ? 'photo' : ''} fig-${figKey}" viewBox="${F.viewBox}" role="img" aria-label="${esc(F.title)}">
-    ${F.image ? F.art : `${F.art}${layer}${F.overlay || ''}`}${F.image ? '' : ''}${dots}</svg>`;
+  return `<svg class="figure ${cls} photo fig-${figKey}" viewBox="${F.viewBox}" role="img" aria-label="${esc(F.title)}">${F.art}${layer}${F.overlay || ''}${dots}</svg>`;
 }
 
 /* ---------------------------------------------------------------- Arrossegar i deixar */
@@ -66,7 +61,7 @@ export function figureSVG(figKey, { mode = 'plain', parts = [], cls = '' } = {})
  * Els punts SVG accepten deixades a menys de `tol` píxels de pantalla del centre.
  */
 export function dnd(root, accept, { tol = 34 } = {}) {
-  let sel = null, drag = null;
+  let sel = null, drag = null, suppressClick = false;
   const select = chip => {
     $$('.chip.sel', root).forEach(c => { c.classList.remove('sel'); c.setAttribute('aria-pressed', 'false'); });
     sel = chip && chip !== sel ? chip : null;
@@ -114,13 +109,17 @@ export function dnd(root, accept, { tol = 34 } = {}) {
     const d = drag; drag = null;
     d.chip.classList.remove('lifting'); d.ghost?.remove();
     $$('.drop.hover', root).forEach(x => x.classList.remove('hover'));
-    if (!d.moved) { select(d.chip); return; }
+    if (!d.moved) return; // un toc sense moure és un «click»: el gestiona el listener de click
+    suppressClick = true; setTimeout(() => { suppressClick = false; }, 50);
     const t = nearest(e.clientX, e.clientY);
     if (t) tryPlace(d.chip, t);
   };
   root.addEventListener('pointerup', end);
   root.addEventListener('pointercancel', e => { if (drag) { drag.ghost?.remove(); drag.chip.classList.remove('lifting'); drag = null; } });
   root.addEventListener('click', e => {
+    if (suppressClick) return;
+    const chip = e.target.closest('.chip:not(.used)');
+    if (chip && root.contains(chip)) { select(chip); return; }
     if (!sel) return;
     const hit = e.target.closest('.drop:not(.filled)');
     // amb punts molt junts, guanya el més proper al lloc on s'ha tocat
@@ -130,8 +129,8 @@ export function dnd(root, accept, { tol = 34 } = {}) {
   root.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const chip = e.target.closest('.chip:not(.used)'), t = e.target.closest('.drop:not(.filled)');
-    if (chip) { e.preventDefault(); select(chip); const first = targets()[0]; first?.focus?.(); }
-    else if (t && sel) { e.preventDefault(); tryPlace(sel, t); }
+    if (chip) { setTimeout(() => { if (sel) targets()[0]?.focus?.(); }, 0); return; } // el botó ja dispara «click»
+    if (t && sel) { e.preventDefault(); tryPlace(sel, t); }
   });
   return { select };
 }

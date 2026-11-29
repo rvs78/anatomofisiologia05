@@ -2,7 +2,7 @@
 
 ## Platform
 
-Web estàtica (GitHub Pages). Portàtil de l'alumne (≥ 1280 px) com a dispositiu principal; també funciona en tauleta i a la pantalla digital de l'aula.
+Web estàtica (GitHub Pages). Portàtil de l'alumne com a dispositiu principal; totalment operativa també en ordinador de sobretaula, tauleta i mòbil.
 
 ## Users
 
@@ -14,18 +14,18 @@ Sessió de repàs de **2 hores** per assentar el que s'ha treballat des de setem
 
 | Proposta | Format | Durada |
 | --- | --- | --- |
-| **P1 · Farmàcia de guàrdia** | Simulador conversacional en una farmàcia 3D. Arriben 8 pacients amb consultes reals de taulell; parlen (veu en català i subtítols), l'alumne pregunta, localitza, analitza, decideix (consell o derivació) i justifica. Cada cas barreja els quatre RA. | ~110 min |
+| **P1 · Farmàcia de guàrdia** | Simulador conversacional en una farmàcia realista. Arriben 8 pacients amb consultes reals de taulell; parlen (veu en català i subtítols), l'alumne tria les preguntes clau, localitza, analitza, decideix (consell o derivació) i tria com li ho explica. Cada cas barreja els quatre RA. | ~110 min |
 | **P2 · Expedició pel cos** | Recorregut gamificat per fases: Cèl·lula (RA1) → Topografia (RA2) → Malaltia (RA3) → Sentits (RA4) → Cas integrador. Cada estació té fitxa, càpsula de vídeo amb veu, test, arrossegar i deixar, classificar o ordenar i una pregunta oberta. | ~110 min |
 
 Totes dues comparteixen entrada, panell d'instruccions, puntuació, estadístiques, rúbrica per competències i informe PDF per lliurar a Classroom.
 
 ## Capabilities and Constraints
 
-- HTML, CSS i JavaScript (mòduls ES) sense compilació ni backend. three.js r170 servit des de `vendor/`.
+- HTML, CSS i JavaScript (mòduls ES) sense compilació ni backend.
 - Sense servidor ni base de dades: el progrés es desa al `localStorage` del navegador de cada alumne (decisió del professor, 29-11-2026: res de Supabase).
-- La col·laboració és presencial: el **codi de grup** fa que els companys rebin els mateixos casos i en el mateix ordre; el botó **«Consulta un company»** registra amb qui s'ha parlat i què s'ha aclarit; l'informe inclou coavaluació.
+- La col·laboració és presencial: cada alumne rep a l'atzar una **taula de l'1 al 6**; els de la mateixa taula tenen els mateixos exercicis (les altres taules, uns de semblants). Per demanar ajuda es busca algú de la mateixa taula; el botó **«Consulta un company»** ho registra; l'informe inclou coavaluació.
 - Veu: àudios MP3 estàtics generats amb **Piper** (model obert, gratuït, veus `ca-upc_ona` i `ca-upc_pau`). Subtítols sempre visibles. Si un àudio falla, el text continua.
-- Imatges noves: OpenRouter amb el model més barat que doni qualitat (saldo limitat); es reutilitzen les làmines i il·lustracions de `anatomofisiologia04` i les presentacions de Canva.
+- Imatges realistes: farmàcia, pacients, cèl·lula i cos humà generats amb OpenRouter (`google/gemini-3.1-flash-image`) a partir de plantilles pròpies; làmines de l'ull, l'orella, la pell, el nas i la llengua de `anatomofisiologia04` (presentacions de classe).
 - Idioma: català (contingut i interfície), igual que els exàmens del curs.
 
 ## Product Principles

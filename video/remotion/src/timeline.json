@@ -60,462 +60,494 @@
  },
  "figures": {
   "cell": {
-   "viewBox": "0 0 1000 700",
+   "viewBox": "200 90 800 720",
+   "img": {
+    "file": "cellula.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 896
+   },
+   "grid": false,
    "parts": {
     "membrana": {
      "name": "Membrana plasmàtica",
      "at": [
-      757,
-      300
+      262,
+      450
      ]
     },
     "citoplasma": {
      "name": "Citoplasma",
      "at": [
-      740,
-      400
+      470,
+      645
      ]
     },
     "nucli": {
      "name": "Nucli",
      "at": [
-      530,
-      400
+      610,
+      470
      ]
     },
     "nucleol": {
      "name": "Nuclèol",
      "at": [
-      585,
-      345
+      702,
+      440
      ]
     },
     "rer": {
      "name": "Reticle endoplasmàtic rugós (RER)",
      "at": [
-      632,
-      262
+      800,
+      470
      ]
     },
     "rel": {
      "name": "Reticle endoplasmàtic llis (REL)",
      "at": [
-      375,
-      432
+      450,
+      565
      ]
     },
     "golgi": {
      "name": "Aparell de Golgi",
      "at": [
-      415,
-      230
+      500,
+      300
      ]
     },
     "mitocondri": {
      "name": "Mitocondri",
      "at": [
-      690,
-      210
+      828,
+      280
      ]
     },
     "lisosoma": {
      "name": "Lisosoma",
      "at": [
-      300,
-      350
+      360,
+      447
      ]
     },
     "vacuola": {
      "name": "Vacúol",
      "at": [
-      300,
-      520
+      368,
+      650
      ]
     },
     "centriol": {
      "name": "Centríols",
      "at": [
-      452,
-      303
+      498,
+      455
      ]
     },
     "ribosoma": {
      "name": "Ribosomes",
      "at": [
-      345,
-      300
+      655,
+      215
      ]
     }
    }
   },
   "front": {
-   "viewBox": "40 0 320 850",
+   "viewBox": "120 20 528 1340",
+   "img": {
+    "file": "cos-anterior.webp",
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 1376
+   },
+   "grid": false,
    "parts": {
     "frontal": {
      "name": "Regió frontal",
      "at": [
-      200,
-      44
+      385,
+      100
      ]
     },
     "orbitaria": {
      "name": "Regió orbitària",
      "at": [
-      177,
-      87
+      348,
+      145
      ]
     },
     "nasal": {
      "name": "Regió nasal",
      "at": [
-      200,
-      109
+      385,
+      178
      ]
     },
     "oral": {
      "name": "Regió oral",
      "at": [
-      200,
-      132
-     ]
-    },
-    "genia": {
-     "name": "Regió geniana (galta)",
-     "at": [
-      163,
-      110
+      385,
+      214
      ]
     },
     "mentoniana": {
      "name": "Regió mentoniana",
      "at": [
-      200,
-      154
+      385,
+      243
+     ]
+    },
+    "genia": {
+     "name": "Regió geniana (galta)",
+     "at": [
+      332,
+      195
      ]
     },
     "cervical": {
      "name": "Regió cervical anterior",
      "at": [
-      200,
-      173
+      385,
+      282
      ]
     },
     "deltoidal": {
      "name": "Regió deltoïdal",
      "at": [
-      136,
-      227
+      232,
+      352
      ]
     },
     "pectoral": {
      "name": "Regió pectoral",
      "at": [
-      168,
-      241
+      318,
+      418
      ]
     },
     "esternal": {
      "name": "Regió esternal",
      "at": [
-      200,
-      243
+      385,
+      420
      ]
     },
     "abdominal": {
      "name": "Regió abdominal",
      "at": [
-      200,
-      350
+      385,
+      545
      ]
     },
     "inguinal": {
      "name": "Regió inguinal",
      "at": [
-      167,
-      430
+      318,
+      712
      ]
     },
     "pubica": {
      "name": "Regió púbica",
      "at": [
-      200,
-      425
-     ]
-    },
-    "femoral": {
-     "name": "Regió femoral",
-     "at": [
-      174,
-      520
-     ]
-    },
-    "patellar": {
-     "name": "Regió patel·lar",
-     "at": [
-      174,
-      620
-     ]
-    },
-    "pedia": {
-     "name": "Regió pèdia (dors del peu)",
-     "at": [
-      168,
-      823
+      385,
+      700
      ]
     },
     "braquial": {
      "name": "Regió braquial",
      "at": [
-      103,
-      275
+      222,
+      468
      ]
     },
     "antebraquial": {
      "name": "Regió antebraquial",
      "at": [
-      90,
-      392
+      205,
+      650
      ]
     },
     "carpiana": {
      "name": "Regió carpiana",
      "at": [
-      85,
-      456
+      192,
+      758
      ]
     },
     "palmar": {
      "name": "Regió palmar",
      "at": [
-      84,
-      488
+      190,
+      802
      ]
     },
     "digital": {
      "name": "Regió digital",
      "at": [
-      84,
-      532
+      192,
+      866
+     ]
+    },
+    "femoral": {
+     "name": "Regió femoral",
+     "at": [
+      328,
+      890
+     ]
+    },
+    "patellar": {
+     "name": "Regió patel·lar",
+     "at": [
+      326,
+      1008
      ]
     },
     "crural": {
      "name": "Regió crural",
      "at": [
-      173,
-      715
+      324,
+      1130
      ]
     },
     "tarsal": {
      "name": "Regió tarsal (turmell)",
      "at": [
-      175,
-      801
+      336,
+      1266
+     ]
+    },
+    "pedia": {
+     "name": "Regió pèdia (dors del peu)",
+     "at": [
+      330,
+      1316
      ]
     }
    }
   },
   "back": {
-   "viewBox": "40 0 320 850",
+   "viewBox": "120 20 528 1340",
+   "img": {
+    "file": "cos-posterior.webp",
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 1376
+   },
+   "grid": false,
    "parts": {
     "parietal": {
      "name": "Regió parietal",
      "at": [
-      200,
-      54
+      385,
+      75
      ]
     },
     "occipital": {
      "name": "Regió occipital",
      "at": [
-      200,
-      120
+      385,
+      150
      ]
     },
     "nucal": {
      "name": "Regió nucal (clatell)",
      "at": [
-      200,
-      171
+      385,
+      240
      ]
     },
     "deltoidal": {
      "name": "Regió deltoïdal",
      "at": [
-      136,
-      227
+      235,
+      355
      ]
     },
     "escapular": {
      "name": "Regió escapular",
      "at": [
-      168,
-      241
+      305,
+      382
      ]
     },
     "vertebral": {
      "name": "Regió vertebral",
      "at": [
-      200,
-      263
+      385,
+      430
      ]
     },
     "lumbar": {
      "name": "Regió lumbar",
      "at": [
-      168,
-      335
+      385,
+      580
      ]
     },
     "sacra": {
      "name": "Regió sacra",
      "at": [
-      200,
-      405
+      385,
+      662
      ]
     },
     "glutia": {
      "name": "Regió glútia",
      "at": [
-      167,
-      418
+      330,
+      748
      ]
     },
     "femoral": {
      "name": "Regió femoral posterior",
      "at": [
-      173,
-      526
+      330,
+      900
      ]
     },
     "poplitia": {
      "name": "Regió poplítia",
      "at": [
-      174,
-      620
+      330,
+      1010
      ]
     },
     "sural": {
      "name": "Regió sural (panxell)",
      "at": [
-      173,
-      715
+      325,
+      1100
      ]
     },
     "calcania": {
      "name": "Regió calcània (taló)",
      "at": [
-      175,
-      823
+      335,
+      1330
      ]
     },
     "braquial": {
      "name": "Regió braquial posterior",
      "at": [
-      103,
-      275
+      222,
+      470
      ]
     },
     "antebraquial": {
      "name": "Regió antebraquial posterior",
      "at": [
-      90,
-      392
+      210,
+      650
      ]
     },
     "carpiana": {
      "name": "Regió carpiana posterior",
      "at": [
-      85,
-      456
+      195,
+      760
      ]
     },
     "dorsal_ma": {
      "name": "Regió dorsal de la mà",
      "at": [
-      84,
-      488
+      190,
+      805
      ]
     },
     "digital": {
      "name": "Regió digital",
      "at": [
-      84,
-      532
+      190,
+      868
      ]
     },
     "tarsal": {
      "name": "Regió tarsal posterior",
      "at": [
-      175,
-      801
+      335,
+      1288
      ]
     }
    }
   },
   "abdomen": {
-   "viewBox": "30 0 440 520",
+   "viewBox": "240 440 290 355",
+   "img": {
+    "file": "abdomen.webp",
+    "x": 240,
+    "y": 440,
+    "w": 290,
+    "h": 350
+   },
+   "grid": true,
    "parts": {
     "hcd": {
      "name": "Hipocondri dret",
      "at": [
-      140,
-      130
+      292,
+      495
      ]
     },
     "epigastri": {
      "name": "Epigastri",
      "at": [
-      250,
-      130
+      385,
+      495
      ]
     },
     "hce": {
      "name": "Hipocondri esquerre",
      "at": [
-      360,
-      130
+      478,
+      495
      ]
     },
     "flancd": {
      "name": "Flanc dret",
      "at": [
-      140,
-      245
+      292,
+      592.5
      ]
     },
     "mesogastri": {
      "name": "Mesogastri (regió umbilical)",
      "at": [
-      250,
-      245
+      385,
+      592.5
      ]
     },
     "flance": {
      "name": "Flanc esquerre",
      "at": [
-      360,
-      245
+      478,
+      592.5
      ]
     },
     "fid": {
      "name": "Fossa ilíaca dreta",
      "at": [
-      140,
-      360
+      292,
+      712.5
      ]
     },
     "hipogastri": {
      "name": "Hipogastri",
      "at": [
-      250,
-      360
+      385,
+      712.5
      ]
     },
     "fie": {
      "name": "Fossa ilíaca esquerra",
      "at": [
-      360,
-      360
+      478,
+      712.5
      ]
     }
    }

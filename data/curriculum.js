@@ -67,7 +67,7 @@ export const RUBRIC = [
 export const WEIGHTS = { K: 0.6, A: 0.25, W: 0.15 };
 
 export const PROPOSALS = {
-  P1: { id: 'P1', name: 'Farmàcia de guàrdia', tag: 'Simulador 3D conversacional', minutes: 110, color: '#1f8a4c',
+  P1: { id: 'P1', name: 'Farmàcia de guàrdia', tag: 'Simulador conversacional', minutes: 110, color: '#1f8a4c',
     blurb: 'Fas de tècnic o tècnica al taulell. Arriben vuit pacients amb consultes reals: els escoltes, preguntes, localitzes el problema, l\'analitzes i decideixes si aconselles o derives.' },
   P2: { id: 'P2', name: 'Expedició pel cos', tag: 'Recorregut gamificat per fases', minutes: 110, color: '#22194d',
     blurb: 'Viatja de la cèl·lula als sentits en cinc parades. A cada estació tens una fitxa, una càpsula de vídeo i cinc reptes per guanyar la insígnia.' },

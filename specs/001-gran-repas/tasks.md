@@ -23,7 +23,7 @@
 - [x] T031 `data/stations.js` (4 estacions + cas integrador)
 - [x] T032 `p2.js` (mapa, fitxa, càpsula, reptes, insígnia)
 - [x] T033 Càpsules Remotion RA1–RA3 (+ reutilització de les de RA4)
-- [ ] T034 (opcional) Retrats il·lustrats dels pacients amb OpenRouter: l'entorn de generació no pot descarregar de `storage.googleapis.com`; es pot fer des d'un ordinador amb accés
+- [x] T034 Escenes realistes dels pacients amb OpenRouter (imatge de referència servida des de GitHub)
 
 ## Fase 5 · Informe
 - [x] T040 `report.js` (nota, rúbrica, RA/CA, estadístiques, obertes, coavaluació, validació)
@@ -34,3 +34,11 @@
 - [ ] T052 Revisió del professor del contingut sanitari i de les imatges (`reviewed: false` a `assets/img/manifest.json`)
 - [ ] T053 Prova pilot amb 3–4 alumnes; ajustar la durada
 - [x] T054 Publicació a GitHub Pages
+
+## Fase 7 · Revisió del professor (29-11-2026, tarda)
+- [x] T060 Mòbil totalment operatiu (menú plegable, escena + tasca en columna, safata fixa, mapa en llista)
+- [x] T061 Cap botó desactivat en silenci: avisos quan falta triar alguna cosa; la pista s'amaga quan no n'hi ha
+- [x] T062 Farmàcia: fora la justificació escrita → `multi` (1 o 2 respostes); anamnesi de 2 preguntes; repte final de signes d'alarma
+- [x] T063 Taules 1–6 a l'atzar (`js/variants.js`): reserves `n` i alternatives `alts` a 22 tasques de P1 i 24 de P2
+- [x] T064 Imatges realistes: farmàcia i 8 pacients, cèl·lula, cos anterior i posterior, abdomen; fora three.js
+- [x] T065 Càpsules RA1–RA3 tornades a renderitzar amb les làmines realistes
