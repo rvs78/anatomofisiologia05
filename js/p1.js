@@ -97,11 +97,12 @@ function runStep(c, cs) {
 
 /* -------------------------------------------------------------- el pacient al taulell
    1) Clips de vídeo (Veo 3.1 Lite, a partir de la mateixa foto, comencen i acaben en el mateix fotograma i fan bucle):
-      «parla» mentre sona la veu i, si n'hi ha, «escolta» la resta del temps. Es mouen, gesticulen i et miren.
+      «parla» mentre sona la veu i «escolta» la resta del temps. Es mouen, gesticulen i et miren.
    2) Si el vídeo no es pot reproduir (o l'alumne prefereix menys moviment), capes sobre la foto: boca entreoberta («o»),
       boca oberta («a») sincronitzades amb l'envolupant de l'àudio, i ulls tancats (parpelleig cada 2,5–5,5 s). */
 let VIS = null;
-const CLIPS = { talk: ['laia', 'jordi', 'montserrat', 'pere', 'nuria', 'antoni', 'rosa', 'marc'], idle: ['laia'] };
+const ALL = ['laia', 'jordi', 'montserrat', 'pere', 'nuria', 'antoni', 'rosa', 'marc'];
+const CLIPS = { talk: ALL, idle: ALL };
 const clipSrc = (name, kind) => CLIPS[kind].includes(name) ? `./assets/video/pacients/${name}-${kind === 'talk' ? 'parla' : 'escolta'}.mp4` : '';
 const avatar = {
   el: null, blinkT: null, c: null,
