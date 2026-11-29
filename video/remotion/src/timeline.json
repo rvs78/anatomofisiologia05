@@ -11,13 +11,94 @@
    "Hi ha quatre teixits bàsics. L'epitelial recobreix, el connectiu uneix i sosté, el muscular es contrau, i el nerviós transmet informació.",
    "Recorda: un teixit és un conjunt de cèl·lules semblants. Un òrgan és un conjunt de teixits que fan una funció."
   ],
+  "lang": "ca",
+  "base": "capsula-ra1",
   "durations": [
-   7.314286,
-   9.769796,
-   9.012245,
-   9.613061,
-   9.012245,
-   6.870204
+   7.5,
+   10.76,
+   9.75,
+   9.71,
+   10.04,
+   6.86
+  ],
+  "cues": [
+   [
+    [
+     0.05,
+     3.04,
+     "Tots els éssers vius estem fets de cèl·lules."
+    ],
+    [
+     3.04,
+     7.37,
+     "La cèl·lula és la unitat anatòmica i funcional bàsica de la vida."
+    ]
+   ],
+   [
+    [
+     0.05,
+     2.28,
+     "Les molècules formen cèl·lules."
+    ],
+    [
+     2.28,
+     10.63,
+     "Les cèl·lules semblants formen teixits, els teixits formen òrgans, i els òrgans s'organitzen en aparells i sistemes."
+    ]
+   ],
+   [
+    [
+     0.05,
+     3.12,
+     "Dins la cèl·lula, cada orgànul té una feina."
+    ],
+    [
+     3.12,
+     9.62,
+     "El nucli guarda l'ADN, el mitocondri produeix l'energia, i els ribosomes fabriquen proteïnes."
+    ]
+   ],
+   [
+    [
+     0.05,
+     6.45,
+     "El reticle endoplasmàtic i l'aparell de Golgi fabriquen, empaqueten i distribueixen substàncies."
+    ],
+    [
+     6.45,
+     9.58,
+     "Els lisosomes fan la digestió dins la cèl·lula."
+    ]
+   ],
+   [
+    [
+     0.05,
+     2.08,
+     "Hi ha quatre teixits bàsics."
+    ],
+    [
+     2.08,
+     9.91,
+     "L'epitelial recobreix, el connectiu uneix i sosté, el muscular es contrau, i el nerviós transmet informació."
+    ]
+   ],
+   [
+    [
+     0.05,
+     0.54,
+     "Recorda:"
+    ],
+    [
+     0.54,
+     3.45,
+     "un teixit és un conjunt de cèl·lules semblants."
+    ],
+    [
+     3.45,
+     6.73,
+     "Un òrgan és un conjunt de teixits que fan una funció."
+    ]
+   ]
   ]
  },
  "capsula-ra2": {
@@ -31,12 +112,91 @@
    "El cos té regions amb nom propi: la frontal, l'orbitària, la deltoïdal, la lumbar, o la poplítia, darrere el genoll.",
    "L'abdomen es divideix en nou regions. Recorda: la dreta i l'esquerra són sempre les del pacient, no les teves."
   ],
+  "lang": "ca",
+  "base": "capsula-ra2",
   "durations": [
-   9.743673,
-   9.560816,
-   8.542041,
-   9.116735,
-   7.549388
+   10.62,
+   10.56,
+   9.96,
+   9.98,
+   7.68
+  ],
+  "cues": [
+   [
+    [
+     0.05,
+     5.56,
+     "Per descriure on és cada estructura, partim sempre de la posició anatòmica:"
+    ],
+    [
+     5.56,
+     10.55,
+     "dret, mirant endavant, braços al costat del cos i palmells endavant."
+    ]
+   ],
+   [
+    [
+     1.87,
+     4.37,
+     "Tres plans divideixen el cos."
+    ],
+    [
+     4.67,
+     5.97,
+     "El sagital separa la dreta de l'esquerra."
+    ],
+    [
+     6.07,
+     7.07,
+     "El frontal, el davant del darrere."
+    ],
+    [
+     7.57,
+     10.37,
+     "I el transversal, la part de dalt de la de baix."
+    ]
+   ],
+   [
+    [
+     0.05,
+     3.34,
+     "Els termes de direcció van per parelles:"
+    ],
+    [
+     3.34,
+     9.83,
+     "superior i inferior, anterior i posterior, medial i lateral, proximal i distal."
+    ]
+   ],
+   [
+    [
+     0.05,
+     2.78,
+     "El cos té regions amb nom propi:"
+    ],
+    [
+     2.78,
+     9.85,
+     "la frontal, l'orbitària, la deltoïdal, la lumbar, o la poplítia, darrere el genoll."
+    ]
+   ],
+   [
+    [
+     0.05,
+     2.62,
+     "L'abdomen es divideix en nou regions."
+    ],
+    [
+     2.62,
+     3.18,
+     "Recorda:"
+    ],
+    [
+     3.18,
+     7.55,
+     "la dreta i l'esquerra són sempre les del pacient, no les teves."
+    ]
+   ]
   ]
  },
  "capsula-ra3": {
@@ -50,12 +210,429 @@
    "Al final arriba la resolució: curació, curació amb seqüeles, cronicitat o mort. Pel camí poden aparèixer complicacions, recaigudes o recidives.",
    "Per entendre els termes mèdics, separa'ls en parts. Itis vol dir inflamació. Àlgia, dolor. I ectomia, extirpació."
   ],
+  "lang": "ca",
+  "base": "capsula-ra3",
   "durations": [
-   9.639184,
-   9.377959,
-   11.41551,
-   9.769796,
-   8.489796
+   10.91,
+   9.23,
+   12.28,
+   12.21,
+   9.34
+  ],
+  "cues": [
+   [
+    [
+     0.05,
+     4.23,
+     "La salut no és un estat fix, sinó un equilibri dinàmic."
+    ],
+    [
+     4.23,
+     10.84,
+     "Quan es trenca, apareix la malaltia, amb una causa, un mecanisme i unes manifestacions."
+    ]
+   ],
+   [
+    [
+     0.05,
+     1.79,
+     "Els signes són objectius:"
+    ],
+    [
+     1.79,
+     4.51,
+     "es poden veure o mesurar, com la febre."
+    ],
+    [
+     4.51,
+     6.52,
+     "Els símptomes són subjectius:"
+    ],
+    [
+     6.52,
+     9.1,
+     "els explica el pacient, com el dolor."
+    ]
+   ],
+   [
+    [
+     0.05,
+     2.42,
+     "La malaltia segueix unes fases."
+    ],
+    [
+     2.42,
+     5.64,
+     "La prepatogènica, amb els factors de risc."
+    ],
+    [
+     5.64,
+     8.17,
+     "La patogènica, encara silenciosa."
+    ],
+    [
+     8.17,
+     12.15,
+     "I la clínica, amb els pròdroms i el període d'estat."
+    ]
+   ],
+   [
+    [
+     0.05,
+     2.52,
+     "Al final arriba la resolució:"
+    ],
+    [
+     2.52,
+     6.7,
+     "curació, curació amb seqüeles, cronicitat o mort."
+    ],
+    [
+     6.7,
+     12.08,
+     "Pel camí poden aparèixer complicacions, recaigudes o recidives."
+    ]
+   ],
+   [
+    [
+     0.05,
+     4.3,
+     "Per entendre els termes mèdics, separa'ls en parts."
+    ],
+    [
+     4.3,
+     6.3,
+     "Itis vol dir inflamació."
+    ],
+    [
+     6.3,
+     7.38,
+     "Àlgia, dolor."
+    ],
+    [
+     7.38,
+     9.21,
+     "I ectomia, extirpació."
+    ]
+   ]
+  ]
+ },
+ "capsula-ra1-es": {
+  "voice": "ona",
+  "title": "De la molécula al organismo",
+  "ra": "RA1",
+  "lang": "es",
+  "lines": [
+   "Todos los seres vivos estamos hechos de células. La célula es la unidad anatómica y funcional básica de la vida.",
+   "Las moléculas forman células. Las células semejantes forman tejidos, los tejidos forman órganos, y los órganos se organizan en aparatos y sistemas.",
+   "Dentro de la célula, cada orgánulo tiene un trabajo. El núcleo guarda el ADN, la mitocondria produce la energía, y los ribosomas fabrican proteínas.",
+   "El retículo endoplasmático y el aparato de Golgi fabrican, empaquetan y distribuyen sustancias. Los lisosomas hacen la digestión dentro de la célula.",
+   "Hay cuatro tejidos básicos. El epitelial recubre, el conectivo une y sostiene, el muscular se contrae, y el nervioso transmite información.",
+   "Recuerda: un tejido es un conjunto de células semejantes. Un órgano es un conjunto de tejidos que realizan una función."
+  ],
+  "base": "capsula-ra1",
+  "durations": [
+   7.72,
+   9.83,
+   9.24,
+   9.66,
+   10.85,
+   7.93
+  ],
+  "cues": [
+   [
+    [
+     0.05,
+     3.33,
+     "Todos los seres vivos estamos hechos de células."
+    ],
+    [
+     3.33,
+     7.64,
+     "La célula es la unidad anatómica y funcional básica de la vida."
+    ]
+   ],
+   [
+    [
+     0.05,
+     1.97,
+     "Las moléculas forman células."
+    ],
+    [
+     1.97,
+     9.7,
+     "Las células semejantes forman tejidos, los tejidos forman órganos, y los órganos se organizan en aparatos y sistemas."
+    ]
+   ],
+   [
+    [
+     0.05,
+     3.25,
+     "Dentro de la célula, cada orgánulo tiene un trabajo."
+    ],
+    [
+     3.25,
+     9.11,
+     "El núcleo guarda el ADN, la mitocondria produce la energía, y los ribosomas fabrican proteínas."
+    ]
+   ],
+   [
+    [
+     0.05,
+     6.14,
+     "El retículo endoplasmático y el aparato de Golgi fabrican, empaquetan y distribuyen sustancias."
+    ],
+    [
+     6.14,
+     9.53,
+     "Los lisosomas hacen la digestión dentro de la célula."
+    ]
+   ],
+   [
+    [
+     0.05,
+     2.14,
+     "Hay cuatro tejidos básicos."
+    ],
+    [
+     2.14,
+     10.72,
+     "El epitelial recubre, el conectivo une y sostiene, el muscular se contrae, y el nervioso transmite información."
+    ]
+   ],
+   [
+    [
+     0.05,
+     0.65,
+     "Recuerda:"
+    ],
+    [
+     0.65,
+     3.76,
+     "un tejido es un conjunto de células semejantes."
+    ],
+    [
+     3.76,
+     7.8,
+     "Un órgano es un conjunto de tejidos que realizan una función."
+    ]
+   ]
+  ]
+ },
+ "capsula-ra2-es": {
+  "voice": "pau",
+  "title": "Orientarse en el cuerpo humano",
+  "ra": "RA2",
+  "lang": "es",
+  "lines": [
+   "Para describir dónde está cada estructura, partimos siempre de la posición anatómica: de pie, mirando al frente, brazos a los lados del cuerpo y palmas hacia delante.",
+   "Tres planos dividen el cuerpo. El sagital separa la derecha de la izquierda. El frontal, la parte de delante de la de detrás. Y el transversal, la parte de arriba de la de abajo.",
+   "Los términos de dirección van por parejas: superior e inferior, anterior y posterior, medial y lateral, proximal y distal.",
+   "El cuerpo tiene regiones con nombre propio: la frontal, la orbitaria, la deltoidea, la lumbar, o la poplítea, detrás de la rodilla.",
+   "El abdomen se divide en nueve regiones. Recuerda: la derecha y la izquierda son siempre las del paciente, no las tuyas."
+  ],
+  "base": "capsula-ra2",
+  "durations": [
+   9.55,
+   10.61,
+   8.6,
+   8.5,
+   7.2
+  ],
+  "cues": [
+   [
+    [
+     0.05,
+     4.35,
+     "Para describir dónde está cada estructura, partimos siempre de la posición anatómica:"
+    ],
+    [
+     4.95,
+     9.35,
+     "de pie, mirando al frente, brazos a los lados del cuerpo y palmas hacia delante."
+    ]
+   ],
+   [
+    [
+     0.05,
+     1.35,
+     "Tres planos dividen el cuerpo."
+    ],
+    [
+     1.95,
+     4.15,
+     "El sagital separa la derecha de la izquierda."
+    ],
+    [
+     4.65,
+     7.15,
+     "El frontal, la parte de delante de la de detrás."
+    ],
+    [
+     7.15,
+     10.35,
+     "Y el transversal, la parte de arriba de la de abajo."
+    ]
+   ],
+   [
+    [
+     0.05,
+     2.97,
+     "Los términos de dirección van por parejas:"
+    ],
+    [
+     2.97,
+     8.47,
+     "superior e inferior, anterior y posterior, medial y lateral, proximal y distal."
+    ]
+   ],
+   [
+    [
+     0.05,
+     2.8,
+     "El cuerpo tiene regiones con nombre propio:"
+    ],
+    [
+     2.8,
+     8.37,
+     "la frontal, la orbitaria, la deltoidea, la lumbar, o la poplítea, detrás de la rodilla."
+    ]
+   ],
+   [
+    [
+     0.05,
+     2.39,
+     "El abdomen se divide en nueve regiones."
+    ],
+    [
+     2.39,
+     2.93,
+     "Recuerda:"
+    ],
+    [
+     2.93,
+     7.07,
+     "la derecha y la izquierda son siempre las del paciente, no las tuyas."
+    ]
+   ]
+  ]
+ },
+ "capsula-ra3-es": {
+  "voice": "ona",
+  "title": "La historia natural de la enfermedad",
+  "ra": "RA3",
+  "lang": "es",
+  "lines": [
+   "La salud no es un estado fijo, sino un equilibrio dinámico. Cuando se rompe, aparece la enfermedad, con una causa, un mecanismo y unas manifestaciones.",
+   "Los signos son objetivos: se pueden ver o medir, como la fiebre. Los síntomas son subjetivos: los explica el paciente, como el dolor.",
+   "La enfermedad sigue unas fases. La prepatogénica, con los factores de riesgo. La patogénica, todavía silenciosa. Y la clínica, con los pródromos y el periodo de estado.",
+   "Al final llega la resolución: curación, curación con secuelas, cronicidad o muerte. Por el camino pueden aparecer complicaciones, recaídas o recidivas.",
+   "Para entender los términos médicos, sepáralos en partes. Itis significa inflamación. Algia, dolor. Y ectomía, extirpación."
+  ],
+  "base": "capsula-ra3",
+  "durations": [
+   10.75,
+   9.59,
+   12.71,
+   11.84,
+   10.89
+  ],
+  "cues": [
+   [
+    [
+     0.05,
+     4.23,
+     "La salud no es un estado fijo, sino un equilibrio dinámico."
+    ],
+    [
+     4.23,
+     10.68,
+     "Cuando se rompe, aparece la enfermedad, con una causa, un mecanismo y unas manifestaciones."
+    ]
+   ],
+   [
+    [
+     0.05,
+     1.86,
+     "Los signos son objetivos:"
+    ],
+    [
+     1.86,
+     4.61,
+     "se pueden ver o medir, como la fiebre."
+    ],
+    [
+     4.61,
+     6.64,
+     "Los síntomas son subjetivos:"
+    ],
+    [
+     6.64,
+     9.46,
+     "los explica el paciente, como el dolor."
+    ]
+   ],
+   [
+    [
+     0.05,
+     2.4,
+     "La enfermedad sigue unas fases."
+    ],
+    [
+     2.4,
+     5.82,
+     "La prepatogénica, con los factores de riesgo."
+    ],
+    [
+     5.82,
+     8.4,
+     "La patogénica, todavía silenciosa."
+    ],
+    [
+     8.4,
+     12.58,
+     "Y la clínica, con los pródromos y el periodo de estado."
+    ]
+   ],
+   [
+    [
+     0.05,
+     2.32,
+     "Al final llega la resolución:"
+    ],
+    [
+     2.32,
+     6.47,
+     "curación, curación con secuelas, cronicidad o muerte."
+    ],
+    [
+     6.47,
+     11.71,
+     "Por el camino pueden aparecer complicaciones, recaídas o recidivas."
+    ]
+   ],
+   [
+    [
+     0.05,
+     5.09,
+     "Para entender los términos médicos, sepáralos en partes."
+    ],
+    [
+     5.09,
+     7.52,
+     "Itis significa inflamación."
+    ],
+    [
+     7.52,
+     8.69,
+     "Algia, dolor."
+    ],
+    [
+     8.69,
+     10.76,
+     "Y ectomía, extirpación."
+    ]
+   ]
   ]
  },
  "figures": {
@@ -545,6 +1122,501 @@
     },
     "fie": {
      "name": "Fossa ilíaca esquerra",
+     "at": [
+      478,
+      712.5
+     ]
+    }
+   }
+  }
+ },
+ "figures_es": {
+  "cell": {
+   "viewBox": "200 90 800 720",
+   "img": {
+    "file": "cellula.webp",
+    "x": 0,
+    "y": 0,
+    "w": 1200,
+    "h": 896
+   },
+   "grid": false,
+   "parts": {
+    "membrana": {
+     "name": "Membrana plasmática",
+     "at": [
+      262,
+      450
+     ]
+    },
+    "citoplasma": {
+     "name": "Citoplasma",
+     "at": [
+      470,
+      645
+     ]
+    },
+    "nucli": {
+     "name": "Núcleo",
+     "at": [
+      610,
+      470
+     ]
+    },
+    "nucleol": {
+     "name": "Nucléolo",
+     "at": [
+      702,
+      440
+     ]
+    },
+    "rer": {
+     "name": "Retículo endoplasmático rugoso (RER)",
+     "at": [
+      800,
+      470
+     ]
+    },
+    "rel": {
+     "name": "Retículo endoplasmático liso (REL)",
+     "at": [
+      450,
+      565
+     ]
+    },
+    "golgi": {
+     "name": "Aparato de Golgi",
+     "at": [
+      500,
+      300
+     ]
+    },
+    "mitocondri": {
+     "name": "Mitocondria",
+     "at": [
+      828,
+      280
+     ]
+    },
+    "lisosoma": {
+     "name": "Lisosoma",
+     "at": [
+      360,
+      447
+     ]
+    },
+    "vacuola": {
+     "name": "Vacuola",
+     "at": [
+      368,
+      650
+     ]
+    },
+    "centriol": {
+     "name": "Centriolos",
+     "at": [
+      498,
+      455
+     ]
+    },
+    "ribosoma": {
+     "name": "Ribosomas",
+     "at": [
+      655,
+      215
+     ]
+    }
+   }
+  },
+  "front": {
+   "viewBox": "120 20 528 1340",
+   "img": {
+    "file": "cos-anterior.webp",
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 1376
+   },
+   "grid": false,
+   "parts": {
+    "frontal": {
+     "name": "Región frontal",
+     "at": [
+      385,
+      100
+     ]
+    },
+    "orbitaria": {
+     "name": "Región orbitaria",
+     "at": [
+      348,
+      145
+     ]
+    },
+    "nasal": {
+     "name": "Región nasal",
+     "at": [
+      385,
+      178
+     ]
+    },
+    "oral": {
+     "name": "Región oral",
+     "at": [
+      385,
+      214
+     ]
+    },
+    "mentoniana": {
+     "name": "Región mentoniana",
+     "at": [
+      385,
+      243
+     ]
+    },
+    "genia": {
+     "name": "Región geniana (mejilla)",
+     "at": [
+      332,
+      195
+     ]
+    },
+    "cervical": {
+     "name": "Región cervical anterior",
+     "at": [
+      385,
+      282
+     ]
+    },
+    "deltoidal": {
+     "name": "Región deltoidea",
+     "at": [
+      232,
+      352
+     ]
+    },
+    "pectoral": {
+     "name": "Región pectoral",
+     "at": [
+      318,
+      418
+     ]
+    },
+    "esternal": {
+     "name": "Región esternal",
+     "at": [
+      385,
+      420
+     ]
+    },
+    "abdominal": {
+     "name": "Región abdominal",
+     "at": [
+      385,
+      545
+     ]
+    },
+    "inguinal": {
+     "name": "Región inguinal",
+     "at": [
+      318,
+      712
+     ]
+    },
+    "pubica": {
+     "name": "Región púbica",
+     "at": [
+      385,
+      700
+     ]
+    },
+    "braquial": {
+     "name": "Región braquial",
+     "at": [
+      222,
+      468
+     ]
+    },
+    "antebraquial": {
+     "name": "Región antebraquial",
+     "at": [
+      205,
+      650
+     ]
+    },
+    "carpiana": {
+     "name": "Región carpiana",
+     "at": [
+      192,
+      758
+     ]
+    },
+    "palmar": {
+     "name": "Región palmar",
+     "at": [
+      190,
+      802
+     ]
+    },
+    "digital": {
+     "name": "Región digital",
+     "at": [
+      192,
+      866
+     ]
+    },
+    "femoral": {
+     "name": "Región femoral",
+     "at": [
+      328,
+      890
+     ]
+    },
+    "patellar": {
+     "name": "Región patelar (rotuliana)",
+     "at": [
+      326,
+      1008
+     ]
+    },
+    "crural": {
+     "name": "Región crural",
+     "at": [
+      324,
+      1130
+     ]
+    },
+    "tarsal": {
+     "name": "Región tarsiana (tobillo)",
+     "at": [
+      336,
+      1266
+     ]
+    },
+    "pedia": {
+     "name": "Región pedia (dorso del pie)",
+     "at": [
+      330,
+      1316
+     ]
+    }
+   }
+  },
+  "back": {
+   "viewBox": "120 20 528 1340",
+   "img": {
+    "file": "cos-posterior.webp",
+    "x": 0,
+    "y": 0,
+    "w": 768,
+    "h": 1376
+   },
+   "grid": false,
+   "parts": {
+    "parietal": {
+     "name": "Región parietal",
+     "at": [
+      385,
+      75
+     ]
+    },
+    "occipital": {
+     "name": "Región occipital",
+     "at": [
+      385,
+      150
+     ]
+    },
+    "nucal": {
+     "name": "Región nucal (nuca)",
+     "at": [
+      385,
+      240
+     ]
+    },
+    "deltoidal": {
+     "name": "Región deltoidea",
+     "at": [
+      235,
+      355
+     ]
+    },
+    "escapular": {
+     "name": "Región escapular",
+     "at": [
+      305,
+      382
+     ]
+    },
+    "vertebral": {
+     "name": "Región vertebral",
+     "at": [
+      385,
+      430
+     ]
+    },
+    "lumbar": {
+     "name": "Región lumbar",
+     "at": [
+      385,
+      580
+     ]
+    },
+    "sacra": {
+     "name": "Región sacra",
+     "at": [
+      385,
+      662
+     ]
+    },
+    "glutia": {
+     "name": "Región glútea",
+     "at": [
+      330,
+      748
+     ]
+    },
+    "femoral": {
+     "name": "Región femoral posterior",
+     "at": [
+      330,
+      900
+     ]
+    },
+    "poplitia": {
+     "name": "Región poplítea",
+     "at": [
+      330,
+      1010
+     ]
+    },
+    "sural": {
+     "name": "Región sural (pantorrilla)",
+     "at": [
+      325,
+      1100
+     ]
+    },
+    "calcania": {
+     "name": "Región calcánea (talón)",
+     "at": [
+      335,
+      1330
+     ]
+    },
+    "braquial": {
+     "name": "Región braquial posterior",
+     "at": [
+      222,
+      470
+     ]
+    },
+    "antebraquial": {
+     "name": "Región antebraquial posterior",
+     "at": [
+      210,
+      650
+     ]
+    },
+    "carpiana": {
+     "name": "Región carpiana posterior",
+     "at": [
+      195,
+      760
+     ]
+    },
+    "dorsal_ma": {
+     "name": "Región dorsal de la mano",
+     "at": [
+      190,
+      805
+     ]
+    },
+    "digital": {
+     "name": "Región digital",
+     "at": [
+      190,
+      868
+     ]
+    },
+    "tarsal": {
+     "name": "Región tarsiana posterior",
+     "at": [
+      335,
+      1288
+     ]
+    }
+   }
+  },
+  "abdomen": {
+   "viewBox": "240 440 290 355",
+   "img": {
+    "file": "abdomen.webp",
+    "x": 240,
+    "y": 440,
+    "w": 290,
+    "h": 350
+   },
+   "grid": true,
+   "parts": {
+    "hcd": {
+     "name": "Hipocondrio derecho",
+     "at": [
+      292,
+      495
+     ]
+    },
+    "epigastri": {
+     "name": "Epigastrio",
+     "at": [
+      385,
+      495
+     ]
+    },
+    "hce": {
+     "name": "Hipocondrio izquierdo",
+     "at": [
+      478,
+      495
+     ]
+    },
+    "flancd": {
+     "name": "Flanco derecho",
+     "at": [
+      292,
+      592.5
+     ]
+    },
+    "mesogastri": {
+     "name": "Mesogastrio (región umbilical)",
+     "at": [
+      385,
+      592.5
+     ]
+    },
+    "flance": {
+     "name": "Flanco izquierdo",
+     "at": [
+      478,
+      592.5
+     ]
+    },
+    "fid": {
+     "name": "Fosa ilíaca derecha",
+     "at": [
+      292,
+      712.5
+     ]
+    },
+    "hipogastri": {
+     "name": "Hipogastrio",
+     "at": [
+      385,
+      712.5
+     ]
+    },
+    "fie": {
+     "name": "Fosa ilíaca izquierda",
      "at": [
       478,
       712.5

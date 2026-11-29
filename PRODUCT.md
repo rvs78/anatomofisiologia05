@@ -24,7 +24,8 @@ Totes dues comparteixen entrada, panell d'instruccions, puntuació, estadístiqu
 - HTML, CSS i JavaScript (mòduls ES) sense compilació ni backend.
 - Sense servidor ni base de dades: el progrés es desa al `localStorage` del navegador de cada alumne (decisió del professor, 29-11-2026: res de Supabase).
 - La col·laboració és presencial: cada alumne rep a l'atzar una **taula de l'1 al 6**; els de la mateixa taula tenen els mateixos exercicis (les altres taules, uns de semblants). Per demanar ajuda es busca algú de la mateixa taula; el botó **«Consulta un company»** ho registra; l'informe inclou coavaluació.
-- Veu: àudios MP3 estàtics generats amb **Piper** (model obert, gratuït, veus `ca-upc_ona` i `ca-upc_pau`). Subtítols sempre visibles. Si un àudio falla, el text continua.
+- Idioma: català o castellà, a triar a la primera pantalla (es pot canviar des del menú; el progrés es conserva).
+- Veu: àudios MP3 estàtics generats amb IA (OpenRouter · Gemini TTS) en català i en castellà; subtítols alineats amb Whisper. Si un àudio falla o la veu està desactivada, el pacient «parla» igualment amb els subtítols i la seqüència continua.
 - Imatges realistes: farmàcia, pacients, cèl·lula i cos humà generats amb OpenRouter (`google/gemini-3.1-flash-image`) a partir de plantilles pròpies; làmines de l'ull, l'orella, la pell, el nas i la llengua de `anatomofisiologia04` (presentacions de classe).
 - Idioma: català (contingut i interfície), igual que els exàmens del curs.
 

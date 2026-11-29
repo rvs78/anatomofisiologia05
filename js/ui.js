@@ -1,4 +1,5 @@
 // Utilitats de DOM, icones, finestres modals i arrossegar-i-deixar multimodal (ratolí, dit, toc-toc i teclat).
+import { L } from './i18n.js';
 import { FIGURES } from '../data/drawings.js';
 import { RA } from '../data/curriculum.js';
 
@@ -25,7 +26,7 @@ export function modal(html, { cls = '', onClose, label = '' } = {}) {
   const wrap = document.createElement('div');
   wrap.className = 'modalwrap';
   wrap.innerHTML = `<div class="modal ${cls}" role="dialog" aria-modal="true" aria-label="${esc(label)}" tabindex="-1">
-    <button class="iconbtn close" data-close aria-label="Tanca">${ic('x')}</button>${html}</div>`;
+    <button class="iconbtn close" data-close aria-label="${L('Tanca', 'Cerrar')}">${ic('x')}</button>${html}</div>`;
   document.body.append(wrap);
   const el = $('.modal', wrap);
   const close = () => { wrap.remove(); document.removeEventListener('keydown', onKey); prev?.focus?.(); onClose?.(); };
@@ -47,7 +48,7 @@ export function figureSVG(figKey, { mode = 'plain', parts = [], cls = '' } = {})
     `<path class="region" d="${d}" data-v="${id}" tabindex="0" role="button" aria-label="${esc(p.name)}"/>`).join('')).join('') : '';
   const dots = mode === 'dots' ? parts.map(id => {
     const [x, y] = F.parts[id].at;
-    return `<g class="drop dot" data-v="${id}" tabindex="0" role="button" aria-label="Lloc buit" transform="translate(${x} ${y})">
+    return `<g class="drop dot" data-v="${id}" tabindex="0" role="button" aria-label="${L('Lloc buit', 'Lugar vacío')}" transform="translate(${x} ${y})">
       <circle class="halo" r="26"/><circle class="core" r="11"/><text class="dlabel" y="-20" text-anchor="middle"></text></g>`;
   }).join('') : '';
   return `<svg class="figure ${cls} photo fig-${figKey}" viewBox="${F.viewBox}" role="img" aria-label="${esc(F.title)}">${F.art}${layer}${F.overlay || ''}${dots}</svg>`;

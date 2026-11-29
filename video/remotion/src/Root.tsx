@@ -1,8 +1,9 @@
 import React from "react";
 import { Composition } from "remotion";
 import { Capsule, capsuleLength, FPS } from "./Capsule";
+import timeline from "./timeline.json";
 
-const IDS = ["capsula-ra1", "capsula-ra2", "capsula-ra3"];
+const IDS = Object.keys(timeline).filter((k) => k.startsWith("capsula-"));
 export const RemotionRoot: React.FC = () => (
   <>
     {IDS.map((id) => (

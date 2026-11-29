@@ -1,4 +1,5 @@
 // Càlculs purs de puntuació, nota, rúbrica i domini (spec §4). Sense DOM: es prova a tests/check.mjs.
+import { L } from './i18n.js';
 import { WEIGHTS, RUBRIC, levelFor, raOf } from '../data/curriculum.js';
 
 export const SCORE = { hit: 10, miss: -3, hint: -5, streakEvery: 3, streakBonus: 15 };
@@ -62,7 +63,7 @@ export function grade(log, opens, w = WEIGHTS) {
   return { K, A, W, acc, final: acc == null ? null : toGrade(acc) };
 }
 
-export const qualif = g => g == null ? '—' : g < 5 ? 'Insuficient' : g < 6 ? 'Suficient' : g < 7 ? 'Bé' : g < 9 ? 'Notable' : 'Excel·lent';
+export const qualif = g => g == null ? '—' : g < 5 ? L('Insuficient', 'Insuficiente') : g < 6 ? L('Suficient', 'Suficiente') : g < 7 ? L('Bé', 'Bien') : g < 9 ? L('Notable', 'Notable') : L('Excel·lent', 'Sobresaliente');
 
 export function byRA(log) {
   const out = {};

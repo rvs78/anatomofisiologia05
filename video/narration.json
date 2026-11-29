@@ -1,24 +1,82 @@
 {
- "capsula-ra1": { "voice": "ona", "title": "De la molècula a l'organisme", "ra": "RA1", "lines": [
-  "Tots els éssers vius estem fets de cèl·lules. La cèl·lula és la unitat anatòmica i funcional bàsica de la vida.",
-  "Les molècules formen cèl·lules. Les cèl·lules semblants formen teixits, els teixits formen òrgans, i els òrgans s'organitzen en aparells i sistemes.",
-  "Dins la cèl·lula, cada orgànul té una feina. El nucli guarda l'ADN, el mitocondri produeix l'energia, i els ribosomes fabriquen proteïnes.",
-  "El reticle endoplasmàtic i l'aparell de Golgi fabriquen, empaqueten i distribueixen substàncies. Els lisosomes fan la digestió dins la cèl·lula.",
-  "Hi ha quatre teixits bàsics. L'epitelial recobreix, el connectiu uneix i sosté, el muscular es contrau, i el nerviós transmet informació.",
-  "Recorda: un teixit és un conjunt de cèl·lules semblants. Un òrgan és un conjunt de teixits que fan una funció."
- ]},
- "capsula-ra2": { "voice": "pau", "title": "Orientar-se en el cos humà", "ra": "RA2", "lines": [
-  "Per descriure on és cada estructura, partim sempre de la posició anatòmica: dret, mirant endavant, braços al costat del cos i palmells endavant.",
-  "Tres plans divideixen el cos. El sagital separa la dreta de l'esquerra. El frontal, el davant del darrere. I el transversal, la part de dalt de la de baix.",
-  "Els termes de direcció van per parelles: superior i inferior, anterior i posterior, medial i lateral, proximal i distal.",
-  "El cos té regions amb nom propi: la frontal, l'orbitària, la deltoïdal, la lumbar, o la poplítia, darrere el genoll.",
-  "L'abdomen es divideix en nou regions. Recorda: la dreta i l'esquerra són sempre les del pacient, no les teves."
- ]},
- "capsula-ra3": { "voice": "ona", "title": "La història natural de la malaltia", "ra": "RA3", "lines": [
-  "La salut no és un estat fix, sinó un equilibri dinàmic. Quan es trenca, apareix la malaltia, amb una causa, un mecanisme i unes manifestacions.",
-  "Els signes són objectius: es poden veure o mesurar, com la febre. Els símptomes són subjectius: els explica el pacient, com el dolor.",
-  "La malaltia segueix unes fases. La prepatogènica, amb els factors de risc. La patogènica, encara silenciosa. I la clínica, amb els pròdroms i el període d'estat.",
-  "Al final arriba la resolució: curació, curació amb seqüeles, cronicitat o mort. Pel camí poden aparèixer complicacions, recaigudes o recidives.",
-  "Per entendre els termes mèdics, separa'ls en parts. Itis vol dir inflamació. Àlgia, dolor. I ectomia, extirpació."
- ]}
+ "capsula-ra1": {
+  "voice": "ona",
+  "title": "De la molècula a l'organisme",
+  "ra": "RA1",
+  "lines": [
+   "Tots els éssers vius estem fets de cèl·lules. La cèl·lula és la unitat anatòmica i funcional bàsica de la vida.",
+   "Les molècules formen cèl·lules. Les cèl·lules semblants formen teixits, els teixits formen òrgans, i els òrgans s'organitzen en aparells i sistemes.",
+   "Dins la cèl·lula, cada orgànul té una feina. El nucli guarda l'ADN, el mitocondri produeix l'energia, i els ribosomes fabriquen proteïnes.",
+   "El reticle endoplasmàtic i l'aparell de Golgi fabriquen, empaqueten i distribueixen substàncies. Els lisosomes fan la digestió dins la cèl·lula.",
+   "Hi ha quatre teixits bàsics. L'epitelial recobreix, el connectiu uneix i sosté, el muscular es contrau, i el nerviós transmet informació.",
+   "Recorda: un teixit és un conjunt de cèl·lules semblants. Un òrgan és un conjunt de teixits que fan una funció."
+  ],
+  "lang": "ca"
+ },
+ "capsula-ra2": {
+  "voice": "pau",
+  "title": "Orientar-se en el cos humà",
+  "ra": "RA2",
+  "lines": [
+   "Per descriure on és cada estructura, partim sempre de la posició anatòmica: dret, mirant endavant, braços al costat del cos i palmells endavant.",
+   "Tres plans divideixen el cos. El sagital separa la dreta de l'esquerra. El frontal, el davant del darrere. I el transversal, la part de dalt de la de baix.",
+   "Els termes de direcció van per parelles: superior i inferior, anterior i posterior, medial i lateral, proximal i distal.",
+   "El cos té regions amb nom propi: la frontal, l'orbitària, la deltoïdal, la lumbar, o la poplítia, darrere el genoll.",
+   "L'abdomen es divideix en nou regions. Recorda: la dreta i l'esquerra són sempre les del pacient, no les teves."
+  ],
+  "lang": "ca"
+ },
+ "capsula-ra3": {
+  "voice": "ona",
+  "title": "La història natural de la malaltia",
+  "ra": "RA3",
+  "lines": [
+   "La salut no és un estat fix, sinó un equilibri dinàmic. Quan es trenca, apareix la malaltia, amb una causa, un mecanisme i unes manifestacions.",
+   "Els signes són objectius: es poden veure o mesurar, com la febre. Els símptomes són subjectius: els explica el pacient, com el dolor.",
+   "La malaltia segueix unes fases. La prepatogènica, amb els factors de risc. La patogènica, encara silenciosa. I la clínica, amb els pròdroms i el període d'estat.",
+   "Al final arriba la resolució: curació, curació amb seqüeles, cronicitat o mort. Pel camí poden aparèixer complicacions, recaigudes o recidives.",
+   "Per entendre els termes mèdics, separa'ls en parts. Itis vol dir inflamació. Àlgia, dolor. I ectomia, extirpació."
+  ],
+  "lang": "ca"
+ },
+ "capsula-ra1-es": {
+  "voice": "ona",
+  "title": "De la molécula al organismo",
+  "ra": "RA1",
+  "lang": "es",
+  "lines": [
+   "Todos los seres vivos estamos hechos de células. La célula es la unidad anatómica y funcional básica de la vida.",
+   "Las moléculas forman células. Las células semejantes forman tejidos, los tejidos forman órganos, y los órganos se organizan en aparatos y sistemas.",
+   "Dentro de la célula, cada orgánulo tiene un trabajo. El núcleo guarda el ADN, la mitocondria produce la energía, y los ribosomas fabrican proteínas.",
+   "El retículo endoplasmático y el aparato de Golgi fabrican, empaquetan y distribuyen sustancias. Los lisosomas hacen la digestión dentro de la célula.",
+   "Hay cuatro tejidos básicos. El epitelial recubre, el conectivo une y sostiene, el muscular se contrae, y el nervioso transmite información.",
+   "Recuerda: un tejido es un conjunto de células semejantes. Un órgano es un conjunto de tejidos que realizan una función."
+  ]
+ },
+ "capsula-ra2-es": {
+  "voice": "pau",
+  "title": "Orientarse en el cuerpo humano",
+  "ra": "RA2",
+  "lang": "es",
+  "lines": [
+   "Para describir dónde está cada estructura, partimos siempre de la posición anatómica: de pie, mirando al frente, brazos a los lados del cuerpo y palmas hacia delante.",
+   "Tres planos dividen el cuerpo. El sagital separa la derecha de la izquierda. El frontal, la parte de delante de la de detrás. Y el transversal, la parte de arriba de la de abajo.",
+   "Los términos de dirección van por parejas: superior e inferior, anterior y posterior, medial y lateral, proximal y distal.",
+   "El cuerpo tiene regiones con nombre propio: la frontal, la orbitaria, la deltoidea, la lumbar, o la poplítea, detrás de la rodilla.",
+   "El abdomen se divide en nueve regiones. Recuerda: la derecha y la izquierda son siempre las del paciente, no las tuyas."
+  ]
+ },
+ "capsula-ra3-es": {
+  "voice": "ona",
+  "title": "La historia natural de la enfermedad",
+  "ra": "RA3",
+  "lang": "es",
+  "lines": [
+   "La salud no es un estado fijo, sino un equilibrio dinámico. Cuando se rompe, aparece la enfermedad, con una causa, un mecanismo y unas manifestaciones.",
+   "Los signos son objetivos: se pueden ver o medir, como la fiebre. Los síntomas son subjetivos: los explica el paciente, como el dolor.",
+   "La enfermedad sigue unas fases. La prepatogénica, con los factores de riesgo. La patogénica, todavía silenciosa. Y la clínica, con los pródromos y el periodo de estado.",
+   "Al final llega la resolución: curación, curación con secuelas, cronicidad o muerte. Por el camino pueden aparecer complicaciones, recaídas o recidivas.",
+   "Para entender los términos médicos, sepáralos en partes. Itis significa inflamación. Algia, dolor. Y ectomía, extirpación."
+  ]
+ }
 }

@@ -16,7 +16,7 @@
 - [x] T020 `pharmacy3d.js` + `characters.js` (escena, pacients 3D, alternativa 2D)
 - [x] T021 `data/cases.js` (8 casos, ítems etiquetats amb RA/CA/tipus)
 - [x] T022 `p1.js` (7 passos, fitxa del cas, repte en parella)
-- [x] T023 `voice.js` + `tools/gen_voices.py` + àudios
+- [x] T023 `voice.js` + veus (Piper, substituïda per Gemini TTS a T073)
 
 ## Fase 4 · P2 Expedició pel cos
 - [x] T030 `data/drawings.js` (cèl·lula, cos, abdomen) + làmines RA4
@@ -42,3 +42,12 @@
 - [x] T063 Taules 1–6 a l'atzar (`js/variants.js`): reserves `n` i alternatives `alts` a 22 tasques de P1 i 24 de P2
 - [x] T064 Imatges realistes: farmàcia i 8 pacients, cèl·lula, cos anterior i posterior, abdomen; fora three.js
 - [x] T065 Càpsules RA1–RA3 tornades a renderitzar amb les làmines realistes
+
+## Fase 8 · Segona revisió del professor (29-11-2026, nit)
+- [x] T070 Revisió de tots els casos: enunciats de classificar (manifestacions que el pacient no explica), defensa abdominal, regió esternal acceptada a l'escot, «Vale» → «D'acord», consell de taula als consells
+- [x] T071 Pantalla inicial d'idioma (Català / Español) i traducció completa: interfície (`L()`), casos, estacions, currículum, rúbrica, glossari, làmines, informe, càpsules RA1–RA4
+- [x] T072 Anamnesi d'una en una (fins a 3 preguntes; 2 clau + 1 important), el panell torna després de cada resposta
+- [x] T073 Veus Gemini TTS (ca i es) per a pacients i càpsules; talls i subtítols amb Whisper
+- [x] T074 Pacient viu al taulell: visemes i parpelleig sobre la foto, respiració, subtítols karaoke
+- [x] T075 `tests/check.mjs` per als dos idiomes + paritat; e2e en ca i es, escriptori i mòbil
+- [ ] T076 (opcional) Clips de vídeo amb moviment real (Veo / HeyGen) si es poden baixar

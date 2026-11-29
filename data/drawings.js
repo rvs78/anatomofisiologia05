@@ -4,6 +4,8 @@
 //   · shape = forma SVG clicable (motor region)
 import { ORGANS, plateArt } from './ra4-drawings.js';
 import { RA4_PLATES } from './ra4-plates.js';
+import { NAMES_ES } from './es/names.js';
+import { LANG } from '../js/i18n.js';
 
 const INK = '#3a3252';
 const poly = pts => `M${pts.map(p => p.join(' ')).join(' L')} Z`;
@@ -96,8 +98,19 @@ function ra4(key) {
   return { title: P.title, viewBox: CROP[key] || '0 0 1000 700', art: plateArt(O), parts, image: true };
 }
 
-export const FIGURES = {
+const BUILT = {
   cell: cell(), front: front(), back: back(), abdomen: abdomen(),
   ull: ra4('ull'), orella: ra4('orella'), pell: ra4('pell'), nas: ra4('nas'), llengua: ra4('llengua'),
 };
+/** Mateixes figures amb els noms en castellà (els identificadors, les coordenades i les formes no canvien). */
+export function localized(lang) {
+  if (lang !== 'es') return BUILT;
+  return Object.fromEntries(Object.entries(BUILT).map(([k, F]) => {
+    const N = NAMES_ES[k] || { parts: {} };
+    const parts = Object.fromEntries(Object.entries(F.parts).map(([id, p]) => [id, { ...p, name: N.parts[id] || p.name }]));
+    const overlay = F.overlay?.replace('DRETA del pacient', 'DERECHA del paciente').replace('>ESQUERRA<', '>IZQUIERDA<');
+    return [k, { ...F, title: N.title || F.title, parts, ...(overlay ? { overlay } : {}) }];
+  }));
+}
+export const FIGURES = localized(LANG);
 export const partName = (fig, id) => FIGURES[fig]?.parts[id]?.name || id;

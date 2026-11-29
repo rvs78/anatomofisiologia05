@@ -27,8 +27,10 @@ Sessió de repàs de **2 hores** per al CFGM de Farmàcia i Parafarmàcia (MP006
 ## Mitjans
 
 - **Imatges realistes** (OpenRouter, `google/gemini-3.1-flash-image`): farmàcia des del taulell i els 8 pacients sobre el mateix fons; cèl·lula, cos humà anterior i posterior i abdomen, a partir de plantilles pròpies (`tools/refs/`). Les zones i punts s'han situat sobre cada imatge (`data/drawings.js`).
-- **Veu**: [Piper](https://github.com/rhasspy/piper) (model obert i gratuït), veus catalanes `ca-upc_ona` i `ca-upc_pau`, MP3 a `assets/audio/` (`tools/gen_voices.py`). Subtítols sempre visibles.
-- **Càpsules de vídeo**: RA1–RA3 fetes amb Remotion (`video/remotion/`, narració Piper, subtítols cremats i WebVTT); RA4 reutilitza les càpsules de Sentits Clínic.
+- **Idioma**: la primera pantalla demana català o castellà; tota l'app (interfície, casos, estacions, glossari, rúbrica, informe, veus i càpsules) existeix en tots dos (`data/ca`, `data/es`, `js/i18n.js`).
+- **Veu**: OpenRouter · `google/gemini-3.8-flash-tts` (una veu diferent per pacient, pronúncia nativa en català central i en castellà), MP3 a `assets/audio/<idioma>/`. Talls i subtítols alineats amb **Whisper** (`openai/whisper-large-v3`) amb `tools/build_voices.py`; el manifest porta l'envolupant per a la sincronia labial.
+- **Pacient al taulell**: fotografia realista (IA) amb capes de boca i parpelleig generades amb `google/gemini-3.1-flash-image` sobre la mateixa imatge (`assets/img/visemes/`): et mira, respira, parpelleja i mou els llavis seguint l'àudio, amb subtítols karaoke.
+- **Càpsules de vídeo**: RA1–RA3 fetes amb Remotion (`video/remotion/`, narració Gemini TTS en català i en castellà, subtítols cremats i WebVTT alineats amb Whisper); RA4 reutilitza les càpsules de Sentits Clínic (ca i es).
 - **Làmines RA4**: ull, orella, pell, nas i llengua de `anatomofisiologia04` (a partir de les làmines de classe).
 - **Contingut**: proves RA1-RA2, RA3 i RA4 de FAR 1L i els seus solucionaris; presentacions de Canva de la Unitat 4 i taules de patologies.
 
@@ -38,7 +40,7 @@ Sessió de repàs de **2 hores** per al CFGM de Farmàcia i Parafarmàcia (MP006
 python3 -m http.server 8765                    # http://localhost:8765
 node tests/check.mjs                           # dades, cobertura RA/CA, àudios, fórmula de nota
 python3 tests/e2e.py http://localhost:8765/ shots   # P1 i P2 completes amb Playwright + informes PDF
-python3 tools/gen_voices.py                    # veus (cal piper-tts i els models de veu)
+python3 tools/build_voices.py <preses> tools/whisper-segments.json   # talla les veus i fa el manifest
 sh video/remotion/render.sh                    # càpsules RA1–RA3 (cal Chrome)
 python3 tools/covers.py                        # portades
 MOBILE=1 python3 tests/e2e.py http://localhost:8765/ shots-mobil   # la mateixa prova en mòbil

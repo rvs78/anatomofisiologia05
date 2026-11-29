@@ -13,7 +13,8 @@ Notació: `REQ-xx`; criteris d'acceptació en format **Donat / Quan / Aleshores*
 | --- | --- |
 | Lliurament | Una sola app amb dues propostes (P1 i P2) a `rvs78/anatomofisiologia05`, publicada amb GitHub Pages |
 | Col·laboració | **Sense Supabase ni servidor.** Cada alumne amb el seu portàtil; s'ajuden entre ells a l'aula |
-| Veu | IA gratuïta (no la del navegador): Piper amb veus catalanes obertes, MP3 pregenerats |
+| Veu | IA (no la del navegador): OpenRouter · Gemini 3.8 Flash TTS, català i castellà, MP3 pregenerats; subtítols alineats amb Whisper (decisió del professor, 29-11-2026) |
+| Idioma | Pantalla inicial per triar català o castellà; tota l'app traduïda |
 | Repositori | El crea el professor |
 | Contrasenya | La de les apps de FAR (`alumnesfar`), correu `@isvh.cat` |
 | Revisió (29-11-2026, tarda) | Ha de funcionar bé en mòbil, portàtil i ordinador. Fora la part en què l'alumne ha d'explicar-ho per escrit a la Farmàcia: tria 1 o 2 respostes. **Taules 1–6** a l'atzar (classe de ~26 alumnes) amb exercicis semblants; per demanar ajuda es pregunta «qui té la meva taula?». Gràfics realistes: farmàcia i pacients, cèl·lula i cos humà generats amb IA (OpenRouter); làmines RA4 de les presentacions |
@@ -54,7 +55,7 @@ Notació: `REQ-xx`; criteris d'acceptació en format **Donat / Quan / Aleshores*
 
 ### P1 · Farmàcia de guàrdia (REQ-20 a REQ-27)
 
-**REQ-20 (M)** Escena realista: fotografia il·lustrada de la farmàcia des del taulell i del pacient de cada cas (IA, mateix fons), amb indicador de veu. Sense 3D (més lleuger per a mòbils i portàtils del centre).
+**REQ-20 (M)** Escena realista: fotografia il·lustrada de la farmàcia des del taulell i del pacient de cada cas (IA, mateix fons). El pacient està «viu»: et mira, respira, parpelleja i mou els llavis sincronitzats amb l'àudio (capes de boca i ulls generades amb IA sobre la mateixa foto), amb subtítols karaoke sobre l'escena. Sense motor 3D (lleuger per a mòbils i portàtils del centre). Pendent opcional: clips de vídeo amb moviment real (Veo / HeyGen) si es pot baixar el resultat (vegeu plan.md).
 
 **REQ-21 (M)** 8 casos reals de taulell, cadascun amb els passos:
 1. **Arribada** — el pacient explica què li passa (veu + subtítol).
@@ -67,7 +68,11 @@ Notació: `REQ-xx`; criteris d'acceptació en format **Donat / Quan / Aleshores*
 
 **REQ-22 (M)** Cada cas toca com a mínim tres RA. Al conjunt dels 8 casos hi ha ítems dels quatre RA i de tots els CA de §4.1.
 
-**REQ-23 (M)** Veu en català per a totes les frases dels pacients; botó «Torna a escoltar»; subtítols sempre.
+**REQ-23 (M)** Veu en català i en castellà per a totes les frases dels pacients; botó «Torna a escoltar»; subtítols sempre (alineats amb Whisper).
+
+**REQ-26 (M)** Anamnesi d'una en una: l'alumne fa fins a 3 preguntes; tria'n una → el pacient respon amb veu → retroacció → torna el panell amb les que queden. Puntuació: 2 preguntes clau i 1 d'important (+10 cadascuna), les que no ajuden −3, la perjudicial −6; cada clau no feta, −3.
+
+**REQ-27 (M)** Idioma: pantalla inicial Català / Español; tota l'aplicació, les veus i les càpsules en tots dos idiomes.
 
 **REQ-24 (M)** El tècnic no diagnostica: les opcions i retroaccions parlen de «sospita», «pot ser», «cal que el vegi el metge».
 
@@ -77,7 +82,7 @@ Notació: `REQ-xx`; criteris d'acceptació en format **Donat / Quan / Aleshores*
 
 **REQ-30 (M)** Mapa amb 5 parades: Cèl·lula (RA1) → Topografia (RA2) → Malaltia (RA3) → Sentits (RA4) → Cas integrador. Les estacions es poden fer en qualsevol ordre; el cas integrador s'obre amb 3 estacions fetes.
 
-**REQ-31 (M)** Cada estació: **Fitxa** (resum visual amb els conceptes clau dels exàmens) · **Càpsula** de vídeo (60–90 s, veu Piper + subtítols WebVTT) · **5 reptes** amb motors diferents · **Insígnia** (1–3 estrelles).
+**REQ-31 (M)** Cada estació: **Fitxa** (resum visual amb els conceptes clau dels exàmens) · **Càpsula** de vídeo (60–90 s, veu Gemini TTS + subtítols WebVTT) · **5 reptes** amb motors diferents · **Insígnia** (1–3 estrelles).
 
 **REQ-32 (M)** Làmines: cèl·lula eucariota (RA1), cos humà en posició anatòmica amb regions i abdomen en 9 regions (RA2), ull, orella i pell (RA4), totes amb arrossegar i deixar.
 

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import { AbsoluteFill, Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig, spring } from "remotion";
 import timeline from "./timeline.json";
 
@@ -45,6 +45,33 @@ const SCENES: Record<string, Scene[]> = {
   ],
 };
 
+const SCENES_ES: Record<string, Scene[]> = {
+  "capsula-ra1": [
+    { kind: "figure", fig: "cell", hl: ["membrana", "nucli"], caption: "La célula: unidad anatómica y funcional" },
+    { kind: "ladder", items: ["Molécula", "Célula", "Tejido", "Órgano", "Aparato o sistema", "Organismo"] },
+    { kind: "figure", fig: "cell", hl: ["nucli", "mitocondri", "ribosoma"] },
+    { kind: "figure", fig: "cell", hl: ["rer", "golgi", "lisosoma"] },
+    { kind: "cards", items: [["Epitelial", "Recubre y forma glándulas", "#2a5caa"], ["Conectivo", "Une y sostiene", "#9c3d10"], ["Muscular", "Se contrae", "#c0396b"], ["Nervioso", "Transmite información", "#0b7a83"]] },
+    { kind: "split", left: ["Tejido", "Conjunto de células semejantes con la misma función", "#2a5caa"], right: ["Órgano", "Conjunto de tejidos que realizan una función", "#1f8a4c"] },
+  ],
+  "capsula-ra2": [
+    { kind: "figure", fig: "front", hl: [], caption: "Posición anatómica" },
+    { kind: "planes" },
+    { kind: "pairs", items: [["Superior", "Inferior"], ["Anterior", "Posterior"], ["Medial", "Lateral"], ["Proximal", "Distal"]] },
+    { kind: "figure", fig: "front", hl: ["frontal", "orbitaria", "deltoidal"], caption: "Regiones corporales" },
+    { kind: "figure", fig: "abdomen", hl: ["hcd", "epigastri", "hce", "flancd", "mesogastri", "flance", "fid", "hipogastri", "fie"], caption: "La derecha es la del paciente" },
+  ],
+  "capsula-ra3": [
+    { kind: "split", left: ["Salud", "Equilibrio dinámico de bienestar físico, mental y social", "#1f8a4c"], right: ["Enfermedad", "Causa · mecanismo · manifestaciones", "#9c3d10"] },
+    { kind: "split", left: ["Signo", "Objetivo: se ve o se mide (fiebre)", "#2a5caa"], right: ["Síntoma", "Subjetivo: lo explica el paciente (dolor)", "#c0396b"] },
+    { kind: "timeline", items: ["Prepatogénica", "Patogénica", "Umbral clínico", "Pródromos", "Periodo de estado"] },
+    { kind: "cards", items: [["Curación", "Sin secuelas", "#1f8a4c"], ["Secuelas", "Queda una alteración", "#b07a00"], ["Cronicidad", "Persiste", "#6b3fa0"], ["Muerte", "Desenlace fatal", "#3a3252"]] },
+    { kind: "terms", items: [["-itis", "inflamación"], ["-algia", "dolor"], ["-ectomía", "extirpación"]] },
+  ],
+};
+const LangCtx = React.createContext<"ca" | "es">("ca");
+const figOf = (lang: string, key: string) => (timeline as any)[lang === "es" ? "figures_es" : "figures"][key];
+
 const ease = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const, easing: Easing.bezier(0.16, 1, 0.3, 1) };
 
 export const capsuleLength = (id: string) => {
@@ -66,7 +93,7 @@ const GridLines: React.FC<{ F: any }> = ({ F }) => {
 
 const Figure: React.FC<{ sc: Extract<Scene, { kind: "figure" }> }> = ({ sc }) => {
   const frame = useCurrentFrame();
-  const F = (timeline as any).figures[sc.fig];
+  const F = figOf(useContext(LangCtx), sc.fig);
   const [, , vw, vh] = F.viewBox.split(" ").map(Number);
   return (
     <div style={{ display: "flex", gap: 60, alignItems: "center", height: "100%" }}>
@@ -127,7 +154,8 @@ const SceneView: React.FC<{ sc: Scene }> = ({ sc }) => {
         <Pop key={a} i={i * 2} style={{ flex: 1 }}><div style={{ background: "#fffdf8", borderRadius: 26, padding: 40, textAlign: "center" }}>
           <div style={{ fontFamily: FONT_D, fontSize: 110, color: "#9c3d10" }}>{a}</div><div style={{ fontFamily: FONT_T, fontSize: 48, color: INK }}>{b}</div></div></Pop>))}</div>;
     case "planes": {
-      const F = (timeline as any).figures.front;
+      const es = useContext(LangCtx) === "es";
+      const F = figOf(es ? "es" : "ca", "front");
       const p = (s: number) => interpolate(frame, [s, s + 25], [0, 1], ease);
       return <div style={{ display: "flex", gap: 60, alignItems: "center", height: "100%" }}>
         <div style={{ position: "relative", height: 760, aspectRatio: "528 / 1340", background: "#fffdf8", borderRadius: 28, padding: 20 }}>
@@ -138,7 +166,7 @@ const SceneView: React.FC<{ sc: Scene }> = ({ sc }) => {
           </svg>
         </div>
         <div style={{ display: "grid", gap: 22 }}>
-          {[["Sagital", "dreta | esquerra", "#c0396b"], ["Frontal (coronal)", "davant | darrere", "#1f8a4c"], ["Transversal", "dalt | baix", "#2a5caa"]].map(([t, d, c], i) => (
+          {(es ? [["Sagital", "derecha | izquierda", "#c0396b"], ["Frontal (coronal)", "delante | detrás", "#1f8a4c"], ["Transversal", "arriba | abajo", "#2a5caa"]] : [["Sagital", "dreta | esquerra", "#c0396b"], ["Frontal (coronal)", "davant | darrere", "#1f8a4c"], ["Transversal", "dalt | baix", "#2a5caa"]]).map(([t, d, c], i) => (
             <Pop key={t} i={i * 4}><div style={{ background: "#fffdf8", borderLeft: `16px solid ${c}`, borderRadius: 18, padding: "16px 28px" }}>
               <div style={{ fontFamily: FONT_D, fontSize: 62, color: c }}>{t}</div><div style={{ fontFamily: FONT_T, fontSize: 38, color: INK }}>{d}</div></div></Pop>))}
         </div></div>;
@@ -150,10 +178,12 @@ export const Capsule: React.FC<{ id: string }> = ({ id }) => {
   const frame = useCurrentFrame();
   const c = (timeline as any)[id];
   const color = RA_COLOR[c.ra];
+  const es = c.lang === "es";
+  const scenes = (es ? SCENES_ES : SCENES)[c.base];
   let at = INTRO;
   const starts = c.durations.map((d: number) => { const s = at; at += Math.ceil(d * FPS) + PAD; return s; });
   return (
-    <AbsoluteFill style={{ background: "#22194d", fontFamily: FONT_T }}>
+    <LangCtx.Provider value={es ? "es" : "ca"}><AbsoluteFill style={{ background: "#22194d", fontFamily: FONT_T }}>
       <style>{`@font-face{font-family:BigShoulders;src:url(${staticFile("big-shoulders-display-latin-900-normal.woff2")})}@font-face{font-family:Atkinson;src:url(${staticFile("atkinson-hyperlegible-latin-700-normal.woff2")})}`}</style>
       <AbsoluteFill style={{ backgroundImage: "radial-gradient(rgba(255,255,255,.07) 2px, transparent 2.4px)", backgroundSize: "34px 34px" }} />
       {/* capçalera */}
@@ -164,7 +194,7 @@ export const Capsule: React.FC<{ id: string }> = ({ id }) => {
       {/* portada */}
       <Sequence durationInFrames={INTRO + 8}>
         <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", opacity: interpolate(frame, [INTRO - 8, INTRO + 8], [1, 0], ease) }}>
-          <div style={{ fontFamily: FONT_T, fontSize: 36, color: "#c4bbef", letterSpacing: 6 }}>GRAN REPÀS · CÀPSULA</div>
+          <div style={{ fontFamily: FONT_T, fontSize: 36, color: "#c4bbef", letterSpacing: 6 }}>{es ? "GRAN REPASO · CÁPSULA" : "GRAN REPÀS · CÀPSULA"}</div>
           <div style={{ fontFamily: FONT_D, fontSize: 150, color: "#ffd86b", scale: interpolate(frame, [0, 20], [0.85, 1], ease) }}>{c.title}</div>
           <span style={{ background: color, color: "#fff", fontWeight: 700, fontSize: 40, padding: "8px 26px", borderRadius: 99, marginTop: 20 }}>{c.ra}</span>
         </AbsoluteFill>
@@ -174,13 +204,22 @@ export const Capsule: React.FC<{ id: string }> = ({ id }) => {
         return (
           <Sequence key={i} from={starts[i]} durationInFrames={dur}>
             <Audio src={staticFile(`audio/${id}-${i}.mp3`)} />
-            <AbsoluteFill style={{ padding: "150px 100px 230px" }}><SceneView sc={SCENES[id][i]} /></AbsoluteFill>
-            <div style={{ position: "absolute", left: 160, right: 160, bottom: 50, textAlign: "center" }}>
-              <span style={{ display: "inline", background: "rgba(10,6,30,.86)", color: "#fff", fontSize: 40, lineHeight: 1.45, padding: "6px 16px", borderRadius: 10, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>{line}</span>
-            </div>
+            <AbsoluteFill style={{ padding: "150px 100px 230px" }}><SceneView sc={scenes[i]} /></AbsoluteFill>
+            <Caption cues={c.cues[i]} />
           </Sequence>
         );
       })}
-    </AbsoluteFill>
+    </AbsoluteFill></LangCtx.Provider>
+  );
+};
+
+/** Subtítol de la frase que sona (talls alineats amb Whisper). */
+const Caption: React.FC<{ cues: [number, number, string][] }> = ({ cues }) => {
+  const t = useCurrentFrame() / FPS;
+  const cur = cues.find(([a, b]) => t >= a - 0.1 && t <= b + 0.3) || (t < cues[0][0] ? cues[0] : cues[cues.length - 1]);
+  return (
+    <div style={{ position: "absolute", left: 160, right: 160, bottom: 50, textAlign: "center" }}>
+      <span style={{ display: "inline", background: "rgba(10,6,30,.86)", color: "#fff", fontSize: 42, lineHeight: 1.45, padding: "6px 16px", borderRadius: 10, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>{cur[2]}</span>
+    </div>
   );
 };

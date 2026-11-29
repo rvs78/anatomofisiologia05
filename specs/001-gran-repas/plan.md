@@ -25,7 +25,7 @@ data/
   glossary.js   glossari
   drawings.js   làmines SVG (cèl·lula, cos, abdomen) + làmines RA4 de anatomofisiologia04
 tools/
-  gen_voices.py  Piper → assets/audio/*.mp3 (+ manifest)
+  build_voices.py  preses Gemini TTS + segments Whisper → assets/audio/<ca|es>/*.mp3 (+ manifest amb envolupant i subtítols)
   gen_images.mjs OpenRouter → assets/img/*.webp
   build_vtt.mjs  subtítols de les càpsules
 video/remotion   càpsules RA1–RA3 + tutorial (render a assets/video)
@@ -41,8 +41,11 @@ tests/
 | Aleatorietat | `seeded(hash(taula + id de la tasca))` | REQ-01: la mateixa taula veu el mateix |
 | Escena | Imatges realistes (IA) del taulell i de cada pacient sobre el mateix fons; sense 3D | Revisió del professor: realisme i bon funcionament en mòbil |
 | Taules | `taula` a l'atzar (1–6) a l'estat; llavor `taula<n>` per a l'ordre i les variants | Els companys de la mateixa taula s'ajuden amb els mateixos exercicis |
-| Veu | Piper 1.8 (`ca-upc_ona-x-low`, `ca-upc_pau-x-low`), loudnorm, MP3 64 kbps mono | Gratuït i obert; HuggingFace no és accessible des de l'entorn de generació, i les veus x-low són les publicades a GitHub. El guió admet canviar a Matxa (projecte AINA) o a `medium` executant-lo en un ordinador amb accés a HuggingFace |
+| Veu | OpenRouter · `google/gemini-3.8-flash-tts` (veus Leda, Achird, Gacrux, Iapetus, Aoede, Algenib, Sulafat, Puck; narradors Kore i Charon), una presa per cas i idioma, MP3 48 kbps mono | El professor va demanar més qualitat que Piper i que la del navegador. Comprovat amb `openai/gpt-4o-transcribe`: el català surt amb pronúncia nativa. Cost total < 0,10 $ |
+| Subtítols i talls | `openai/whisper-large-v3` (segments) + energia + programació dinàmica (`tools/build_voices.py`); 3 talls revisats a mà (`#anchors`) | Subtítols per frase i karaoke per paraules |
+| Pacient viu | Visemes (boca «a», boca «o», ulls tancats) amb `google/gemini-3.1-flash-image` sobre la mateixa foto, alineats i retallats amb màscara difuminada | Sincronia labial real amb l'àudio i cap descàrrega pesada. Els vídeos (Veo 3.1 Lite, HeyGen Avatar IV) es van provar, però l'entorn no pot baixar-los de storage.googleapis.com: queden com a millora si el professor els baixa o autoritza un flux de descàrrega |
+| Idioma | `js/i18n.js` (`L(ca, es)`), `data/ca` i `data/es` amb encaminadors a `data/*.js` | Paritat comprovada a `tests/check.mjs` |
 | Imatges | OpenRouter, model barat (≈ 0,015 $/imatge); `prompts.json` amb tots els prompts | Saldo limitat (≈ 9,6 $) |
-| Vídeo | Remotion 4 (React) amb narració Piper i subtítols cremats + WebVTT | Mateixa cadena que el tutorial de `anatomofisiologia04` |
+| Vídeo | Remotion 4 (React) amb narració Gemini TTS (ca i es) i subtítols cremats + WebVTT alineats amb Whisper | Mateixa cadena que el tutorial de `anatomofisiologia04` |
 | PDF | `window.print()` amb full d'estil d'impressió | Igual que la resta de la família; no cal cap llibreria |
 | Respostes obertes | detecció de conceptes per grups de sinònims normalitzats + autoavaluació | Sense IA al navegador ni servidor; el professor valida al PDF |

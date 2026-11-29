@@ -9,6 +9,8 @@ URL = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8765/'
 OUT = sys.argv[2] if len(sys.argv) > 2 else 'shots'
 os.makedirs(OUT, exist_ok=True)
 random.seed(4)
+SHOTS = {}
+LANGUI = os.environ.get('LANGUI', 'ca')
 TEXT = ("Primer li explicaria amb calma que cal anar al metge perquè hi ha un risc d'infecció o de lesió, "
         "i li donaria consells d'higiene: rentar-se les mans, no compartir tovalloles, mirar-se cada dia i tornar si empitjora.")
 
@@ -32,12 +34,18 @@ async def solve_drag(pg, eng):
 
 
 async def solve_engine(pg, eng):
-    if await eng.query_selector('.picks'):
-        picks = await eng.query_selector_all('.pick')
-        for p in picks[:2]: await p.click()
-        await (await eng.query_selector('[data-ask]')).click()
-        await pg.wait_for_selector('#answers [data-next]', timeout=90000)
-        await pg.click('#answers [data-next]'); return
+    if await eng.query_selector('.askpanel'):
+        # anamnesi d'una en una: pregunta → resposta (veu) → torna el panell; fins a 3 preguntes o «Ja en tinc prou»
+        for k in range(3):
+            await pg.wait_for_selector('#askpanel:not([hidden]) .pick, #anamchat [data-next]', timeout=90000)
+            if await eng.query_selector('#anamchat [data-next]'): break
+            if k == 2 and random.random() < .4 and await eng.query_selector('[data-enough]'):
+                await (await eng.query_selector('[data-enough]')).click(); break
+            picks = await eng.query_selector_all('#askpanel .pick')
+            await picks[random.randrange(len(picks))].click()
+            if SHOTS.get('anam') is None: await pg.wait_for_timeout(500); await pg.screenshot(path=f'{OUT}/p1-pregunta.png'); SHOTS['anam'] = 1
+        await pg.wait_for_selector('#anamchat [data-next]', timeout=90000)
+        await pg.click('#anamchat [data-next]'); return
     if await eng.query_selector('.quizbar'):
         while True:
             opt = await eng.query_selector('.opt:not([disabled])')
@@ -128,8 +136,10 @@ async def main():
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and '404' not in m.text else None)
         await pg.goto(URL)
-        await pg.evaluate('localStorage.clear(); localStorage.setItem("granrepas-veu", "off")')
-        await pg.reload()
+        await pg.evaluate('localStorage.clear()'); await pg.reload()
+        await pg.wait_for_selector('.langpick'); await pg.screenshot(path=f'{OUT}/idioma.png')
+        await pg.click(f'[data-lang={LANGUI}]'); await pg.wait_for_selector('#login')
+        await pg.evaluate('localStorage.setItem("granrepas-veu", "off")')
         await pg.fill('[name=name]', 'Alumna Prova'); await pg.fill('[name=email]', 'alumna.prova@isvh.cat')
         await pg.fill('[name=password]', 'alumnesfar')
         await pg.click('#login [type=submit]'); await pg.wait_for_timeout(400)
@@ -152,7 +162,7 @@ async def main():
         await pg.keyboard.press('Escape'); await tool('home'); await pg.wait_for_timeout(300); await pg.screenshot(path=f'{OUT}/inici.png')
         grade = await pg.evaluate('JSON.parse(localStorage.getItem("far-granrepas-v2:alumna.prova@isvh.cat")).log.length')
         print('entrades al registre:', grade)
-        print('ERRORS:', errs[:10] if errs else 'cap')
+        print('IDIOMA:', LANGUI, '· ERRORS:', errs[:10] if errs else 'cap')
         await b.close()
         if errs: sys.exit(1)
 
