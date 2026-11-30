@@ -30,7 +30,7 @@ export function start(email, name) {
   save(); return S;
 }
 export const get = () => S;
-export function save() { if (!S) return; try { localStorage.setItem(key(S.email), JSON.stringify(S)); } catch { /* ple o bloquejat */ } }
+export function save() { if (!S) return; S.savedAt = Date.now(); try { localStorage.setItem(key(S.email), JSON.stringify(S)); } catch { /* ple o bloquejat */ } }
 export function logout() { try { localStorage.removeItem(`${ROOT}:last`); } catch { /* */ } S = null; }
 export function resetMode(m) {
   if (!S) return;
@@ -62,5 +62,15 @@ export const peersOf = m => S.peers.filter(p => !m || p.m === m);
 /** Esborra les entrades d'un pas que es torna a començar (p. ex., en recarregar la pàgina a mig pas). */
 export function purge(m, prefix) {
   S.log = S.log.filter(e => !(e.m === m && String(e.id || '').startsWith(prefix)));
+  // la puntuació torna a la de l'inici del pas, perquè en reprendre'l no es dupliquin punts
+  const k = `${m}:${prefix}`;
+  if (S.snap?.k === k) S.game = { ...S.snap.game }; else S.snap = { k, game: { ...S.game } };
   save();
+  try { window.dispatchEvent(new Event('granrepas:score')); } catch { /* sense finestra */ }
+}
+/** Resum d'una partida desada (per a la pantalla d'entrada). */
+export function summary(email) {
+  const s = load(email); if (!s) return null;
+  const p1 = Object.values(s.P1?.cases || {}).filter(c => c.done).length, p2 = Object.values(s.P2?.st || {}).filter(c => c.done).length;
+  return { name: s.name, taula: s.taula, points: s.game?.points || 0, p1, p2, savedAt: s.savedAt || s.created };
 }

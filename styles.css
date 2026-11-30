@@ -507,3 +507,15 @@ html.hc .opt.right { outline: 4px solid var(--ok); } html.hc .opt.wrong { outlin
 html.hc .top, html.hc .top * { color: #fff; } html.hc .top .tbtn { border: 1px solid #fff; }
 html.hc .photo-scene .subs { background: rgb(0 0 0 / .88); padding: 4px 12px; border-radius: 8px; } html.hc .photo-scene .subs span { color: #fff; } html.hc .photo-scene .subs span.said { color: #ffe100; }
 @media (max-width: 900px) { .readbtn { left: 8px; bottom: 8px; min-height: 48px; font-size: 1.1rem; padding: 0 14px; } }
+
+/* ---------- Barra inferior: desa el progrés ---------- */
+.savebar { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: var(--paper); border-top: 3px solid var(--cover); color: var(--ink); }
+.savebar p { margin: 0; } .savebar .btn { flex: none; min-height: 42px; font-size: 1.05rem; }
+@media (min-width: 901px) {
+  .savebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; box-shadow: 0 -8px 20px -12px rgb(27 21 51 / .5); }
+  body.has-savebar main { padding-bottom: 84px; }
+  body.has-savebar .readbtn { bottom: 76px; } body.has-savebar #toasts { bottom: 80px; }
+  body.has-savebar .deliver { top: 84px; }
+}
+@media (max-width: 900px) { .savebar { flex-wrap: wrap; padding: 12px 10px 16px; } .savebar .btn { width: 100%; } .savehint { display: block; } }
+@media print { .savebar { display: none !important; } }

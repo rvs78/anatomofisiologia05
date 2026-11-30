@@ -60,3 +60,4 @@
 - [x] T084 Fora els rètols «fet amb IA» d'imatges, vídeos i informe
 - [x] T085 Accessibilitat i NESE (`js/a11y.js`, botó a la capçalera i a les pantalles d'entrada): mida de lletra, contrast alt, més espai, sense animacions, lectura en veu alta (Web Speech) i mode NESE (pistes sense penalització, una opció incorrecta menys); les adaptacions actives surten a l'informe
 - [x] T086 Coavaluació feta pel mateix alumne: una pestanya per interacció registrada (m'han ajudat / he ajudat), company identificat i valorat segons el rol, perquè argumentat; cal fer-les totes per desar el PDF; C7 = ½ interaccions + ½ coavaluacions
+- [x] T087 Barra inferior «Desa el progrés» (hora, punts, taula); avís de partida desada a l'entrada; una tasca deixada a mitges es reprèn des de l'inici amb la puntuació d'aquell moment (sense punts duplicats)

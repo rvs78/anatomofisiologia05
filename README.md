@@ -18,6 +18,8 @@ Sessió de repàs de **2 hores** per al CFGM de Farmàcia i Parafarmàcia (MP006
 
 **Taules 1–6 i treball entre iguals (sense servidor):** en entrar, cada alumne rep a l'atzar una taula de l'1 al 6 (amb 26 alumnes, unes 4 per taula). Els de la mateixa taula tenen exactament els mateixos exercicis; les altres taules en tenen de semblants. Per demanar ajuda cal buscar algú amb el mateix número. El botó **Consulta un company** registra amb qui s'ha parlat i què s'ha aclarit (no resta punts) i compta per al criteri de cooperació. Cada interacció registrada genera, a l'informe, una **pestanya de coavaluació** que omple el mateix alumne: diu si l'han ajudat o ha ajudat, identifica el company (nom i taula) i el valora segons el rol (qui l'ha aconsellat: claredat i ajudar a entendre; qui ha estat ajudat: escoltar i preguntar, intentar-ho sol), amb una frase que ho argumenti. Sense totes les coavaluacions no es pot desar el PDF; totes surten a l'informe perquè el professor les contrasti.
 
+**Desar i continuar:** el progrés es desa sol al navegador a cada resposta, i la barra inferior té el botó **Desa el progrés** (hora de l'últim desament, punts i taula). Per continuar un altre dia cal entrar amb el mateix correu al mateix ordinador i navegador: la pantalla d'entrada avisa que hi ha una partida desada i en recupera la taula, els punts, els casos i les estacions fets, les respostes i les coavaluacions. Una tasca deixada a mitges es torna a començar i la puntuació torna a la que hi havia a l'inici d'aquella tasca (sense punts duplicats).
+
 ## Avaluació
 
 - **Punts de joc** (motivació): +10 encert · −3 error · −5 pista · +15 cada 3 encerts seguits.

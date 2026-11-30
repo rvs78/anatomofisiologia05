@@ -2,7 +2,7 @@
 // i encaminador cap a P1 (Farmàcia de guàrdia), P2 (Expedició pel cos) i l'informe.
 import * as A11y from './a11y.js';
 import { AUTHOR, authorLine } from './author.js';
-import { L, LANG, setLang, needsChoice } from './i18n.js';
+import { L, LANG, setLang, needsChoice, locale } from './i18n.js';
 import * as St from './state.js';
 import * as voice from './voice.js';
 import * as fx from './fx.js';
@@ -46,7 +46,7 @@ function render() {
 /* ================================================================ capçalera */
 function header() {
   const S = St.get(), tools = $('#tools'), score = $('#score'), crumb = $('#crumb');
-  if (!S) { tools.innerHTML = ''; score.innerHTML = ''; crumb.textContent = 'RA1 · RA2 · RA3 · RA4'; return; }
+  if (!S) { tools.innerHTML = ''; score.innerHTML = ''; crumb.textContent = 'RA1 · RA2 · RA3 · RA4'; saveBar(); return; }
   const v = S.view || {};
   crumb.textContent = v.screen === 'p1' ? PROPOSALS.P1.name : v.screen === 'p2' ? PROPOSALS.P2.name : v.screen === 'report' ? L('Informe', 'Informe') : 'RA1 · RA2 · RA3 · RA4';
   tools.innerHTML = `
@@ -71,9 +71,29 @@ function header() {
   $$('.tbtn:not(.menu)', tools).forEach(b => b.addEventListener('click', () => tools.classList.remove('open')));
   updateScore();
 }
+/* ================================================================ barra inferior: desa el progrés */
+const hhmm = t => new Date(t).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
+function saveBar() {
+  const bar = $('#savebar'), S = St.get();
+  if (!bar) return;
+  if (!S) { bar.hidden = true; document.body.classList.remove('has-savebar'); return; }
+  bar.hidden = false; document.body.classList.add('has-savebar');
+  bar.innerHTML = `<button class="btn small" data-save>${ic('check')} ${L('Desa el progrés', 'Guardar el progreso')}</button>
+    <p class="small"><b>${L('Desat a les', 'Guardado a las')} ${hhmm(S.savedAt || Date.now())}</b> · ${S.game.points} ${L('punts', 'puntos')} · ${L('taula', 'mesa')} ${S.taula}<span class="savehint"> · ${L('Per continuar un altre dia, entra amb el mateix correu en aquest ordinador i navegador.', 'Para continuar otro día, entra con el mismo correo en este ordenador y navegador.')}</span></p>`;
+  $('[data-save]', bar).onclick = () => {
+    St.save();
+    const ok = (() => { try { return !!localStorage.getItem(`far-granrepas-v2:${S.email}`); } catch { return false; } })();
+    saveBar();
+    toast(ok ? `${ic('check')} ${L('Progrés desat en aquest navegador: partida, punts i respostes. Pots tancar i continuar més tard; si deixes una tasca a mitges, en tornar la començaràs de nou.', 'Progreso guardado en este navegador: partida, puntos y respuestas. Puedes cerrar y continuar más tarde; si dejas una tarea a medias, al volver la empezarás de nuevo.')}`
+      : L("No s'ha pogut desar: el navegador no deixa guardar dades (mode privat?).", 'No se ha podido guardar: el navegador no deja guardar datos (¿modo privado?).'), ok ? 'ok' : 'ko', 3600);
+    fx.sound.play(ok ? 'bonus' : 'miss');
+  };
+}
 function toggleSound() { try { localStorage.setItem('vq-sound', fx.sound.enabled() ? 'off' : 'on'); } catch { /* */ } }
+window.addEventListener('granrepas:score', () => updateScore());
 function updateScore() {
   const S = St.get(); if (!S) return;
+  saveBar();
   $('#score').innerHTML = `<button class="taulab" title="${L('La teva taula', 'Tu mesa')}" onclick="window.__taula?.()">${L('Taula', 'Mesa')} <b>${S.taula}</b></button><span class="pts" title="${L('Punts', 'Puntos')}">${ic('star')} <b>${S.game.points}</b></span><span class="streak ${S.game.streak >= 3 ? 'hot' : ''}" title="${L('Ratxa', 'Racha')}">×${S.game.streak}</span>`;
 }
 
@@ -126,6 +146,7 @@ function login() {
       <label class="field">${L('Nom i cognoms', 'Nombre y apellidos')}<input name="name" autocomplete="name" required></label>
       <label class="field">${L('Correu del centre', 'Correo del centro')}<input name="email" type="email" autocomplete="email" placeholder="nom.cognom@isvh.cat" required></label>
       <label class="field">${L('Contrasenya de classe', 'Contraseña de clase')}<input name="password" type="password" autocomplete="current-password" required></label>
+      <div class="fb ok" id="resume" hidden></div>
       <div class="fb ko" id="fb" hidden></div>
       <div class="row between tight"><button type="button" class="linkbtn" data-lang>${ic('chat')} ${L('Canvia a español', 'Cambiar a català')}</button><button type="button" class="linkbtn" data-a11y>${ic('a11y')} ${L('Accessibilitat', 'Accesibilidad')}</button></div>
       <button class="btn big" type="submit">${ic('arrow')} ${L('Comença', 'Empieza')}</button>
@@ -134,6 +155,13 @@ function login() {
     </form>
   </section>`;
   const last = St.lastUser(); if (last) $('[name=email]').value = last;
+  const resume = () => {
+    const sm = St.summary(String($('[name=email]').value).trim().toLowerCase()), box = $('#resume');
+    box.hidden = !sm;
+    if (sm?.name && !$('[name=name]').value.trim()) $('[name=name]').value = sm.name;
+    if (sm) box.innerHTML = `${ic('check')} <span>${L('Hi ha una partida desada', 'Hay una partida guardada')} (${L('taula', 'mesa')} ${sm.taula} · ${sm.points} ${L('punts', 'puntos')} · ${L('Farmàcia', 'Farmacia')} ${sm.p1}/8 · ${L('Expedició', 'Expedición')} ${sm.p2}/5 · ${new Date(sm.savedAt).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}). ${L('En entrar, continuaràs on ho vas deixar.', 'Al entrar, continuarás donde lo dejaste.')}</span>`;
+  };
+  $('[name=email]').addEventListener('input', resume); resume();
   $('[data-lang]').onclick = () => setLang(LANG === 'es' ? 'ca' : 'es');
   $('[data-a11y]').onclick = a11yModal;
   $('#login').onsubmit = e => {
