@@ -164,6 +164,13 @@ ok(coopLevel(two, { 2: { ...full, role: 'consult' } }).consults === 2, 'el rol t
 ok(rubric([], [], two, { 1: full, 2: { ...full, role: 'help' } }).at(-1).acc === 0.9, 'la rúbrica fa servir les coavaluacions');
 ok(accuracy([{ r: 'hit' }, { r: 'hint', free: 1 }]) === 1, 'mode NESE: pista sense penalització');
 for (const l of ['ca', 'es']) ok(Object.keys(MAN[l].files).length >= 72 + 16, `manifest d'àudio ${l}`);
+// fitxes: una il·lustració per targeta, en tots dos idiomes, i fitxers d'imatge presents
+{ const { VIS_COUNT, fitxaVisual } = await import('../js/fitxavis.js');
+  for (const l of ['ca', 'es']) for (const st of LANGS[l].STATIONS) {
+    ok(VIS_COUNT[st.id] === st.fitxa.length, `[${l}] ${st.id}: ${st.fitxa.length} targetes i ${VIS_COUNT[st.id]} il·lustracions`);
+    st.fitxa.forEach((_, i) => { const h = fitxaVisual(st.id, i); ok(h.includes('fvis'), `${st.id}.${i}: sense il·lustració`);
+      for (const m of h.matchAll(/src="\.\/([^"]+)"/g)) ok(existsSync(m[1]), `${st.id}.${i}: falta ${m[1]}`); });
+  } }
 
 console.log(`${checks - fails}/${checks} comprovacions correctes (ca + es) · CA coberts: ${allCA.size}/${Object.keys(CA).length} · tasques amb variants per taula: P1 ${totalVar}, P2 ${p2var}`);
 process.exit(fails ? 1 : 0);

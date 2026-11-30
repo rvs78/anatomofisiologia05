@@ -519,3 +519,63 @@ html.hc .photo-scene .subs { background: rgb(0 0 0 / .88); padding: 4px 12px; bo
 }
 @media (max-width: 900px) { .savebar { flex-wrap: wrap; padding: 12px 10px 16px; } .savebar .btn { width: 100%; } .savehint { display: block; } }
 @media print { .savebar { display: none !important; } }
+
+/* ---------- Il·lustracions de les fitxes ---------- */
+.fvis { margin: 4px 0 10px; } .fvis figcaption { font-size: .82rem; color: var(--ink-2); margin-top: 4px; }
+.fv { display: block; width: 100%; height: auto; max-height: 320px; font-family: var(--text); color: var(--ink); overflow: hidden; }
+.fv.plate { max-height: 300px; background: #fff; border-radius: 10px; }
+.fv text { fill: var(--ink); } .fv .fvl { font-size: 17px; font-weight: 700; } .fv .fvs { font-size: 13px; fill: var(--ink-2); } .fv .fvbig { font-size: 58px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 12px; }
+.fvarrow { stroke: currentColor; stroke-width: 4; color: #22194d; }
+.fv.plate .fvarrow { stroke-width: 12; color: #2a5caa; }
+.fv.dirs { max-height: 440px; }
+.fvmid { stroke: #2a5caa; stroke-width: 4; stroke-dasharray: 16 12; opacity: .7; }
+.fvmark circle { fill: #ffd86b; stroke: #22194d; stroke-width: 3; } .fvmark text { font-weight: 800; text-anchor: middle; fill: #22194d; font-family: var(--text); }
+.fvmark { animation: fvpop .45s var(--ease) var(--d, 0s) backwards; transform-box: fill-box; }
+.fvray, .fvsound { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 18 14; animation: fvflow 1.4s linear infinite; }
+.fvray { stroke: #f2b42c; } .fvsound { stroke: #13804c; }
+.fvlegend { margin: 6px 0 0; padding-left: 1.6em; font-size: .86rem; columns: 2; column-gap: 18px; } .fvlegend li { break-inside: avoid; }
+.fvlegend.grid3, .fvpair .fvlegend { columns: 1; }
+.fvpop { animation: fvpop .5s var(--ease) var(--d, 0s) backwards; transform-box: fill-box; transform-origin: center; }
+.fvdraw { stroke-dasharray: 1400; animation: fvdraw 1.2s var(--ease) var(--d, 0s) backwards; }
+@keyframes fvpop { from { opacity: 0; transform: scale(.6); } }
+@keyframes fvdraw { from { stroke-dashoffset: 1400; } to { stroke-dashoffset: 0; } }
+@keyframes fvflow { to { stroke-dashoffset: -64; } }
+.fvdrop { fill: #2a5caa; offset-rotate: 0deg; animation: fvmove 2.4s linear var(--d, 0s) infinite; } .fvdrop.h { fill: #f2b42c; stroke: #8a5a00; stroke-width: 1.5; }
+@keyframes fvmove { from { offset-distance: 0%; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
+.fvpulse { fill: #f2b42c; stroke: #22194d; stroke-width: 2; animation: fvmove 2.2s ease-in-out infinite; }
+.fvnerve { fill: none; stroke: #7a3fa0; stroke-width: 5; stroke-dasharray: 10 8; }
+.fvslide { animation: fvslide 6s ease-in-out infinite alternate; } @keyframes fvslide { 0% { transform: translateX(60px); } 60% { transform: translateX(330px); } 100% { transform: translateX(140px); } }
+.fvthermo { transform-box: fill-box; transform-origin: bottom; animation: fvthermo 2.5s ease-in-out infinite alternate; } @keyframes fvthermo { from { transform: scaleY(.35); } }
+.fvaxis { stroke: #8f88a8; stroke-width: 2; } .fvthresh { stroke: #c0392b; stroke-width: 2; stroke-dasharray: 8 6; }
+.fvcurve { fill: none; stroke: #22194d; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 800; animation: fvdraw2 2.2s var(--ease) var(--d, 0s) backwards; }
+.fvcurve.small { stroke-width: 3.5; stroke: #c0392b; }
+@keyframes fvdraw2 { from { stroke-dashoffset: 800; } to { stroke-dashoffset: 0; } }
+.fvreg { fill: rgb(42 92 170 / .14); stroke: #2a5caa; stroke-width: 2; animation: fvpop .4s var(--ease) var(--d, 0s) backwards; transform-box: fill-box; transform-origin: center; }
+.fvnum { font-size: 26px; font-weight: 800; fill: #22194d; paint-order: stroke; stroke: #fff; stroke-width: 5px; font-family: var(--text); }
+.fvgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; } .fvgrid.wide { grid-template-columns: repeat(2, 1fr); }
+.fvgrid > div { display: grid; gap: 2px; text-align: center; font-size: .85rem; } .fvgrid img { width: 100%; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+.fvgrid small { color: var(--ink-2); font-size: .76rem; line-height: 1.2; }
+.fvpair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; } .fvpair .fvis { margin: 0; }
+.fvside { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 10px; align-items: center; }
+.fvside img { width: 100%; border-radius: 10px; background: #fff; } .fvside img.tall { max-height: 300px; object-fit: contain; }
+.fvkey { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .86rem; }
+.fvkey li { display: grid; padding-left: 22px; position: relative; line-height: 1.25; } .fvkey li::before { content: ''; position: absolute; left: 0; top: 3px; width: 14px; height: 14px; border-radius: 4px; background: var(--k); }
+.fvh { font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-2); margin: 6px 0 4px; }
+.fvtree { display: grid; justify-items: center; gap: 8px; } .fvroot { padding: 4px 14px; border-radius: 99px; background: var(--cover); color: #fff; font-weight: 800; }
+.fvbranches { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; width: 100%; }
+.fvbranches > div { display: flex; flex-wrap: wrap; gap: 5px; align-content: start; padding: 8px; border: 2px solid var(--line); border-radius: 10px; } .fvbranches b { width: 100%; font-size: .9rem; }
+.fvchip { padding: 2px 9px; border-radius: 99px; background: var(--paper-2); border: 1px solid var(--line); font-size: .84rem; }
+.fvflow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; }
+.fvstep { display: inline-grid; padding: 5px 10px; border-radius: 10px; background: var(--paper-2); border: 2px solid var(--line); font-size: .86rem; line-height: 1.2; }
+.fvstep small { color: var(--ink-2); } .fvar { font-style: normal; font-weight: 800; color: var(--ink-2); }
+.fvflow.loop .fvstep { animation: fvlit 4s linear var(--d, 0s) infinite; } .fvflow.loop .fvstep b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--cover); color: #fff; font-size: .75rem; }
+@keyframes fvlit { 0%, 18% { border-color: var(--cover); background: #ece8ff; } 22%, 100% { border-color: var(--line); background: var(--paper-2); } }
+.fvwords { display: grid; gap: 6px; }
+.fvword { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: .9rem; }
+.fvword .wa, .fvword .wb { padding: 2px 8px; border-radius: 8px; font-weight: 700; } .fvword .wa { background: #dbe7fb; animation: fvin1 .8s var(--ease) var(--d, 0s) backwards; } .fvword .wb { background: #fde1e5; animation: fvin2 .8s var(--ease) var(--d, 0s) backwards; }
+.fvword .eq { color: var(--ink-2); } .fvword small { color: var(--ink-2); width: 100%; padding-left: 4px; }
+@keyframes fvin1 { from { transform: translateX(-30px); opacity: 0; } } @keyframes fvin2 { from { transform: translateX(30px); opacity: 0; } }
+@media (max-width: 520px) { .fvgrid { grid-template-columns: repeat(2, 1fr); } .fvlegend { columns: 1; } .fvside { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .fvdrop, .fvpulse { display: none; } }
+html.calm .fvdrop, html.calm .fvpulse { display: none; }
+@media print { .fvis { break-inside: avoid; } }

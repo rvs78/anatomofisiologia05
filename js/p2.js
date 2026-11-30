@@ -8,6 +8,7 @@ import { STATIONS, BOSS } from '../data/stations.js';
 import { RA } from '../data/curriculum.js';
 import { accuracy, formatTime } from './grading.js';
 import { resolve } from './variants.js';
+import { fitxaVisual } from './fitxavis.js';
 
 let api = null;
 const ALL = [...STATIONS, BOSS];
@@ -102,7 +103,7 @@ function run(st, ss) {
 }
 
 export function fitxaHTML(st) {
-  return `<div class="fitxagrid">${st.fitxa.map(f => `<article class="fcard"><h4>${esc(f.h)}</h4>${f.p ? `<p>${esc(f.p)}</p>` : ''}${f.table ? `<table>${f.table.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>` : ''}</article>`).join('')}</div>`;
+  return `<div class="fitxagrid">${st.fitxa.map((f, i) => `<article class="fcard"><h4>${esc(f.h)}</h4>${fitxaVisual(st.id, i)}${f.p ? `<p>${esc(f.p)}</p>` : ''}${f.table ? `<table>${f.table.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</table>` : ''}</article>`).join('')}</div>`;
 }
 
 function capsule(st, task, advance) {
