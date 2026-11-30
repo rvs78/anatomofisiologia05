@@ -79,7 +79,9 @@ function saveBar() {
   if (!S) { bar.hidden = true; document.body.classList.remove('has-savebar'); return; }
   bar.hidden = false; document.body.classList.add('has-savebar');
   bar.innerHTML = `<button class="btn small" data-save>${ic('check')} ${L('Desa el progrés', 'Guardar el progreso')}</button>
-    <p class="small"><b>${L('Desat a les', 'Guardado a las')} ${hhmm(S.savedAt || Date.now())}</b> · ${S.game.points} ${L('punts', 'puntos')} · ${L('taula', 'mesa')} ${S.taula}<span class="savehint"> · ${L('Per continuar un altre dia, entra amb el mateix correu en aquest ordinador i navegador.', 'Para continuar otro día, entra con el mismo correo en este ordenador y navegador.')}</span></p>`;
+    <button class="btn ghost small" data-export title="${L('Per continuar en un altre ordinador o mòbil', 'Para continuar en otro ordenador o móvil')}">${ic('pdf')} ${L('Descarrega la partida', 'Descargar la partida')}</button>
+    <p class="small"><b>${L('Desat a les', 'Guardado a las')} ${hhmm(S.savedAt || Date.now())}</b> · ${S.game.points} ${L('punts', 'puntos')} · ${L('taula', 'mesa')} ${S.taula}<span class="savehint"> · ${L('En aquest navegador, entra amb el mateix correu. En un altre dispositiu, descarrega la partida i carrega-la a la pantalla d\'entrada.', 'En este navegador, entra con el mismo correo. En otro dispositivo, descarga la partida y cárgala en la pantalla de entrada.')}</span></p>`;
+  $('[data-export]', bar).onclick = exportGame;
   $('[data-save]', bar).onclick = () => {
     St.save();
     const ok = (() => { try { return !!localStorage.getItem(`far-granrepas-v2:${S.email}`); } catch { return false; } })();
@@ -88,6 +90,32 @@ function saveBar() {
       : L("No s'ha pogut desar: el navegador no deixa guardar dades (mode privat?).", 'No se ha podido guardar: el navegador no deja guardar datos (¿modo privado?).'), ok ? 'ok' : 'ko', 3600);
     fx.sound.play(ok ? 'bonus' : 'miss');
   };
+}
+/* ================================================================ partida en fitxer (canvi de dispositiu, sense servidor) */
+function exportGame() {
+  const f = St.exportFile(); if (!f) return;
+  const d = new Date(), stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}`;
+  const name = `${L('GranRepas', 'GranRepaso')}_${f.email.split('@')[0]}_${stamp}.granrepas.json`;
+  const blob = new Blob([JSON.stringify(f)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast(`${ic('check')} ${L(`Partida descarregada (${name}). Guarda-la al teu Drive o envia-te-la per correu i, a l'altre dispositiu, prem «Carrega una partida» a la pantalla d'entrada.`, `Partida descargada (${name}). Guárdala en tu Drive o envíatela por correo y, en el otro dispositivo, pulsa «Cargar una partida» en la pantalla de entrada.`)}`, 'ok', 6000);
+}
+function importGame(onDone) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = async () => {
+    const file = inp.files?.[0]; if (!file) return;
+    let obj; try { obj = JSON.parse(await file.text()); } catch { obj = null; }
+    let r = St.readFile(obj);
+    if (!r.ok && r.why === 'newer' && confirm(L(`En aquest navegador ja hi ha una partida de ${r.email} més recent que la del fitxer. Vols substituir-la per la del fitxer?`, `En este navegador ya hay una partida de ${r.email} más reciente que la del archivo. ¿Quieres sustituirla por la del archivo?`))) r = St.readFile(obj, { force: true });
+    if (!r.ok) {
+      if (r.why !== 'newer') toast(r.why === 'sig' ? L("El fitxer s'ha modificat i no es pot carregar.", 'El archivo se ha modificado y no se puede cargar.') : r.why === 'storage' ? L('El navegador no deixa guardar dades (mode privat?).', 'El navegador no deja guardar datos (¿modo privado?).') : L("Aquest fitxer no és una partida del Gran Repàs.", 'Este archivo no es una partida del Gran Repaso.'), 'ko', 4000);
+      return;
+    }
+    toast(`${ic('check')} ${L(`Partida de ${r.email} carregada. Escriu la contrasenya de classe i entra.`, `Partida de ${r.email} cargada. Escribe la contraseña de clase y entra.`)}`, 'ok', 4500);
+    onDone?.(r);
+  };
+  inp.click();
 }
 function toggleSound() { try { localStorage.setItem('vq-sound', fx.sound.enabled() ? 'off' : 'on'); } catch { /* */ } }
 window.addEventListener('granrepas:score', () => updateScore());
@@ -148,6 +176,7 @@ function login() {
       <label class="field">${L('Contrasenya de classe', 'Contraseña de clase')}<input name="password" type="password" autocomplete="current-password" required></label>
       <div class="fb ok" id="resume" hidden></div>
       <div class="fb ko" id="fb" hidden></div>
+      <button type="button" class="btn ghost small loadgame" data-import>${ic('upload')} ${L('Carrega una partida (des d\'un altre dispositiu)', 'Cargar una partida (desde otro dispositivo)')}</button>
       <div class="row between tight"><button type="button" class="linkbtn" data-lang>${ic('chat')} ${L('Canvia a español', 'Cambiar a català')}</button><button type="button" class="linkbtn" data-a11y>${ic('a11y')} ${L('Accessibilitat', 'Accesibilidad')}</button></div>
       <button class="btn big" type="submit">${ic('arrow')} ${L('Comença', 'Empieza')}</button>
       <p class="muted small">${L('El progrés es desa en aquest navegador. En entrar et tocarà una <b>taula del 1 al 6</b>: els companys amb el mateix número tenen els mateixos exercicis.', 'El progreso se guarda en este navegador. Al entrar te tocará una <b>mesa del 1 al 6</b>: los compañeros con el mismo número tienen los mismos ejercicios.')}</p>
@@ -164,6 +193,7 @@ function login() {
   $('[name=email]').addEventListener('input', resume); resume();
   $('[data-lang]').onclick = () => setLang(LANG === 'es' ? 'ca' : 'es');
   $('[data-a11y]').onclick = a11yModal;
+  $('[data-import]').onclick = () => importGame(r => { $('[name=email]').value = r.email; if (r.name) $('[name=name]').value = r.name; resume(); $('[name=password]').focus(); });
   $('#login').onsubmit = e => {
     e.preventDefault();
     const f = new FormData(e.target), fail = m => { const fb = $('#fb'); fb.hidden = false; fb.innerHTML = `${ic('x')}<span>${m}</span>`; fx.shake($('#login')); fx.sound.play('miss'); };

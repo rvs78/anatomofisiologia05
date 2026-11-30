@@ -579,3 +579,5 @@ html.hc .photo-scene .subs { background: rgb(0 0 0 / .88); padding: 4px 12px; bo
 @media (prefers-reduced-motion: reduce) { .fvdrop, .fvpulse { display: none; } }
 html.calm .fvdrop, html.calm .fvpulse { display: none; }
 @media print { .fvis { break-inside: avoid; } }
+
+.loadgame { width: 100%; margin: 4px 0 2px; }

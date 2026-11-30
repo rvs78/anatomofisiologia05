@@ -1,5 +1,5 @@
 // Estat de l'alumne (localStorage). Una clau per correu: diversos alumnes poden fer servir el mateix portàtil.
-import { applyScore } from './grading.js';
+import { applyScore, hashStr } from './grading.js';
 import { randomTaula } from './variants.js';
 
 const ROOT = 'far-granrepas-v2';
@@ -68,6 +68,30 @@ export function purge(m, prefix) {
   save();
   try { window.dispatchEvent(new Event('granrepas:score')); } catch { /* sense finestra */ }
 }
+/* ---------------------------------------------------------------- partida en fitxer (per canviar de dispositiu) */
+const FILE_APP = 'granrepas-partida';
+const sign = json => hashStr(`GR·${json}·FAR1L`).toString(36);
+
+/** Fitxer de partida de l'alumne actual: { app, v, exported, email, sig, state }. La signatura detecta fitxers editats a mà. */
+export function exportFile() {
+  if (!S) return null;
+  save();
+  const json = JSON.stringify(S);
+  return { app: FILE_APP, v: 1, exported: Date.now(), email: S.email, sig: sign(json), state: json };
+}
+
+/** Comprova i desa al navegador una partida d'un fitxer. Retorna { ok, email, name, newerLocal } o { ok: false, why }. */
+export function readFile(obj, { force = false } = {}) {
+  if (!obj || obj.app !== FILE_APP || typeof obj.state !== 'string') return { ok: false, why: 'format' };
+  if (sign(obj.state) !== obj.sig) return { ok: false, why: 'sig' };
+  let st; try { st = JSON.parse(obj.state); } catch { return { ok: false, why: 'format' }; }
+  if (st?.v !== 2 || !st.email || !Array.isArray(st.log) || !st.P1 || !st.P2 || !st.game) return { ok: false, why: 'format' };
+  const local = load(st.email);
+  if (!force && local && (local.savedAt || 0) > (st.savedAt || 0)) return { ok: false, why: 'newer', email: st.email, local: local.savedAt, file: st.savedAt };
+  try { localStorage.setItem(key(st.email), obj.state); localStorage.setItem(`${ROOT}:last`, st.email); } catch { return { ok: false, why: 'storage' }; }
+  return { ok: true, email: st.email, name: st.name };
+}
+
 /** Resum d'una partida desada (per a la pantalla d'entrada). */
 export function summary(email) {
   const s = load(email); if (!s) return null;

@@ -62,3 +62,4 @@
 - [x] T086 Coavaluació feta pel mateix alumne: una pestanya per interacció registrada (m'han ajudat / he ajudat), company identificat i valorat segons el rol, perquè argumentat; cal fer-les totes per desar el PDF; C7 = ½ interaccions + ½ coavaluacions
 - [x] T087 Barra inferior «Desa el progrés» (hora, punts, taula); avís de partida desada a l'entrada; una tasca deixada a mitges es reprèn des de l'inici amb la puntuació d'aquell moment (sense punts duplicats)
 - [x] T088 Fitxes de P2 il·lustrades: una imatge, làmina o esquema (animat quan ajuda) per targeta, rètols ca/es; `tests/check.mjs` comprova que cada targeta en té i que les imatges existeixen
+- [x] T089 Canvi de dispositiu sense servidor: «Descarrega la partida» (fitxer `.granrepas.json` signat) i «Carrega una partida» a l'entrada; avís si el navegador té una partida més recent; fitxers editats a mà rebutjats
