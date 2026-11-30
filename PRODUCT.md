@@ -23,7 +23,7 @@ Totes dues comparteixen entrada, panell d'instruccions, puntuació, estadístiqu
 
 - HTML, CSS i JavaScript (mòduls ES) sense compilació ni backend.
 - Sense servidor ni base de dades: el progrés es desa al `localStorage` del navegador de cada alumne (decisió del professor, 29-11-2026: res de Supabase).
-- La col·laboració és presencial: cada alumne rep a l'atzar una **taula de l'1 al 6**; els de la mateixa taula tenen els mateixos exercicis (les altres taules, uns de semblants). Per demanar ajuda es busca algú de la mateixa taula; el botó **«Consulta un company»** ho registra; si s'ha consultat algú, l'informe activa una coavaluació en línia que puntua a C7.
+- La col·laboració és presencial: cada alumne rep a l'atzar una **taula de l'1 al 6**; els de la mateixa taula tenen els mateixos exercicis (les altres taules, uns de semblants). Per demanar ajuda es busca algú de la mateixa taula; el botó **«Consulta un company»** ho registra; a l'informe, cada interacció registrada té una pestanya de coavaluació que omple el mateix alumne (valora qui l'ha aconsellat o qui ha ajudat) i que puntua a C7.
 - Accessibilitat i NESE: lletra més gran, contrast alt, més espai, sense animacions, lectura en veu alta i mode NESE.
 - Idioma: català o castellà, a triar a la primera pantalla (es pot canviar des del menú; el progrés es conserva).
 - Veu: àudios MP3 estàtics generats amb IA (OpenRouter · Gemini TTS) en català i en castellà; subtítols alineats amb Whisper. Si un àudio falla o la veu està desactivada, el pacient «parla» igualment amb els subtítols i la seqüència continua.

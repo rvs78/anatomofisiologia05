@@ -356,7 +356,7 @@ function finalDuo() {
   ENGINES.quiz($('.engine', task), cfg, ctx);
 }
 function closing(task) {
-  task.innerHTML = `<div class="engine fitxa center"><div class="trophy">${ic('star')}</div><h3>${L('Torn acabat!', '¡Turno terminado!')}</h3><p>${L("Ara obre l'informe. Si has consultat un company, demana-li que t'ompli la coavaluació; després desa-ho en PDF per a Classroom.", 'Ahora abre el informe. Si has consultado a un compañero, pídele que te rellene la coevaluación; después guárdalo en PDF para Classroom.')}</p>
+  task.innerHTML = `<div class="engine fitxa center"><div class="trophy">${ic('star')}</div><h3>${L('Torn acabat!', '¡Turno terminado!')}</h3><p>${L("Ara obre l'informe, fes la coavaluació de cada company amb qui has treballat i desa-ho en PDF per a Classroom.", 'Ahora abre el informe, haz la coevaluación de cada compañero con quien has trabajado y guárdalo en PDF para Classroom.')}</p>
     <div class="row center"><button class="btn big" data-rep>${ic('pdf')} ${L("Obre l'informe", 'Abre el informe')}</button></div></div>`;
   $('[data-rep]', task).onclick = () => api.go({ screen: 'report', mode: 'P1' });
 }

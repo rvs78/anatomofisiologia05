@@ -76,28 +76,35 @@ export function byCA(log) {
   return Object.fromEntries(Object.entries(out).map(([ca, es]) => [ca, { acc: accuracy(es), n: es.filter(e => e.r !== 'hint').length, ra: raOf(ca) }]));
 }
 
-/** Escala de la coavaluació: Sempre / Sovint / Poc / Mai. */
+/** Escala de la coavaluació: Molt / Bastant / Poc / Gens. */
 export const COEVAL_SCALE = [1, 0.75, 0.4, 0];
+export const peerKey = p => String(p.t);
 
-/** Coavaluació desada vàlida: només compta si hi ha hagut alguna consulta a un company. */
-export function coevalScore(peers, ce) {
-  if (!ce || !peers.some(p => p.type === 'consult')) return null;
-  const v = [ce.a, ce.b].filter(x => x != null && COEVAL_SCALE[x] != null).map(x => COEVAL_SCALE[x]);
-  return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null;
+/** Una coavaluació és completa amb rol, nom del company i les dues valoracions; l'argument (≥ 15 caràcters) la fa «argumentada». */
+export function coevalDone(c) {
+  if (!c || !c.role || !c.name || c.a == null || c.b == null) return 0;
+  return (c.why || '').trim().length >= 15 ? 1 : 0.75;
 }
 
-/** C7 · Cooperació: base per consultes/ajudes; si hi ha coavaluació, meitat base i meitat coavaluació. */
-export function coopLevel(peers, ce) {
-  const c = peers.filter(p => p.type === 'consult').length, h = peers.filter(p => p.type === 'help').length;
+/** Coavaluacions: una per cada interacció registrada amb «Consulta un company». Retorna la mitjana de compleció (null sense interaccions). */
+export function coevalScore(peers, ces) {
+  if (!peers.length) return null;
+  return peers.reduce((a, p) => a + coevalDone(ces?.[peerKey(p)]), 0) / peers.length;
+}
+
+/** C7 · Cooperació: ½ interaccions registrades (consultes i ajudes) + ½ coavaluacions fetes. */
+export function coopLevel(peers, ces = {}) {
+  const role = p => ces?.[peerKey(p)]?.role || p.type;
+  const c = peers.filter(p => role(p) === 'consult').length, h = peers.filter(p => role(p) === 'help').length;
   const base = (c >= 2 && h >= 1) || c + h >= 4 ? 0.95 : c + h >= 2 ? 0.8 : c + h === 1 ? 0.6 : null;
-  const co = coevalScore(peers, ce);
-  const acc = co == null ? base : 0.5 * base + 0.5 * co;
-  return { consults: c, helps: h, base, coeval: co, acc };
+  const co = coevalScore(peers, ces);
+  const pending = peers.filter(p => !coevalDone(ces?.[peerKey(p)])).length;
+  return { consults: c, helps: h, base, coeval: co, pending, total: peers.length, acc: base == null ? null : 0.5 * base + 0.5 * co };
 }
 
 /** Rúbrica C1–C7 amb percentatge i nivell. */
-export function rubric(log, opens, peers, ce) {
-  const ra = byRA(log), g = grade(log, opens), coop = coopLevel(peers, ce);
+export function rubric(log, opens, peers, ces) {
+  const ra = byRA(log), g = grade(log, opens), coop = coopLevel(peers, ces);
   return RUBRIC.map(c => {
     const acc = c.src.startsWith('RA') ? ra[c.src] : c.src === 'A' ? g.A : c.src === 'W' ? g.W : coop.acc;
     const lv = levelFor(acc);

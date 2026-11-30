@@ -152,6 +152,17 @@ async def main():
         await tool('peer'); await pg.wait_for_selector('.modal [name=with]'); await pg.fill('.modal [name=with]', 'Marta'); await pg.fill('.modal [name=what]', 'Diferència entre signe i símptoma'); await pg.click('.modal [data-ok]'); await pg.wait_for_selector('.modalwrap', state='detached')
         await run_p1(pg)
         await pg.wait_for_selector('.report'); await pg.wait_for_timeout(600)
+        # coavaluació: una pestanya per consulta; sense omplir-la el PDF no surt
+        await pg.evaluate("() => { window.print = () => { window.__printed = (window.__printed || 0) + 1; }; }")
+        await pg.click('[data-pdf]'); await pg.wait_for_timeout(200)
+        if await pg.evaluate('window.__printed || 0'): errs.append('PDF sense coavaluació')
+        f = '[data-cpanel]:not([hidden])'
+        await pg.check(f'{f} input[name=ca][value="0"]'); await pg.check(f'{f} input[name=cb][value="1"]'); await pg.fill(f'{f} [name=ctaula]', '2')
+        await pg.fill(f'{f} [name=cwhy]', "M'ho ha explicat amb un exemple de la pell.")
+        await pg.click(f'{f} [data-csaveprint]'); await pg.wait_for_timeout(500)
+        if not await pg.evaluate('window.__printed || 0'): errs.append('el PDF no surt després de la coavaluació')
+        ovf = await pg.evaluate("() => { const W = document.documentElement.clientWidth; if (innerWidth > W + 2) return ['innerWidth ' + innerWidth]; return [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > W + 2).slice(0, 6).map(e => e.tagName + '.' + e.className + ':' + Math.round(e.getBoundingClientRect().right)); }")
+        if ovf: errs.append('desbordament horitzontal: ' + ', '.join(ovf))
         await pg.screenshot(path=f'{OUT}/informe-p1.png', full_page=True)
         await pg.pdf(path=f'{OUT}/informe-p1.pdf', format='A4', print_background=True)
         await tool('home')

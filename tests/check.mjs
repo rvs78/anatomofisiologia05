@@ -154,12 +154,14 @@ ok(normalize("L'oïda, cèl·lula") === 'l oida cellula', 'normalització');
 ok(JSON.stringify(groupShuffle([1, 2, 3, 4, 5], 'TAULA3', 'P1')) === JSON.stringify(groupShuffle([1, 2, 3, 4, 5], 'TAULA3', 'P1')), 'el codi de grup dona el mateix ordre');
 ok(JSON.stringify(groupShuffle([1, 2, 3, 4, 5, 6, 7, 8], 'A', 'P1')) !== JSON.stringify(groupShuffle([1, 2, 3, 4, 5, 6, 7, 8], 'B', 'P1')), 'codis diferents, ordres diferents');
 ok(rubric([], [], []).length === RUBRIC.length, 'rúbrica completa');
-// coavaluació: només compta si s'ha consultat algun company; C7 = ½ registre + ½ coavaluació
-const consult = [{ type: 'consult', with: 'Anna' }], helpOnly = [{ type: 'help', with: 'Anna' }];
-ok(coevalScore(helpOnly, { a: 0, b: 0 }) === null, 'sense consulta, la coavaluació no compta');
-ok(coevalScore(consult, { a: 0, b: 1 }) === 0.875, 'escala Sempre/Sovint');
-ok(coopLevel(consult, null).acc === 0.6 && coopLevel(consult, { a: 3, b: 3 }).acc === 0.3 && coopLevel(consult, { a: 0, b: 0 }).acc === 0.8, 'C7 amb coavaluació');
-ok(rubric([], [], consult, { a: 0, b: 0 }).at(-1).acc === 0.8, 'la rúbrica fa servir la coavaluació');
+// coavaluació: una per interacció registrada; C7 = ½ interaccions + ½ coavaluacions fetes
+const two = [{ t: 1, type: 'consult', with: 'Anna' }, { t: 2, type: 'help', with: 'Pau' }];
+const full = { role: 'consult', name: 'Anna Puig', a: 0, b: 1, why: "M'ho ha explicat amb un dibuix." };
+ok(coevalScore([], {}) === null && coevalScore(two, {}) === 0, 'sense coavaluacions, 0');
+ok(coevalScore(two, { 1: full }) === 0.5 && coevalScore(two, { 1: full, 2: { ...full, role: 'help', why: '' } }) === 0.875, 'compleció i argumentació');
+ok(coopLevel(two, {}).acc === 0.4 && coopLevel(two, {}).pending === 2 && coopLevel(two, { 1: full, 2: { ...full, role: 'help' } }).acc === 0.9, 'C7 amb coavaluacions');
+ok(coopLevel(two, { 2: { ...full, role: 'consult' } }).consults === 2, 'el rol triat a la coavaluació preval');
+ok(rubric([], [], two, { 1: full, 2: { ...full, role: 'help' } }).at(-1).acc === 0.9, 'la rúbrica fa servir les coavaluacions');
 ok(accuracy([{ r: 'hit' }, { r: 'hint', free: 1 }]) === 1, 'mode NESE: pista sense penalització');
 for (const l of ['ca', 'es']) ok(Object.keys(MAN[l].files).length >= 72 + 16, `manifest d'àudio ${l}`);
 

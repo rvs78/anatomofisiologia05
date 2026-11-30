@@ -55,8 +55,9 @@ export function addPeer(p) { S.peers.push({ m: S.mode, t: Date.now(), ...p }); s
 
 export const logOf = m => S.log.filter(e => e.m === m);
 export const opensOf = m => S.opens.filter(o => o.m === m);
-export function setCoeval(m, v) { S.coeval = S.coeval || {}; S.coeval[m] = { ...v, t: Date.now() }; save(); }
-export const coevalOf = m => S.coeval?.[m] || null;
+/** Coavaluacions de l'informe: una per interacció registrada (clau = hora de la consulta). */
+export function setCoeval(m, key, v) { S.coevals ||= {}; (S.coevals[m] ||= {})[key] = { ...v, t: Date.now() }; save(); }
+export const coevalOf = m => S.coevals?.[m] || {};
 export const peersOf = m => S.peers.filter(p => !m || p.m === m);
 /** Esborra les entrades d'un pas que es torna a començar (p. ex., en recarregar la pàgina a mig pas). */
 export function purge(m, prefix) {
