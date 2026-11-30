@@ -2,6 +2,8 @@
 
 Sessió de repàs de **2 hores** per al CFGM de Farmàcia i Parafarmàcia (MP0061, grup FAR 1L, ISVH · FP Vall d'Hebron). Una sola app amb **dues propostes** que el professor tria; totes dues repassen RA1 (organització del cos humà), RA2 (topografia), RA3 (la malaltia) i RA4 (els sentits i la pell) i acaben amb un **informe PDF** per lliurar a Google Classroom.
 
+**Autor:** Rubén Vallejo Sáez · ISVH · ruben.vallejo@isvh.cat
+
 **Accés:** https://rvs78.github.io/anatomofisiologia05/ · correu `@isvh.cat` + contrasenya de classe (la de les apps de FAR). Funciona en ordinador, portàtil, tauleta i mòbil.
 
 | | P1 · Farmàcia de guàrdia | P2 · Expedició pel cos |
@@ -14,15 +16,19 @@ Sessió de repàs de **2 hores** per al CFGM de Farmàcia i Parafarmàcia (MP006
 
 **Motors d'activitat:** test, test de diverses preguntes, vertader/fals, arrossegar noms a una làmina (cèl·lula, cos, abdomen, ull, orella, pell, nas), classificar en columnes, ordenar, relacionar, text amb buits, tocar la regió del cos, anamnesi, decisió professional i pregunta oberta amb autoavaluació. Tot es pot fer amb ratolí, dit (toc-toc) o teclat.
 
-**Taules 1–6 i treball entre iguals (sense servidor):** en entrar, cada alumne rep a l'atzar una taula de l'1 al 6 (amb 26 alumnes, unes 4 per taula). Els de la mateixa taula tenen exactament els mateixos exercicis; les altres taules en tenen de semblants. Per demanar ajuda cal buscar algú amb el mateix número. El botó **Consulta un company** registra amb qui s'ha parlat i què s'ha aclarit (no resta punts) i compta per al criteri de cooperació. L'informe porta un quadre de coavaluació.
+**Taules 1–6 i treball entre iguals (sense servidor):** en entrar, cada alumne rep a l'atzar una taula de l'1 al 6 (amb 26 alumnes, unes 4 per taula). Els de la mateixa taula tenen exactament els mateixos exercicis; les altres taules en tenen de semblants. Per demanar ajuda cal buscar algú amb el mateix número. El botó **Consulta un company** registra amb qui s'ha parlat i què s'ha aclarit (no resta punts) i compta per al criteri de cooperació. Si l'alumne ha consultat algú, a l'informe s'activa la **coavaluació en línia**: el company l'omple a la pantalla, es desa (o «Desa i descarrega») i puntua a C7.
 
 ## Avaluació
 
 - **Punts de joc** (motivació): +10 encert · −3 error · −5 pista · +15 cada 3 encerts seguits.
 - **Nota (1–10)** = 1 + 9 × (0,60 · coneixement + 0,25 · actuació al taulell + 0,15 · respostes obertes). Encert = encerts ÷ (encerts + errors + ½ pistes). Resposta oberta = ½ conceptes clau detectats + ½ autoavaluació amb llista de control.
-- **Rúbrica per competències** (AE ≥ 90 % · AN 75–89 % · AS 50–74 % · NA < 50 %): C1 Organització del cos humà · C2 Topografia · C3 La malaltia · C4 Els sentits i la pell · C5 Actuació al taulell · C6 Comunicació i argumentació · C7 Cooperació (la valida el professor).
+- **Rúbrica per competències** (AE ≥ 90 % · AN 75–89 % · AS 50–74 % · NA < 50 %): C1 Organització del cos humà · C2 Topografia · C3 La malaltia · C4 Els sentits i la pell · C5 Actuació al taulell · C6 Comunicació i argumentació · C7 Cooperació (consultes i ajudes registrades; si hi ha coavaluació, ½ registre + ½ coavaluació amb Sempre 1 · Sovint 0,75 · Poc 0,4 · Mai 0; la valida el professor).
 - **Domini per criteri d'avaluació**: els 22 CA de RA1–RA4 (RD 1689/2007, mòdul 0061) tenen ítems; l'informe en dona el percentatge.
-- **Informe A4**: nota, rúbrica, domini per RA i CA, estadístiques, decisions al taulell (amb les perilloses marcades), totes les respostes obertes amb l'autoavaluació i un quadre per al professor, consultes entre iguals, coavaluació i validació.
+- **Informe A4** (amb el mòdul, el cicle, el grup i el centre a la capçalera): nota, rúbrica, domini per RA i CA, estadístiques, decisions al taulell (amb les perilloses marcades), totes les respostes obertes amb l'autoavaluació i un quadre per al professor, consultes entre iguals, coavaluació (només si s'ha consultat un company), adaptacions actives i validació.
+
+## Accessibilitat i NESE
+
+Botó d'accessibilitat a la capçalera i a les pantalles d'entrada (es desa al navegador): mida de lletra (normal, gran, molt gran), contrast alt, més espai entre lletres i línies, sense animacions (el pacient en imatge fixa), lectura en veu alta de la tasca o del text seleccionat (veu del sistema) i **mode NESE** (pistes sense penalització i una opció incorrecta menys a les preguntes de tria). Lletra Atkinson Hyperlegible, subtítols sempre visibles, tot fet també amb teclat o toc-toc. Les adaptacions actives surten a l'informe.
 
 ## Mitjans
 

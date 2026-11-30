@@ -6,6 +6,7 @@ const SOUND_KEY = 'vq-sound';
 const EASE_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
 export function reduced() {
+  if (hasWin && document.documentElement?.classList.contains('calm')) return true;
   return !hasWin || !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 

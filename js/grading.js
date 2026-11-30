@@ -34,7 +34,7 @@ export function applyScore(game, kind) {
 /** Encert d'un conjunt d'entrades del registre: ok ÷ (ok + err + ½ pistes). */
 export function accuracy(entries) {
   let ok = 0, err = 0, hints = 0;
-  for (const e of entries) { if (e.r === 'hit') ok++; else if (e.r === 'miss') err++; else if (e.r === 'hint') hints++; }
+  for (const e of entries) { if (e.r === 'hit') ok++; else if (e.r === 'miss') err++; else if (e.r === 'hint' && !e.free) hints++; }
   const den = ok + err + hints / 2;
   return den ? ok / den : null;
 }
@@ -76,15 +76,28 @@ export function byCA(log) {
   return Object.fromEntries(Object.entries(out).map(([ca, es]) => [ca, { acc: accuracy(es), n: es.filter(e => e.r !== 'hint').length, ra: raOf(ca) }]));
 }
 
-export function coopLevel(peers) {
+/** Escala de la coavaluació: Sempre / Sovint / Poc / Mai. */
+export const COEVAL_SCALE = [1, 0.75, 0.4, 0];
+
+/** Coavaluació desada vàlida: només compta si hi ha hagut alguna consulta a un company. */
+export function coevalScore(peers, ce) {
+  if (!ce || !peers.some(p => p.type === 'consult')) return null;
+  const v = [ce.a, ce.b].filter(x => x != null && COEVAL_SCALE[x] != null).map(x => COEVAL_SCALE[x]);
+  return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null;
+}
+
+/** C7 · Cooperació: base per consultes/ajudes; si hi ha coavaluació, meitat base i meitat coavaluació. */
+export function coopLevel(peers, ce) {
   const c = peers.filter(p => p.type === 'consult').length, h = peers.filter(p => p.type === 'help').length;
-  const acc = (c >= 2 && h >= 1) || c + h >= 4 ? 0.95 : c + h >= 2 ? 0.8 : c + h === 1 ? 0.6 : null;
-  return { consults: c, helps: h, acc };
+  const base = (c >= 2 && h >= 1) || c + h >= 4 ? 0.95 : c + h >= 2 ? 0.8 : c + h === 1 ? 0.6 : null;
+  const co = coevalScore(peers, ce);
+  const acc = co == null ? base : 0.5 * base + 0.5 * co;
+  return { consults: c, helps: h, base, coeval: co, acc };
 }
 
 /** Rúbrica C1–C7 amb percentatge i nivell. */
-export function rubric(log, opens, peers) {
-  const ra = byRA(log), g = grade(log, opens), coop = coopLevel(peers);
+export function rubric(log, opens, peers, ce) {
+  const ra = byRA(log), g = grade(log, opens), coop = coopLevel(peers, ce);
   return RUBRIC.map(c => {
     const acc = c.src.startsWith('RA') ? ra[c.src] : c.src === 'A' ? g.A : c.src === 'W' ? g.W : coop.acc;
     const lv = levelFor(acc);

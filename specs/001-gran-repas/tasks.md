@@ -51,3 +51,11 @@
 - [x] T074 Pacient viu al taulell: visemes i parpelleig sobre la foto, respiració, subtítols karaoke
 - [x] T075 `tests/check.mjs` per als dos idiomes + paritat; e2e en ca i es, escriptori i mòbil
 - [x] T076 Clips de vídeo amb moviment real (Veo 3.1 Lite, 8 s en bucle, primer i últim fotograma = la foto): els 8 pacients parlant i escoltant. Originals a Drive «ANATOMOFISIOLOGIA I PATOLOGIA / Repàs RA1-4»; a l'app, 960 × 540 (`assets/video/pacients/`)
+
+## Fase 9 · Tercera revisió del professor (30-11-2026)
+- [x] T080 Autor a les pantalles d'entrada (idioma i accés) i al peu de l'informe: Rubén Vallejo Sáez · ISVH · ruben.vallejo@isvh.cat (`js/author.js`)
+- [x] T081 Arrossegar en mòbil: autodesplaçament fora de la safata, la safata no fa de destí, `touch-action: none` als cromos; els distractors que sobren queden marcats i desactivats en acabar
+- [x] T082 Farmàcia: les preguntes que no ajuden de l'anamnesi ara són de la mateixa temàtica (confonen); veus regenerades per a les noves respostes (`-irr` + `#old` a `build_voices.py`)
+- [x] T083 Informe: coavaluació en línia només si l'alumne ha consultat un company; «Desa» i «Desa i descarrega»; C7 = ½ registre + ½ coavaluació (Sempre 1 · Sovint 0,75 · Poc 0,4 · Mai 0); capçalera amb mòdul, cicle, grup i centre
+- [x] T084 Fora els rètols «fet amb IA» d'imatges, vídeos i informe
+- [x] T085 Accessibilitat i NESE (`js/a11y.js`, botó a la capçalera i a les pantalles d'entrada): mida de lletra, contrast alt, més espai, sense animacions, lectura en veu alta (Web Speech) i mode NESE (pistes sense penalització, una opció incorrecta menys); les adaptacions actives surten a l'informe

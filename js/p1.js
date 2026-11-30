@@ -32,7 +32,6 @@ export function render(host, A) {
         <div class="frame"><img class="bg" src="./assets/img/farmacia-buida.webp" alt="${L('Interior de la farmàcia vist des del taulell.', 'Interior de la farmacia visto desde el mostrador.')}">
           <img class="who" alt=""><img class="vis mouth-o" alt="" hidden><img class="vis mouth-a" alt="" hidden><img class="vis eyes" alt="" hidden>
           <video class="clip idle" muted playsinline loop preload="auto" aria-hidden="true"></video><video class="clip talk" muted playsinline loop preload="auto" aria-hidden="true"></video></div>
-        <span class="ai">${L('Persona i veu generades amb IA', 'Persona y voz generadas con IA')}</span>
         <p class="subs" id="subs" aria-hidden="true"></p>
       </div>
       <div class="caseinfo" id="caseinfo"></div>
@@ -232,7 +231,7 @@ async function say(c, key, text) {
 async function arrival(c, task, advance) {
   task.innerHTML = `<div class="engine"><header class="taskhead"><p class="prompt">${ic('voice')} ${L(`Escolta ${c.voice === 'ona' ? 'la' : 'el'} ${esc(c.name)}: et mira i et parla.`, `Escucha a ${esc(c.name)}: te mira y te habla.`)}</p></header>
     <div class="chat" id="chat"></div>
-    ${c.image ? `<figure class="caseimg"><img src="${img(c.image.src)}" alt="${esc(c.image.alt)}"><figcaption>${esc(c.image.note || c.image.alt)} <span class="ai">${L('Il·lustració generada amb IA', 'Ilustración generada con IA')}</span></figcaption></figure>` : ''}
+    ${c.image ? `<figure class="caseimg"><img src="${img(c.image.src)}" alt="${esc(c.image.alt)}"><figcaption>${esc(c.image.note || c.image.alt)}</figcaption></figure>` : ''}
     <div class="row end"><button class="btn ghost" data-again>${ic('replay')} ${L('Torna a escoltar', 'Vuelve a escuchar')}</button><button class="btn" data-next disabled>${L("Comença l'anamnesi", 'Empieza la anamnesis')} ${ic('arrow')}</button></div></div>`;
   api.makeCtx({}).setHint(null);
   const chat = $('#chat'), my = token;
@@ -357,7 +356,7 @@ function finalDuo() {
   ENGINES.quiz($('.engine', task), cfg, ctx);
 }
 function closing(task) {
-  task.innerHTML = `<div class="engine fitxa center"><div class="trophy">${ic('star')}</div><h3>${L('Torn acabat!', '¡Turno terminado!')}</h3><p>${L("Ara obre l'informe, demana la coavaluació a un company de la teva taula i desa-ho en PDF per a Classroom.", 'Ahora abre el informe, pide la coevaluación a un compañero de tu mesa y guárdalo en PDF para Classroom.')}</p>
+  task.innerHTML = `<div class="engine fitxa center"><div class="trophy">${ic('star')}</div><h3>${L('Torn acabat!', '¡Turno terminado!')}</h3><p>${L("Ara obre l'informe. Si has consultat un company, demana-li que t'ompli la coavaluació; després desa-ho en PDF per a Classroom.", 'Ahora abre el informe. Si has consultado a un compañero, pídele que te rellene la coevaluación; después guárdalo en PDF para Classroom.')}</p>
     <div class="row center"><button class="btn big" data-rep>${ic('pdf')} ${L("Obre l'informe", 'Abre el informe')}</button></div></div>`;
   $('[data-rep]', task).onclick = () => api.go({ screen: 'report', mode: 'P1' });
 }

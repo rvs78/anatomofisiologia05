@@ -43,7 +43,9 @@ Notació: `REQ-xx`; criteris d'acceptació en format **Donat / Quan / Aleshores*
 
 **REQ-08 (M) Rúbrica per competències** (§4.3), visible abans de començar i calculada a l'informe.
 
-**REQ-09 (M) Informe PDF** (finestra d'impressió → «Desa com a PDF»), A4, amb nom, correu, codi de grup, data, proposta, nota, rúbrica, domini per RA i CA, estadístiques, totes les respostes obertes amb l'autoavaluació, consultes, i un quadre de **coavaluació** per al company i un de **validació del professor**. Nom de fitxer suggerit: `GranRepas_P1_<usuari>_<nota>`.
+**REQ-09 (M) Informe PDF** (finestra d'impressió → «Desa com a PDF»), A4, amb nom, correu, codi de grup, data, proposta, nota, rúbrica, domini per RA i CA, estadístiques, totes les respostes obertes amb l'autoavaluació, consultes, un quadre de **coavaluació** i un de **validació del professor**. Capçalera amb el mòdul (MP0061 Anatomofisiologia i Patologia Bàsiques), el cicle (CFGM Farmàcia i Parafarmàcia), el grup i el centre; peu amb l'autor. La coavaluació **només s'activa si l'alumne ha consultat algun company**: el company l'omple en línia a l'informe (nom, taula, dues escales Sempre/Sovint/Poc/Mai, una cosa ben feta i una a millorar), es desa amb «Desa» o «Desa i descarrega» i puntua C7 (½ registre de consultes i ajudes + ½ coavaluació). Sense consulta, l'informe ho indica i C7 es valora només amb el registre.
+
+**REQ-09b (M) Autoria i accessibilitat (revisió del 30-11-2026).** L'autor (Rubén Vallejo Sáez · ISVH · ruben.vallejo@isvh.cat) surt a les pantalles d'entrada i a l'informe; cap rètol «fet amb IA» a imatges i vídeos. Panell d'accessibilitat (capçalera i pantalles d'entrada): mida de lletra, contrast alt, més espai, sense animacions, lectura en veu alta i mode NESE (pistes sense penalització, una opció incorrecta menys); les adaptacions actives surten a l'informe. Nom de fitxer suggerit: `GranRepas_P1_<usuari>_<nota>`.
 
 **REQ-10 (M) Persistència**: el progrés es desa a cada pas; si es tanca la pestanya es continua on era. Botó «Reinicia» amb confirmació.
 

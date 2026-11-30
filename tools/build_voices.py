@@ -172,6 +172,18 @@ def env_string(db_slice):
     return ''.join(map(str, q))
 
 
+def write_line(a, db, s, e, lid, text, outdir, man, segs):
+    s0, e0 = max(0, s - 6), min(len(db), e + 12)
+    seg = a[s0 * HOP:e0 * HOP]
+    fade = np.ones_like(seg)
+    k = min(240, len(seg) // 4)
+    fade[:k] = np.linspace(0, 1, k); fade[-k:] = np.linspace(1, 0, k)
+    pcm = (np.clip(seg * fade, -1, 1) * 32767).astype(np.int16).tobytes()
+    subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-',
+                    '-b:a', '48k', f'{outdir}/{lid}.mp3'], input=pcm, check=True)
+    man['files'][lid] = {'d': round(len(seg) / SR, 2), 'env': env_string(db[s0:e0]), 'cues': cues(text, s, e, db, segs)}
+
+
 def main():
     src, wj = sys.argv[1], sys.argv[2]
     W = json.load(open(wj))
@@ -188,18 +200,21 @@ def main():
                 continue
             a = load(path)
             db = envelope(a)
-            spans = split(db, [t for _, t in items], W[name], W.get(name + '#anchors'))
+            # la presa completa es talla amb el text que s'hi va llegir (#old: frases reescrites després i regravades a part)
+            said = W.get(name + '#old', {})
+            spans = split(db, [said.get(i, t) for i, t in items], W[name], W.get(name + '#anchors'))
             for (lid, text), (s, e) in zip(items, spans):
-                s0, e0 = max(0, s - 6), min(len(db), e + 12)
-                seg = a[s0 * HOP:e0 * HOP]
-                fade = np.ones_like(seg)
-                k = min(240, len(seg) // 4)
-                fade[:k] = np.linspace(0, 1, k); fade[-k:] = np.linspace(1, 0, k)
-                pcm = (np.clip(seg * fade, -1, 1) * 32767).astype(np.int16).tobytes()
-                subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-',
-                                '-b:a', '48k', f'{outdir}/{lid}.mp3'], input=pcm, check=True)
-                man['files'][lid] = {'d': round(len(seg) / SR, 2), 'env': env_string(db[s0:e0]), 'cues': cues(text, s, e, db, W[name])}
+                if lid not in said: write_line(a, db, s, e, lid, text, outdir, man, W[name])
             print(name, ' | '.join(f'{s / 100:.1f}-{e / 100:.1f}' for s, e in spans))
+            # preses parcials (frases reescrites després): <idioma>-<cas>-irr amb les respostes 3 i 5 de l'anamnesi
+            part = f'{src}/{name}-irr.wav'
+            if os.path.exists(part):
+                ids = W.get(f'{name}-irr#ids') or [f'{base}-a3', f'{base}-a5']
+                sub = [(i, t) for i, t in items if i in ids]
+                a = load(part); db = envelope(a)
+                for (lid, text), (s, e) in zip(sub, split(db, [t for _, t in sub], W.get(f'{name}-irr', []))):
+                    write_line(a, db, s, e, lid, text, outdir, man, W.get(f'{name}-irr', []))
+                print(name + '-irr', ids)
         json.dump(man, open(f'{outdir}/manifest.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 
 

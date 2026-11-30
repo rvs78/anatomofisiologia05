@@ -2,7 +2,7 @@
 // Es comprova cada idioma (data/ca i data/es) tal com el veurà cada una de les 6 taules, i la paritat entre idiomes.
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, TAULES } from '../js/variants.js';
-import { grade, accuracy, conceptCoverage, openScore, groupShuffle, rubric, toGrade, normalize } from '../js/grading.js';
+import { grade, accuracy, conceptCoverage, openScore, groupShuffle, rubric, toGrade, normalize, coopLevel, coevalScore } from '../js/grading.js';
 import { localized } from '../data/drawings.js';
 
 const LANGS = {};
@@ -154,6 +154,13 @@ ok(normalize("L'oïda, cèl·lula") === 'l oida cellula', 'normalització');
 ok(JSON.stringify(groupShuffle([1, 2, 3, 4, 5], 'TAULA3', 'P1')) === JSON.stringify(groupShuffle([1, 2, 3, 4, 5], 'TAULA3', 'P1')), 'el codi de grup dona el mateix ordre');
 ok(JSON.stringify(groupShuffle([1, 2, 3, 4, 5, 6, 7, 8], 'A', 'P1')) !== JSON.stringify(groupShuffle([1, 2, 3, 4, 5, 6, 7, 8], 'B', 'P1')), 'codis diferents, ordres diferents');
 ok(rubric([], [], []).length === RUBRIC.length, 'rúbrica completa');
+// coavaluació: només compta si s'ha consultat algun company; C7 = ½ registre + ½ coavaluació
+const consult = [{ type: 'consult', with: 'Anna' }], helpOnly = [{ type: 'help', with: 'Anna' }];
+ok(coevalScore(helpOnly, { a: 0, b: 0 }) === null, 'sense consulta, la coavaluació no compta');
+ok(coevalScore(consult, { a: 0, b: 1 }) === 0.875, 'escala Sempre/Sovint');
+ok(coopLevel(consult, null).acc === 0.6 && coopLevel(consult, { a: 3, b: 3 }).acc === 0.3 && coopLevel(consult, { a: 0, b: 0 }).acc === 0.8, 'C7 amb coavaluació');
+ok(rubric([], [], consult, { a: 0, b: 0 }).at(-1).acc === 0.8, 'la rúbrica fa servir la coavaluació');
+ok(accuracy([{ r: 'hit' }, { r: 'hint', free: 1 }]) === 1, 'mode NESE: pista sense penalització');
 for (const l of ['ca', 'es']) ok(Object.keys(MAN[l].files).length >= 72 + 16, `manifest d'àudio ${l}`);
 
 console.log(`${checks - fails}/${checks} comprovacions correctes (ca + es) · CA coberts: ${allCA.size}/${Object.keys(CA).length} · tasques amb variants per taula: P1 ${totalVar}, P2 ${p2var}`);

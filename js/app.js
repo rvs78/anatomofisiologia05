@@ -1,5 +1,7 @@
 // Gran Repàs · entrada, panell d'inici, eines comunes (instruccions, glossari, rúbrica, estadístiques, consulta entre iguals)
 // i encaminador cap a P1 (Farmàcia de guàrdia), P2 (Expedició pel cos) i l'informe.
+import * as A11y from './a11y.js';
+import { AUTHOR, authorLine } from './author.js';
 import { L, LANG, setLang, needsChoice } from './i18n.js';
 import * as St from './state.js';
 import * as voice from './voice.js';
@@ -56,13 +58,14 @@ function header() {
     <button class="tbtn" data-t="rubric">${ic('list')}<span>${L("Rúbrica", "Rúbrica")}</span></button>
     <button class="tbtn" data-t="help">${ic('help')}<span>${L("Instruccions", "Instrucciones")}</span></button>
     <button class="tbtn icon langb" data-t="lang" lang="${LANG === 'es' ? 'ca' : 'es'}" title="${L('Cambiar a español', 'Canviar a català')}" aria-label="${L('Cambiar a español', 'Canviar a català')}"><b>${L('ES', 'CA')}</b></button>
-    <button class="tbtn icon" data-t="voice" aria-pressed="${voice.enabled()}" title=L("Veu dels pacients", "Voz de los pacientes")>${ic(voice.enabled() ? 'voice' : 'mute')}</button>
-    <button class="tbtn icon" data-t="sound" aria-pressed="${fx.sound.enabled()}" title=L("Efectes de so", "Efectos de sonido")>${ic(fx.sound.enabled() ? 'sound' : 'mute')}</button>
-    <button class="tbtn icon" data-t="exit" title=L("Surt", "Salir")>${ic('exit')}</button>`;
+    <button class="tbtn icon" data-t="a11y" title="${L('Accessibilitat', 'Accesibilidad')}" aria-label="${L('Accessibilitat', 'Accesibilidad')}">${ic('a11y')}</button>
+    <button class="tbtn icon" data-t="voice" aria-pressed="${voice.enabled()}" title="${L('Veu dels pacients', 'Voz de los pacientes')}" aria-label="${L('Veu dels pacients', 'Voz de los pacientes')}">${ic(voice.enabled() ? 'voice' : 'mute')}</button>
+    <button class="tbtn icon" data-t="sound" aria-pressed="${fx.sound.enabled()}" title="${L('Efectes de so', 'Efectos de sonido')}" aria-label="${L('Efectes de so', 'Efectos de sonido')}">${ic(fx.sound.enabled() ? 'sound' : 'mute')}</button>
+    <button class="tbtn icon" data-t="exit" title="${L('Surt', 'Salir')}" aria-label="${L('Surt', 'Salir')}">${ic('exit')}</button>`;
   $$('.tbtn', tools).forEach(b => b.onclick = () => ({
     menu: () => { const o = tools.classList.toggle('open'); b.setAttribute('aria-expanded', o); },
     home: () => go({ screen: 'home' }), lang: () => setLang(LANG === 'es' ? 'ca' : 'es'), peer: peerModal, gloss: glossaryModal, stats: statsModal, rubric: rubricModal, help: () => instructions(true),
-    voice: () => { voice.toggle(); header(); }, sound: () => { fx.sound.toggle?.() ?? toggleSound(); header(); },
+    a11y: a11yModal, voice: () => { voice.toggle(); header(); }, sound: () => { fx.sound.toggle?.() ?? toggleSound(); header(); },
     exit: () => { if (confirm(L('Vols sortir? El progrés queda desat en aquest ordinador.', '¿Quieres salir? El progreso queda guardado en este ordenador.'))) { St.logout(); render(); } },
   })[b.dataset.t]());
   $$('.tbtn:not(.menu)', tools).forEach(b => b.addEventListener('click', () => tools.classList.remove('open')));
@@ -90,14 +93,16 @@ function makeCtx(base, { onDone, rnd } = {}) {
   };
 }
 function hintButton() {
-  return `<button class="btn ghost small" data-hint hidden title="${L('Cada pista resta 5 punts', 'Cada pista resta 5 puntos')}">${ic('bulb')} ${L('Pista', 'Pista')} <small>−5</small></button>`;
+  return A11y.nese()
+    ? `<button class="btn ghost small" data-hint hidden title="${L('Mode NESE: les pistes no resten', 'Modo NESE: las pistas no restan')}">${ic('bulb')} ${L('Pista', 'Pista')}</button>`
+    : `<button class="btn ghost small" data-hint hidden title="${L('Cada pista resta 5 punts', 'Cada pista resta 5 puntos')}">${ic('bulb')} ${L('Pista', 'Pista')} <small>−5</small></button>`;
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-hint]'); if (!b || !hintFn) return;
   const S = St.get();
   const msg = hintFn();
   if (!msg) { toast(L('No queden pistes per a aquesta tasca.', 'No quedan pistas para esta tarea.'), 'info'); return; }
-  St.record({ m: S.mode, id: currentItem?.id || 'pista', k: 'K', ra: currentItem?.ra, ca: currentItem?.ca }, 'hint');
+  St.record({ m: S.mode, id: currentItem?.id || 'pista', k: 'K', ra: currentItem?.ra, ca: currentItem?.ca, ...(A11y.nese() ? { free: 1 } : {}) }, 'hint');
   fx.sound.play('hint'); updateScore(); toast(`${ic('bulb')} ${esc(msg)}`, 'hint', 3000);
 });
 
@@ -122,13 +127,15 @@ function login() {
       <label class="field">${L('Correu del centre', 'Correo del centro')}<input name="email" type="email" autocomplete="email" placeholder="nom.cognom@isvh.cat" required></label>
       <label class="field">${L('Contrasenya de classe', 'Contraseña de clase')}<input name="password" type="password" autocomplete="current-password" required></label>
       <div class="fb ko" id="fb" hidden></div>
-      <button type="button" class="linkbtn" data-lang>${ic('chat')} ${L('Canvia a español', 'Cambiar a català')}</button>
+      <div class="row between tight"><button type="button" class="linkbtn" data-lang>${ic('chat')} ${L('Canvia a español', 'Cambiar a català')}</button><button type="button" class="linkbtn" data-a11y>${ic('a11y')} ${L('Accessibilitat', 'Accesibilidad')}</button></div>
       <button class="btn big" type="submit">${ic('arrow')} ${L('Comença', 'Empieza')}</button>
       <p class="muted small">${L('El progrés es desa en aquest navegador. En entrar et tocarà una <b>taula del 1 al 6</b>: els companys amb el mateix número tenen els mateixos exercicis.', 'El progreso se guarda en este navegador. Al entrar te tocará una <b>mesa del 1 al 6</b>: los compañeros con el mismo número tienen los mismos ejercicios.')}</p>
+      ${authorLine()}
     </form>
   </section>`;
   const last = St.lastUser(); if (last) $('[name=email]').value = last;
   $('[data-lang]').onclick = () => setLang(LANG === 'es' ? 'ca' : 'es');
+  $('[data-a11y]').onclick = a11yModal;
   $('#login').onsubmit = e => {
     e.preventDefault();
     const f = new FormData(e.target), fail = m => { const fb = $('#fb'); fb.hidden = false; fb.innerHTML = `${ic('x')}<span>${m}</span>`; fx.shake($('#login')); fx.sound.play('miss'); };
@@ -196,14 +203,14 @@ function instructions(force = false) {
     ['Expedición por el cuerpo', `<p>Cinco paradas: <b>Célula → Topografía → Enfermedad → Sentidos → Caso integrador</b>. En cada estación:</p><ol class="flow"><li>${ic('card')} Una <b>ficha</b> de consulta.</li><li>${ic('film')} Una <b>cápsula</b> de vídeo con voz.</li><li>${ic('star')} De 5 a 7 <b>retos</b>: test, arrastrar, clasificar, ordenar, relacionar y una pregunta abierta.</li></ol><p>Las estaciones se hacen en el orden que quieras. El caso integrador se abre cuando has terminado tres.</p>`],
     ['Puntos, nota y rúbrica', `<table class="mini"><tr><td>Acierto</td><td><b>+10</b></td></tr><tr><td>Error</td><td><b>−3</b></td></tr><tr><td>Pista</td><td><b>−5</b></td></tr><tr><td>3 aciertos seguidos</td><td><b>+15</b></td></tr></table><p>Los puntos son para motivarte. La <b>nota</b> (1–10) se calcula con el conocimiento (60 %), la actuación profesional (25 %) y las respuestas abiertas de la Expedición (15 %). La <b>rúbrica</b> muestra tu nivel (AE, AN, AS, NA) en siete criterios.</p>`],
     ['Tu mesa', `<p>Cada uno con su portátil, pero <b>no estás solo</b>:</p><ul><li>Te ha tocado la <b>mesa ${S.taula}</b>. Hay 6 mesas con ejercicios parecidos; los compañeros con el <b>mismo número</b> tienen exactamente los mismos.</li><li>Para pedir ayuda, pregunta «¿quién tiene la mesa ${S.taula}?» y resolvedlo juntos. Después pulsa <b>${ic('users')} Consulta a un compañero</b> y apunta qué habéis aclarado: no resta puntos y cuenta para la rúbrica de cooperación.</li><li>Si ayudas a alguien, regístralo también.</li></ul>`],
-    ['Entrega', `<p>Cuando termines, abre el <b>Informe</b>, pulsa <b>${ic('pdf')} Guardar en PDF</b> (en la ventana de impresión, elige «Guardar como PDF») y sube el archivo a la tarea de <b>Google Classroom</b>.</p><p>Antes de imprimir, pide a un compañero de tu mesa que te rellene el cuadro de <b>coevaluación</b> (también se puede hacer a mano sobre el PDF).</p>`],
+    ['Entrega', `<p>Cuando termines, abre el <b>Informe</b>, pulsa <b>${ic('pdf')} Guardar en PDF</b> (en la ventana de impresión, elige «Guardar como PDF») y sube el archivo a la tarea de <b>Google Classroom</b>.</p><p>Si durante la actividad has <b>consultado a un compañero</b>, en el informe se activa la <b>coevaluación</b>: pídele que la rellene en la pantalla y pulsa <b>Guardar y descargar</b>. Cuenta para C7 · Cooperación. Si no has consultado a nadie, no hace falta.</p>`],
   ] : [
     ['Benvinguda', `<p>Avui fas un <b>repàs de 2 hores</b> dels quatre resultats d'aprenentatge del trimestre:</p><div class="rarow big">${Object.entries(RA).map(([k, r]) => `<span class="rapill" style="--ra:${r.color}">${k} · ${esc(r.name)}</span>`).join('')}</div><p>El professor et dirà quina proposta fas: <b>Farmàcia de guàrdia</b> o <b>Expedició pel cos</b>.</p>`],
     ['Farmàcia de guàrdia', `<p>Ets al taulell. Arriben <b>8 pacients</b>. Per a cadascun:</p><ol class="flow"><li>${ic('voice')} L'escoltes: et mira i et parla (amb subtítols).</li><li>${ic('chat')} Li fas <b>fins a 3 preguntes, d'una en una</b>: preguntes, escoltes la resposta i tries la següent. Hi ha 2 preguntes clau i 1 d'important.</li><li>${ic('body')} Localitzes el problema al cos.</li><li>${ic('cell')} Analitzes: signes, termes, estructures, teixits.</li><li>${ic('cross')} Decideixes: consell, farmacèutic, metge o urgències.</li><li>${ic('card')} Tries com li ho expliques (1 o 2 respostes).</li></ol><p class="note">${ic('alert')} El tècnic no diagnostica ni recepta. Si hi ha un signe d'alarma, es deriva.</p>`],
     ['Expedició pel cos', `<p>Cinc parades: <b>Cèl·lula → Topografia → Malaltia → Sentits → Cas integrador</b>. A cada estació:</p><ol class="flow"><li>${ic('card')} Una <b>fitxa</b> de consulta.</li><li>${ic('film')} Una <b>càpsula</b> de vídeo amb veu.</li><li>${ic('star')} De 5 a 7 <b>reptes</b>: test, arrossegar, classificar, ordenar, relacionar i una pregunta oberta.</li></ol><p>Les estacions es fan en l'ordre que vulguis. El cas integrador s'obre quan n'has acabat tres.</p>`],
     ['Punts, nota i rúbrica', `<table class="mini"><tr><td>Encert</td><td><b>+10</b></td></tr><tr><td>Error</td><td><b>−3</b></td></tr><tr><td>Pista</td><td><b>−5</b></td></tr><tr><td>3 encerts seguits</td><td><b>+15</b></td></tr></table><p>Els punts són per motivar-te. La <b>nota</b> (1–10) es calcula amb el coneixement (60 %), l'actuació professional (25 %) i les respostes obertes de l'Expedició (15 %). La <b>rúbrica</b> mostra el teu nivell (AE, AN, AS, NA) en set criteris.</p>`],
     ['La teva taula', `<p>Cadascú amb el seu portàtil, però <b>no estàs sol</b>:</p><ul><li>T'ha tocat la <b>taula ${S.taula}</b>. Hi ha 6 taules amb exercicis semblants; els companys amb el <b>mateix número</b> tenen exactament els mateixos.</li><li>Per demanar ajuda, pregunta «qui té la taula ${S.taula}?» i resoleu-ho junts. Després prem <b>${ic('users')} Consulta un company</b> i apunta què heu aclarit: no resta punts i compta per a la rúbrica de cooperació.</li><li>Si ajudes algú, registra-ho també.</li></ul>`],
-    ['Lliurament', `<p>Quan acabis, obre l'<b>Informe</b>, prem <b>${ic('pdf')} Desa en PDF</b> (a la finestra d'impressió, tria «Desa com a PDF») i puja el fitxer a la tasca de <b>Google Classroom</b>.</p><p>Abans d'imprimir, demana a un company de la teva taula que t'ompli el quadre de <b>coavaluació</b> (també es pot fer a mà sobre el PDF).</p>`],
+    ['Lliurament', `<p>Quan acabis, obre l'<b>Informe</b>, prem <b>${ic('pdf')} Desa en PDF</b> (a la finestra d'impressió, tria «Desa com a PDF») i puja el fitxer a la tasca de <b>Google Classroom</b>.</p><p>Si durant l'activitat has <b>consultat un company</b>, a l'informe s'activa la <b>coavaluació</b>: demana-li que l'ompli a la pantalla i prem <b>Desa i descarrega</b>. Compta per a C7 · Cooperació. Si no has consultat ningú, no cal.</p>`],
   ];
   let i = 0;
   const { el, close } = modal(`<div class="envelope"><div class="envhead"><span class="kicker">${L('Instruccions', 'Instrucciones')}</span><h2></h2></div><div class="envbody"></div>
@@ -302,9 +309,18 @@ function langScreen() {
         <button class="langbtn" data-lang="es" lang="es"><b>Español</b><span>Textos, voces y subtítulos en castellano</span></button>
       </div>
       <p class="muted small">Es pot canviar més endavant des del menú · Se puede cambiar más adelante desde el menú.</p>
+      <button type="button" class="linkbtn" data-a11y>${ic('a11y')} Accessibilitat · Accesibilidad</button>
+      <p class="author small">Aplicació creada per · Aplicación creada por <b>${AUTHOR.name}</b><br>Institut FP Sanitària Vall d’Hebron (${AUTHOR.school}) · <a href="mailto:${AUTHOR.email}">${AUTHOR.email}</a></p>
     </div>
   </section>`;
   $$('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+  $('[data-a11y]').onclick = a11yModal;
+}
+
+/* ================================================================ accessibilitat */
+function a11yModal() {
+  const { el } = modal(A11y.panelHTML(), { label: L('Accessibilitat', 'Accesibilidad'), cls: 'a11ymodal' });
+  A11y.bindPanel(el, k => { if (k === 'nese' && St.get()) { const b = $('[data-hint]'); if (b) { const hid = b.hidden; b.outerHTML = hintButton(); $('[data-hint]').hidden = hid; } } });
 }
 
 (async function boot() {

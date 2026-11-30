@@ -3,19 +3,23 @@
 import { L, locale } from './i18n.js';
 import * as St from './state.js';
 import * as fx from './fx.js';
-import { $, esc, ic, raPill, pct } from './ui.js';
+import { $, esc, ic, raPill, pct, toast } from './ui.js';
 import { PROPOSALS, RA, CA, WEIGHTS } from '../data/curriculum.js';
 import { CASES } from '../data/cases.js';
 import { STATIONS, BOSS } from '../data/stations.js';
 import { grade, rubric, byRA, byCA, accuracy, qualif, formatTime, coopLevel } from './grading.js';
 import { rubricTable } from './app.js';
 import { VERDICT } from './engines.js';
+import * as A11y from './a11y.js';
+import { AUTHOR } from './author.js';
 
 const fmt = n => n == null ? '—' : n.toFixed(1).replace('.', ',');
 
 export function render(host, api, mode) {
   const S = api.S, P = PROPOSALS[mode], log = St.logOf(mode), opens = St.opensOf(mode), peers = St.peersOf(mode);
-  const g = grade(log, opens), rub = rubric(log, opens, peers), ra = byRA(log), ca = byCA(log.filter(e => e.k === 'K')), coop = coopLevel(peers);
+  const ce = St.coevalOf(mode), asked = peers.some(p => p.type === 'consult');
+  const g = grade(log, opens), rub = rubric(log, opens, peers, ce), ra = byRA(log), ca = byCA(log.filter(e => e.k === 'K')), coop = coopLevel(peers, ce);
+  const a11y = A11y.activeLabels();
   const units = mode === 'P1'
     ? S.P1.order?.map(id => CASES.find(c => c.id === id)).map(c => ({ name: `${c.name} · ${c.title}`, s: S.P1.cases[c.id], id: c.id })) || []
     : [...STATIONS, BOSS].map(st => ({ name: st.title, s: S.P2.st[st.id], id: st.id }));
@@ -29,7 +33,7 @@ export function render(host, api, mode) {
   <div class="reportwrap">
   <section class="report sheet" id="report">
     <header class="rhead">
-      <div><span class="kicker">${L('MP0061 Anatomofisiologia i Patologia Bàsiques · CFGM Farmàcia i Parafarmàcia · FAR 1L', 'MP0061 Anatomofisiología y Patología Básicas · CFGM Farmacia y Parafarmacia · FAR 1L')}</span>
+      <div><p class="modline"><b>${L('MP0061 · Anatomofisiologia i Patologia Bàsiques', 'MP0061 · Anatomofisiología y Patología Básicas')}</b><br>${L('CFGM Farmàcia i Parafarmàcia · grup FAR 1L · Institut FP Sanitària Vall d’Hebron (ISVH)', 'CFGM Farmacia y Parafarmacia · grupo FAR 1L · Institut FP Sanitària Vall d’Hebron (ISVH)')}</p>
         <h1>${L('Informe · Gran Repàs', 'Informe · Gran Repaso')} · ${esc(P.name)}</h1>
         <p><b>${esc(S.name)}</b> · ${esc(S.email)} · <b>${L('taula', 'mesa')} ${S.taula}</b></p>
         <p class="muted">${new Date().toLocaleDateString(locale(), { day: 'numeric', month: 'long', year: 'numeric' })} · ${L('temps', 'tiempo')} ${formatTime(t1 - t0)} · ${L('completat', 'completado')} ${done} ${L('de', 'de')} ${total} (${Math.round(done / total * 100)} %)</p></div>
@@ -47,7 +51,8 @@ export function render(host, api, mode) {
     </section>
 
     <section class="rsec"><h2>${L('Rúbrica per competències', 'Rúbrica por competencias')}</h2>${rubricTable(rub)}
-      <p class="small muted">${L(`C7 · Cooperació: ${coop.consults} consultes i ${coop.helps} ajudes registrades. El professor la valida amb la coavaluació.`, `C7 · Cooperación: ${coop.consults} consultas y ${coop.helps} ayudas registradas. El profesor la valida con la coevaluación.`)}</p></section>
+      <p class="small muted">${L(`C7 · Cooperació: ${coop.consults} consultes i ${coop.helps} ajudes registrades`, `C7 · Cooperación: ${coop.consults} consultas y ${coop.helps} ayudas registradas`)}${coop.coeval != null ? L(` · coavaluació ${pct(coop.coeval)} (C7 = ½ registre + ½ coavaluació).`, ` · coevaluación ${pct(coop.coeval)} (C7 = ½ registro + ½ coevaluación).`) : asked ? L(' · falta la coavaluació del company.', ' · falta la coevaluación del compañero.') : '.'}</p>
+      ${a11y.length ? `<p class="small"><b>${L('Adaptacions actives', 'Adaptaciones activas')}:</b> ${a11y.map(esc).join(' · ')}</p>` : ''}</section>
 
     <section class="rsec two">
       <div><h2>${L('Domini per RA', 'Dominio por RA')}</h2>${Object.entries(RA).map(([k, r]) => `<div class="hbar"><span>${k} · ${esc(r.name)}</span><i style="--w:${ra[k] == null ? 0 : Math.round(ra[k] * 100)}%;--c:${r.color}"></i><b>${pct(ra[k])}</b></div>`).join('')}
@@ -74,34 +79,60 @@ export function render(host, api, mode) {
     </section>
 
     <section class="rsec two print-keep">
-      ${L(`<div class="coeval"><h2>Coavaluació (l'omple el company)</h2>
-        <p>Nom del company o companya (taula ___): ____________________________</p>
-        <p>Ha consultat i escoltat abans de respondre: ☐ Sempre ☐ Sovint ☐ Poc ☐ Mai</p>
-        <p>Ha ajudat i explicat amb paraules clares: ☐ Sempre ☐ Sovint ☐ Poc ☐ Mai</p>
-        <p>Una cosa que ha fet bé: ________________________________________</p>
-        <p>Una cosa que pot millorar: _____________________________________</p></div>
-      <div class="coeval"><h2>Validació del professor</h2>
-        <p>C7 · Cooperació: ☐ AE ☐ AN ☐ AS ☐ NA</p><p>Respostes obertes revisades: ☐ Sí</p><p>Nota final: ________</p><p>Signatura: ____________________</p></div>`, `<div class="coeval"><h2>Coevaluación (la rellena el compañero)</h2>
-        <p>Nombre del compañero o compañera (mesa ___): ____________________________</p>
-        <p>Ha consultado y escuchado antes de responder: ☐ Siempre ☐ A menudo ☐ Poco ☐ Nunca</p>
-        <p>Ha ayudado y explicado con palabras claras: ☐ Siempre ☐ A menudo ☐ Poco ☐ Nunca</p>
-        <p>Una cosa que ha hecho bien: ________________________________________</p>
-        <p>Una cosa que puede mejorar: _____________________________________</p></div>
-      <div class="coeval"><h2>Validación del profesor</h2>
-        <p>C7 · Cooperación: ☐ AE ☐ AN ☐ AS ☐ NA</p><p>Respuestas abiertas revisadas: ☐ Sí</p><p>Nota final: ________</p><p>Firma: ____________________</p></div>`)}
+      ${coevalBlock(asked, ce, peers)}
+      <div class="coeval"><h2>${L('Validació del professor', 'Validación del profesor')}</h2>
+        <p>C7 · ${L('Cooperació', 'Cooperación')}: ☐ AE ☐ AN ☐ AS ☐ NA</p><p>${L('Respostes obertes revisades', 'Respuestas abiertas revisadas')}: ☐ ${L('Sí', 'Sí')}</p><p>${L('Nota final', 'Nota final')}: ________</p><p>${L('Signatura', 'Firma')}: ____________________</p></div>
     </section>
-    <footer class="rfoot">${L('Gran Repàs · rvs78.github.io/anatomofisiologia05 · Il·lustracions generades amb IA a partir de les làmines de classe. Veus generades amb IA (Gemini TTS) i subtítols alineats amb Whisper.', 'Gran Repaso · rvs78.github.io/anatomofisiologia05 · Ilustraciones generadas con IA a partir de las láminas de clase. Voces generadas con IA (Gemini TTS) y subtítulos alineados con Whisper.')}</footer>
+    <footer class="rfoot">${L('Gran Repàs', 'Gran Repaso')} · rvs78.github.io/anatomofisiologia05 · ${L('Autor', 'Autor')}: ${AUTHOR.name} · ${AUTHOR.school} · ${AUTHOR.email}</footer>
   </section>
   <aside class="no-print deliver card">
-    <h3>${ic('upload')} ${L('Lliurament', 'Entrega')}</h3>${L("<ol><li>Demana al company que t'ompli la coavaluació (també es pot fer a mà sobre el PDF).</li><li>Prem <b>Desa en PDF</b> i tria «Desa com a PDF».</li><li>Puja el fitxer a la tasca de Google Classroom.</li></ol>", '<ol><li>Pide al compañero que te rellene la coevaluación (también se puede hacer a mano sobre el PDF).</li><li>Pulsa <b>Guardar en PDF</b> y elige «Guardar como PDF».</li><li>Sube el archivo a la tarea de Google Classroom.</li></ol>')}
+    <h3>${ic('upload')} ${L('Lliurament', 'Entrega')}</h3>${asked ? L("<ol><li>Has consultat un company: demana-li que ompli la <b>coavaluació</b> a l'informe i prem <b>Desa i descarrega</b>.</li><li>Tria «Desa com a PDF».</li><li>Puja el fitxer a la tasca de Google Classroom.</li></ol>", '<ol><li>Has consultado a un compañero: pídele que rellene la <b>coevaluación</b> en el informe y pulsa <b>Guardar y descargar</b>.</li><li>Elige «Guardar como PDF».</li><li>Sube el archivo a la tarea de Google Classroom.</li></ol>') : L("<ol><li>No has consultat cap company: no cal coavaluació.</li><li>Prem <b>Desa en PDF</b> i tria «Desa com a PDF».</li><li>Puja el fitxer a la tasca de Google Classroom.</li></ol>", '<ol><li>No has consultado a ningún compañero: no hace falta coevaluación.</li><li>Pulsa <b>Guardar en PDF</b> y elige «Guardar como PDF».</li><li>Sube el archivo a la tarea de Google Classroom.</li></ol>')}
     <div class="row"><button class="btn big" data-pdf>${ic('pdf')} ${L('Desa en PDF', 'Guardar en PDF')}</button><a class="btn ghost" href="https://classroom.google.com/" target="_blank" rel="noopener">${ic('upload')} Classroom</a>
       <button class="btn ghost" data-back>${ic('back')} ${mode === 'P1' ? L('Farmàcia', 'Farmacia') : L('Mapa', 'Mapa')}</button></div>
   </aside></div>`;
   fx.stamp($('.gradebig', host), 150);
-  $('[data-pdf]', host).onclick = () => {
+  const print = () => {
     const old = document.title;
     document.title = `${L('GranRepas', 'GranRepaso')}_${mode}_${S.email.split('@')[0]}_${fmt(g.final)}`;
     window.print(); setTimeout(() => { document.title = old; }, 1000);
   };
+  $('[data-pdf]', host).onclick = print;
+  const form = $('[data-coeval]', host);
+  if (form) {
+    const read = () => {
+      const val = n => { const r = $(`input[name="${n}"]:checked`, form); return r ? +r.value : null; };
+      return { name: $('[name=cname]', form).value.trim(), taula: $('[name=ctaula]', form).value.trim(), a: val('ca'), b: val('cb'), good: $('[name=cgood]', form).value.trim(), improve: $('[name=cimp]', form).value.trim() };
+    };
+    const msg = $('[data-cmsg]', form);
+    const commit = () => {
+      const v = read();
+      if (!v.name || v.a == null || v.b == null) { msg.textContent = L('Cal el nom del company i les dues valoracions.', 'Hace falta el nombre del compañero y las dos valoraciones.'); msg.className = 'small ko'; return false; }
+      St.setCoeval(mode, v); return true;
+    };
+    $('[data-csave]', form).onclick = () => { if (commit()) { render(host, api, mode); toast(L('Coavaluació desada: compta a C7.', 'Coevaluación guardada: cuenta en C7.'), 'ok'); } };
+    $('[data-csaveprint]', form).onclick = () => { if (commit()) { render(host, api, mode); setTimeout(() => $('[data-pdf]', host).click(), 60); } };
+  }
   $('[data-back]', host).onclick = () => api.go({ screen: mode.toLowerCase(), mode });
+}
+
+const SCALE = () => [L('Sempre', 'Siempre'), L('Sovint', 'A menudo'), L('Poc', 'Poco'), L('Mai', 'Nunca')];
+
+/** Coavaluació: només s'activa si l'alumne ha consultat algun company; s'omple a la pantalla i surt al PDF. */
+function coevalBlock(asked, ce, peers) {
+  if (!asked) return `<div class="coeval off"><h2>${L('Coavaluació', 'Coevaluación')}</h2><p class="muted">${L("No s'ha consultat cap company durant la proposta: no cal coavaluació i C7 es valora amb el registre d'ajudes.", 'No se ha consultado a ningún compañero durante la propuesta: no hace falta coevaluación y C7 se valora con el registro de ayudas.')}</p></div>`;
+  const names = [...new Set(peers.filter(p => p.type === 'consult').map(p => p.with).filter(Boolean))];
+  const radios = (n, v) => SCALE().map((t, i) => `<label class="cradio"><input type="radio" name="${n}" value="${i}"${v === i ? ' checked' : ''}> ${t}</label>`).join(' ');
+  const c = ce || {};
+  return `<form class="coeval on" data-coeval onsubmit="return false">
+    <h2>${L("Coavaluació (l'omple el company)", 'Coevaluación (la rellena el compañero)')}</h2>
+    <p class="small muted">${L('Has consultat', 'Has consultado')}: ${names.map(esc).join(', ') || '—'}. ${L('Respon amb sinceritat; compta per a C7 · Cooperació.', 'Responde con sinceridad; cuenta para C7 · Cooperación.')}</p>
+    <div class="cline"><label>${L('Nom del company o companya', 'Nombre del compañero o compañera')} <input name="cname" list="cnames" autocomplete="off" value="${esc(c.name || names[0] || '')}"></label>
+      <label class="ctaula">${L('Taula', 'Mesa')} <input name="ctaula" inputmode="numeric" maxlength="2" value="${esc(c.taula || '')}"></label></div>
+    <datalist id="cnames">${names.map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+    <fieldset><legend>${L('Ha consultat i escoltat abans de respondre', 'Ha consultado y escuchado antes de responder')}</legend>${radios('ca', c.a)}</fieldset>
+    <fieldset><legend>${L('Ha ajudat i explicat amb paraules clares', 'Ha ayudado y explicado con palabras claras')}</legend>${radios('cb', c.b)}</fieldset>
+    <label class="cblock">${L('Una cosa que ha fet bé', 'Una cosa que ha hecho bien')}<textarea name="cgood" rows="2">${esc(c.good || '')}</textarea></label>
+    <label class="cblock">${L('Una cosa que pot millorar', 'Una cosa que puede mejorar')}<textarea name="cimp" rows="2">${esc(c.improve || '')}</textarea></label>
+    <div class="row no-print"><button type="button" class="btn ghost" data-csave>${L('Desa', 'Guardar')}</button><button type="button" class="btn" data-csaveprint>${ic('pdf')} ${L('Desa i descarrega', 'Guardar y descargar')}</button><span data-cmsg class="small${ce ? ' ok' : ''}">${ce ? L('Desada: ja compta a la rúbrica.', 'Guardada: ya cuenta en la rúbrica.') : ''}</span></div>
+  </form>`;
 }

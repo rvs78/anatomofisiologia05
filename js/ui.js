@@ -72,6 +72,8 @@ export function dnd(root, accept, { tol = 34 } = {}) {
   const targets = () => $$('.drop:not(.filled)', root);
   const nearest = (x, y) => {
     let best = null, bd = Infinity;
+    const tray = root.querySelector('.tray'), tr = tray && getComputedStyle(tray).position === 'sticky' ? tray.getBoundingClientRect() : null;
+    if (tr && y >= tr.top && y <= tr.bottom && x >= tr.left && x <= tr.right) return null; // el dit és sobre la safata
     for (const t of targets()) {
       const r = t.getBoundingClientRect();
       const inside = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
@@ -86,7 +88,7 @@ export function dnd(root, accept, { tol = 34 } = {}) {
   const tryPlace = (chip, target) => { if (!chip || !target) return; select(null); accept(chip, target); };
 
   root.addEventListener('pointerdown', e => {
-    const chip = e.target.closest('.chip:not(.used)');
+    const chip = e.target.closest('.chip:not(.used):not(.spare)');
     if (!chip || !root.contains(chip) || e.button > 0) return;
     const r = chip.getBoundingClientRect();
     drag = { chip, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top, moved: false, ghost: null, id: e.pointerId };
@@ -101,6 +103,21 @@ export function dnd(root, accept, { tol = 34 } = {}) {
       g.style.width = drag.chip.offsetWidth + 'px'; document.body.append(g); drag.ghost = g; drag.chip.classList.add('lifting');
     }
     drag.ghost.style.transform = `translate(${e.clientX - drag.dx}px, ${e.clientY - drag.dy}px)`;
+    // desplaçament automàtic: a prop de les vores (o sobre la safata fixa del mòbil) la pàgina es mou sola
+    drag.lastX = e.clientX; drag.lastY = e.clientY;
+    if (!drag.auto) drag.auto = requestAnimationFrame(function step() {
+      if (!drag) return;
+      const trayTop = (() => { const t = root.querySelector('.tray'); const r = t && getComputedStyle(t).position === 'sticky' ? t.getBoundingClientRect() : null; return r ? r.top : innerHeight; })();
+      const y = drag.lastY, edge = 70, bottom = Math.min(innerHeight, trayTop + 10);
+      if (y < trayTop - 20) drag.out = true; // cap avall només un cop el dit ha sortit de la safata
+      const dy = y < edge ? -Math.ceil((edge - y) / 5) : drag.out && y > bottom - edge ? Math.ceil((y - (bottom - edge)) / 5) : 0;
+      if (dy) {
+        window.scrollBy(0, Math.max(-18, Math.min(18, dy)));
+        const t = nearest(drag.lastX, drag.lastY);
+        $$('.drop.hover', root).forEach(d => d !== t && d.classList.remove('hover')); t?.classList.add('hover');
+      }
+      drag.auto = requestAnimationFrame(step);
+    });
     const t = nearest(e.clientX, e.clientY);
     $$('.drop.hover', root).forEach(d => d !== t && d.classList.remove('hover'));
     t?.classList.add('hover');
@@ -108,6 +125,7 @@ export function dnd(root, accept, { tol = 34 } = {}) {
   const end = e => {
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag; drag = null;
+    if (d.auto) cancelAnimationFrame(d.auto);
     d.chip.classList.remove('lifting'); d.ghost?.remove();
     $$('.drop.hover', root).forEach(x => x.classList.remove('hover'));
     if (!d.moved) return; // un toc sense moure és un «click»: el gestiona el listener de click
@@ -116,10 +134,10 @@ export function dnd(root, accept, { tol = 34 } = {}) {
     if (t) tryPlace(d.chip, t);
   };
   root.addEventListener('pointerup', end);
-  root.addEventListener('pointercancel', e => { if (drag) { drag.ghost?.remove(); drag.chip.classList.remove('lifting'); drag = null; } });
+  root.addEventListener('pointercancel', e => { if (drag) { if (drag.auto) cancelAnimationFrame(drag.auto); drag.ghost?.remove(); drag.chip.classList.remove('lifting'); drag = null; } });
   root.addEventListener('click', e => {
     if (suppressClick) return;
-    const chip = e.target.closest('.chip:not(.used)');
+    const chip = e.target.closest('.chip:not(.used):not(.spare)');
     if (chip && root.contains(chip)) { select(chip); return; }
     if (!sel) return;
     const hit = e.target.closest('.drop:not(.filled)');
@@ -129,7 +147,7 @@ export function dnd(root, accept, { tol = 34 } = {}) {
   });
   root.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const chip = e.target.closest('.chip:not(.used)'), t = e.target.closest('.drop:not(.filled)');
+    const chip = e.target.closest('.chip:not(.used):not(.spare)'), t = e.target.closest('.drop:not(.filled)');
     if (chip) { setTimeout(() => { if (sel) targets()[0]?.focus?.(); }, 0); return; } // el botó ja dispara «click»
     if (t && sel) { e.preventDefault(); tryPlace(sel, t); }
   });

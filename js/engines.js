@@ -1,6 +1,7 @@
 // Motors d'activitat (spec REQ-03). Cada motor rep (host, cfg, ctx):
 //   ctx.hit(meta, el) · ctx.miss(meta, el, why) · ctx.setHint(fn) · ctx.done() · ctx.rnd() · ctx.saveOpen(o)
 //   meta = { id, ra, ca, k } (k: K coneixement · A aplicació)
+import * as A11y from './a11y.js';
 import { L } from './i18n.js';
 import { $, $$, esc, ic, dnd, figureSVG, raPill, toast, wait } from './ui.js';
 import { FIGURES, partName } from '../data/drawings.js';
@@ -19,7 +20,8 @@ function finish(host, ctx, label) {
 
 /* ------------------------------------------------------------------ test d'una resposta */
 export function mcq(host, cfg, ctx) {
-  const order = shuffle(cfg.options.map((t, i) => ({ t, i })), ctx.rnd);
+  let order = shuffle(cfg.options.map((t, i) => ({ t, i })), ctx.rnd);
+  if (A11y.nese() && order.length >= 4) { const k = order.findIndex(o => o.i !== cfg.answer); order = order.filter((_, j) => j !== k); }
   host.innerHTML = `${head(cfg, esc(cfg.q))}<div class="options" role="group">${order.map(o =>
     `<button class="opt" data-i="${o.i}">${esc(o.t)}</button>`).join('')}</div><div class="fbslot"></div>`;
   let removed = 0;
@@ -67,7 +69,14 @@ function dragTask(host, cfg, ctx, { chips, accept, total, onHint }) {
       chip.classList.add('used'); chip.disabled = true; target.classList.add('filled');
       res.fill?.(); fx.stick?.(target);
       if (!viaHint) ctx.hit(meta(cfg, res.meta || {}), target);
-      if (++placed >= total) { ctx.setHint(null); wait(250).then(() => { cfg.why && host.insertAdjacentHTML('beforeend', feedback(true, esc(cfg.why))); finish(host, ctx); }); }
+      if (++placed >= total) {
+        ctx.setHint(null);
+        // les paraules que sobren (distractors) queden marcades: ja no cal arrossegar-les
+        const spare = $$('.chip:not(.used)', host);
+        spare.forEach(c => { c.disabled = true; c.classList.add('spare'); });
+        if (spare.length) tray.insertAdjacentHTML('beforeend', `<p class="spare-note">${L('Aquestes paraules sobraven: no anaven enlloc.', 'Estas palabras sobraban: no iban en ningún sitio.')}</p>`);
+        wait(250).then(() => { cfg.why && host.insertAdjacentHTML('beforeend', feedback(true, esc(cfg.why))); finish(host, ctx); });
+      }
     } else {
       fx.shake(chip); ctx.miss(meta(cfg, res.meta || {}), chip);
       if (res.why) toast(`${ic('x')} ${esc(res.why)}`, 'ko', 3200);
@@ -98,7 +107,7 @@ export function label(host, cfg, ctx) {
   const fig = cfg.plate;
   host.innerHTML = `${head(cfg, esc(cfg.prompt || L('Arrossega cada nom al seu lloc.', 'Arrastra cada nombre a su lugar.')))}
     <div class="labelwrap"><div class="figbox">${figureSVG(fig, { mode: 'dots', parts: cfg.parts })}</div><div class="tray vertical"></div></div>
-    <p class="muted small">${FIGURES[fig].image ? L('Il·lustració generada amb IA a partir de les làmines de classe.', 'Ilustración generada con IA a partir de las láminas de clase.') : ''} ${L('Arrossega el nom fins al punt, o toca el nom i després el punt.', 'Arrastra el nombre hasta el punto, o toca el nombre y después el punto.')}</p>`;
+    <p class="muted small">${L('Arrossega el nom fins al punt, o toca el nom i després el punt.', 'Arrastra el nombre hasta el punto, o toca el nombre y después el punto.')}</p>`;
   const chips = cfg.parts.map(id => ({ t: partName(fig, id), v: id }));
   const accept = (chip, target) => {
     const ok = chip.dataset.v === target.dataset.v;
